@@ -1,0 +1,37 @@
+.ruby-anticipation{padding:12px 0;border-bottom:1px solid #71575b;color:#ffeac5}
+.ruby-anticipation-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ruby-anticipation-heading b{font-size:10px;letter-spacing:1px}
+.ruby-anticipation-heading button{flex-shrink:0;border:1px solid #a48862;border-radius:5px;background:#342c38;color:#ffe2a2;padding:4px 6px;font:700 9px inherit;cursor:pointer}
+.ruby-anticipation-heading button:focus-visible{outline:2px solid #83dbc5;outline-offset:3px}
+.ruby-march-memory{display:flex;gap:4px;align-items:center;margin:12px 0}
+.ruby-march-memory i{display:grid;place-items:center;width:19px;height:23px;border:1px solid #9a7966;border-radius:4px;font-style:normal;background:#544047;color:#ffd684}
+.ruby-march-memory i.reinforce{color:#83dbc5;border-color:#619489}
+.ruby-march-memory i.empty{opacity:.35}
+.ruby-march-memory small{margin-left:auto;font-size:8px;letter-spacing:.6px}
+.ruby-anticipation p{margin:7px 0;font-size:12px;line-height:1.45}
+.ruby-anticipation>small{display:block;font-size:9px;line-height:1.5;color:#cabbac}
+.ruby-forecast-branches{position:relative;display:grid;gap:8px;margin:12px 0;padding-left:12px;border-left:1px solid #8b7464}
+.ruby-forecast-branches>div{display:flex;gap:6px;align-items:center;font-size:10px;color:#bce5da}
+.ruby-forecast-branches>div:before{content:"";width:8px;height:1px;background:#8b7464;margin-left:-12px}
+.ruby-forecast-branches .primary{color:#ffd684}
+.ruby-forecast-branches span{width:83px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ruby-forecast-branches i{flex:1;height:4px;background:#ffffff12;border-radius:4px;overflow:hidden}
+.ruby-forecast-branches em{display:block;height:100%;background:#83dbc5;transition:width .5s ease}
+.ruby-forecast-branches .primary em{background:#ffd684}
+.ruby-forecast-branches b{width:28px;text-align:right;font-size:10px}
+.ruby-forecast-verdict{padding:8px;border:1px solid #698d83;border-radius:6px;margin-top:10px;background:#83dbc510}
+.ruby-forecast-verdict.surprised{border-color:#b48c62;background:#ffd68410}
+.ruby-forecast-verdict b,.ruby-forecast-verdict span{display:block;font-size:9px;line-height:1.6}
+.ruby-forecast-verdict span{color:#d7cbbd}
+.ruby-forecast-response{margin-top:9px;padding-left:8px;border-left:2px solid #83dbc5}
+.ruby-forecast-response>span{font-size:9px;letter-spacing:1px;color:#83dbc5}
+@media(prefers-reduced-motion:reduce){.ruby-forecast-branches em{transition:none}}
+.ruby-forecast-scorecard{margin-top:11px;padding-top:10px;border-top:1px dashed #7d6460}
+.ruby-scorecard-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ruby-scorecard-heading span{font-size:9px;letter-spacing:1px;color:#cabbac}
+.ruby-scorecard-heading b{font-size:12px;color:#ffd684}
+.ruby-scorecard-marks{display:flex;flex-wrap:wrap;gap:3px;margin:7px 0}
+.ruby-scorecard-marks i{display:grid;place-items:center;width:16px;height:16px;border-radius:3px;font-style:normal;font-size:9px;background:#544047;color:#ffd684;border:1px solid #9a7966}
+.ruby-scorecard-marks i.hit{background:#83dbc51f;color:#b9f5e5;border-color:#619489}
+.ruby-scorecard-marks i.miss{background:#ffd6841a;color:#ffc9a1;border-color:#b48c62}
+.ruby-forecast-scorecard small{display:block;font-size:9px;line-height:1.5;color:#cabbac}

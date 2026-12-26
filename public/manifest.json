@@ -1,0 +1,24 @@
+{
+  "name": "Skirmish",
+  "short_name": "Skirmish",
+  "description": "Build your kingdom and battle Ruby the Queen AI.",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#2b1b2c",
+  "theme_color": "#2b1b2c",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

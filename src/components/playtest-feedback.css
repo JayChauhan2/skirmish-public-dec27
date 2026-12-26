@@ -1,0 +1,262 @@
+/* Playtest feedback — matches kingdom / battle HUD (Baloo 2, cream borders, gold CTA). */
+
+.pf-overlay {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: grid;
+  place-items: start center;
+  padding: 22px 14px 36px;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(180, 70, 90, 0.35), transparent 55%),
+    rgba(18, 28, 40, 0.92);
+  backdrop-filter: blur(4px);
+  color: #fff6da;
+  font-family: var(--kh-font, "Baloo 2", "Trebuchet MS", sans-serif);
+}
+
+.pf-card {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  padding: 22px 22px 24px;
+  border: 5px solid #fff0a6;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #2b4257, #1a2b3b 55%, #162232);
+  box-shadow: 0 8px #121e29, 0 22px 48px rgba(10, 18, 28, 0.55);
+  color: #fff6da;
+}
+
+.pf-card::before {
+  content: "";
+  position: absolute;
+  /* relative card needs position for dashed inset */
+}
+
+.pf-card {
+  position: relative;
+}
+
+.pf-card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed #8fa8bf88;
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.pf-head,
+.pf-thanks,
+.pf-chips,
+.pf-scale,
+.pf-text,
+.pf-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-head p,
+.pf-thanks p {
+  margin: 0;
+  color: #ffe59b;
+  font: 800 11px/1 var(--kh-font, "Baloo 2", sans-serif);
+  letter-spacing: 1.6px;
+}
+
+.pf-head h1,
+.pf-thanks h1 {
+  margin: 6px 0 0;
+  color: #fff0b3;
+  font: 800 28px/1.1 var(--kh-font, "Baloo 2", sans-serif);
+  letter-spacing: 0.3px;
+  text-shadow: 0 3px #3d2864;
+}
+
+.pf-head span,
+.pf-thanks span {
+  display: block;
+  margin-top: 8px;
+  color: #e4d8ff;
+  font: 600 13px/1.4 var(--kh-font, "Baloo 2", sans-serif);
+}
+
+.pf-chips,
+.pf-scale {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pf-chips legend,
+.pf-scale legend,
+.pf-text span {
+  display: block;
+  margin-bottom: 9px;
+  font: 800 13px/1.3 var(--kh-font, "Baloo 2", sans-serif);
+  color: #fff5c1;
+  letter-spacing: 0.2px;
+}
+
+.pf-chips div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-chips button,
+.pf-scale-ticks button {
+  border: 3px solid #5a7794;
+  border-radius: 12px;
+  background: #182838;
+  color: #fff5c1;
+  padding: 9px 11px;
+  font: 700 12px/1.25 var(--kh-font, "Baloo 2", sans-serif);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 2px #121e29;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pf-chips button:hover,
+.pf-scale-ticks button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.pf-chips button.on,
+.pf-scale-ticks button.on {
+  border-color: #fff0a6;
+  background: linear-gradient(145deg, #c74a55, #8a2f42);
+  color: #fff5ba;
+  box-shadow: 0 3px #5a1c28;
+}
+
+.pf-scale-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  color: #cbbfe4;
+  font: 600 11px/1.2 var(--kh-font, "Baloo 2", sans-serif);
+}
+
+.pf-scale-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-scale-ticks button {
+  min-width: 38px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.pf-text {
+  display: grid;
+  gap: 8px;
+}
+
+.pf-text textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 72px;
+  border: 3px solid #5a7794;
+  border-radius: 14px;
+  background: #121c28;
+  color: #fff6da;
+  padding: 10px 12px;
+  font: 600 13px/1.4 var(--kh-font, "Baloo 2", sans-serif);
+  box-shadow: inset 0 2px #0a121a;
+}
+
+.pf-text textarea::placeholder {
+  color: #8fa8bf;
+}
+
+.pf-text textarea:focus {
+  outline: none;
+  border-color: #f0b850;
+}
+
+.pf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.pf-primary {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#ffbe48, #ee7035);
+  color: #57243c;
+  padding: 12px 18px;
+  font: 800 13px/1 var(--kh-font, "Baloo 2", sans-serif);
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 4px #a8452d;
+}
+
+.pf-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.pf-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.pf-quiet {
+  border: 0;
+  border-radius: 14px;
+  background: #ffffff20;
+  color: #fff2d0;
+  padding: 12px 14px;
+  font: 800 12px/1 var(--kh-font, "Baloo 2", sans-serif);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.pf-thanks {
+  place-self: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.pf-thanks .pf-primary {
+  margin-top: 6px;
+  justify-self: center;
+}
+
+@media (max-width: 520px) {
+  .pf-overlay {
+    padding: 12px 10px 28px;
+  }
+  .pf-card {
+    padding: 18px 14px 20px;
+    border-width: 4px;
+    border-radius: 20px;
+  }
+  .pf-head h1,
+  .pf-thanks h1 {
+    font-size: 22px;
+  }
+  .pf-scale-ticks button {
+    min-width: 32px;
+  }
+}

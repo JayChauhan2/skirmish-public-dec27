@@ -1,0 +1,43 @@
+/* Every visible home layer enters in place after the startup artwork disappears. */
+.kingdom-home.entering .kh-quest,
+.kingdom-home.entering .kh-kingdom-card,
+.kingdom-home.entering .kh-builder-toggle {
+  animation: kingdom-layer-pop .68s cubic-bezier(.2, 1.4, .35, 1) both;
+}
+
+/* The builder panel is opened on demand; only its launcher participates in
+   the initial home-screen reveal. */
+.kingdom-home.entering .kh-builder {
+  animation: none !important;
+}
+
+.kingdom-home.entering .kh-top-hud {
+  animation: none;
+}
+
+.kingdom-home.entering .kh-player,
+.kingdom-home.entering .kh-resources,
+.kingdom-home.entering .kh-header-actions {
+  animation: kingdom-layer-pop .68s cubic-bezier(.2, 1.4, .35, 1) both;
+}
+
+.kingdom-home.entering .kh-resources { animation-delay: .08s; }
+.kingdom-home.entering .kh-header-actions { animation-delay: .16s; }
+
+.kingdom-home.entering .kh-dock-item,
+.kingdom-home.entering .kh-battle {
+  animation: kingdom-layer-pop .68s cubic-bezier(.2, 1.4, .35, 1) both;
+}
+
+.kingdom-home.entering .kh-dock-item:nth-child(1) { animation-delay: .02s; }
+.kingdom-home.entering .kh-dock-item:nth-child(2) { animation-delay: .08s; }
+.kingdom-home.entering .kh-battle { animation-delay: .14s; }
+.kingdom-home.entering .kh-dock-item:nth-child(4) { animation-delay: .20s; }
+.kingdom-home.entering .kh-dock-item:nth-child(5) { animation-delay: .26s; }
+
+@keyframes kingdom-layer-pop {
+  0% { opacity: 0; scale: 0; }
+  65% { opacity: 1; scale: 1.12; }
+  82% { scale: .96; }
+  100% { opacity: 1; scale: 1; }
+}

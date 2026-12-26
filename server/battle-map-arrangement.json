@@ -1,0 +1,635 @@
+{
+  "version": 1,
+  "status": "ready",
+  "updatedAt": "2026-12-03T19:14:25.000Z",
+  "layout": {
+    "version": 2,
+    "source": "[{\"key\":\"ruby:castle:0\",\"owner\":\"ruby\",\"kind\":\"castle\",\"position\":{\"x\":-47,\"z\":0}},{\"key\":\"ruby:outpost:1\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-36,\"z\":12.000000000000002}},{\"key\":\"ruby:outpost:2\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-33,\"z\":6.0000000000000036}},{\"key\":\"ruby:outpost:3\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-31,\"z\":3.552713678800501e-15}},{\"key\":\"ruby:outpost:4\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-33,\"z\":-5.9999999999999964}},{\"key\":\"ruby:outpost:5\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-36,\"z\":-11.999999999999998}},{\"key\":\"ruby:outpost:6\",\"owner\":\"ruby\",\"kind\":\"outpost\",\"position\":{\"x\":-38,\"z\":1.9984014443252818e-15}},{\"key\":\"ruby:home:7\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-57,\"z\":10.999999999999998}},{\"key\":\"ruby:home:8\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-60,\"z\":4.999999999999997}},{\"key\":\"ruby:home:9\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-61,\"z\":-1.000000000000003}},{\"key\":\"ruby:home:10\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-60,\"z\":-7.000000000000003}},{\"key\":\"ruby:home:11\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-66,\"z\":11.999999999999996}},{\"key\":\"ruby:home:12\",\"owner\":\"ruby\",\"kind\":\"home\",\"position\":{\"x\":-66,\"z\":-9.000000000000004}},{\"key\":\"player:castle:13\",\"owner\":\"player\",\"kind\":\"castle\",\"position\":{\"x\":0,\"z\":1}},{\"key\":\"player:home:14\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":11.799999999999999,\"z\":-11.979999999999999}},{\"key\":\"player:home:15\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":15.34,\"z\":-4.8999999999999995}},{\"key\":\"player:home:16\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":16.52,\"z\":2.1799999999999997}},{\"key\":\"player:home:17\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":15.34,\"z\":9.26}},{\"key\":\"player:home:18\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":22.419999999999998,\"z\":-13.16}},{\"key\":\"player:home:19\",\"owner\":\"player\",\"kind\":\"home\",\"position\":{\"x\":22.419999999999998,\"z\":11.62}},{\"key\":\"player:outpost:20\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-14.520000000000001,\"z\":-14.84}},{\"key\":\"player:outpost:21\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-18.48,\"z\":-6.92}},{\"key\":\"player:outpost:22\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-18.48,\"z\":8.92}},{\"key\":\"player:outpost:23\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-11.88,\"z\":8.92}},{\"key\":\"player:outpost:24\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-14.520000000000001,\"z\":16.84}},{\"key\":\"player:outpost:25\",\"owner\":\"player\",\"kind\":\"outpost\",\"position\":{\"x\":-11.88,\"z\":1}},{\"key\":\"ruby:wing:26\",\"owner\":\"ruby\",\"kind\":\"wing\",\"position\":{\"x\":-47,\"z\":12.5}},{\"key\":\"ruby:wing:27\",\"owner\":\"ruby\",\"kind\":\"wing\",\"position\":{\"x\":-47,\"z\":-12.5}},{\"key\":\"player:wing:28\",\"owner\":\"player\",\"kind\":\"wing\",\"position\":{\"x\":0,\"z\":-10.2}},{\"key\":\"player:wing:29\",\"owner\":\"player\",\"kind\":\"wing\",\"position\":{\"x\":0,\"z\":12.2}}]",
+    "sites": [
+      {
+        "key": "ruby:castle:0",
+        "owner": "ruby",
+        "kind": "castle",
+        "position": {
+          "x": -47.63139720814412,
+          "z": 0
+        },
+        "hex": {
+          "q": -11,
+          "r": 0
+        },
+        "footprint": [
+          {
+            "q": -11,
+            "r": 0
+          },
+          {
+            "q": -10,
+            "r": 0
+          },
+          {
+            "q": -10,
+            "r": -1
+          },
+          {
+            "q": -11,
+            "r": -1
+          },
+          {
+            "q": -12,
+            "r": 0
+          },
+          {
+            "q": -12,
+            "r": 1
+          },
+          {
+            "q": -11,
+            "r": 1
+          }
+        ]
+      },
+      {
+        "key": "ruby:outpost:1",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -32.47595264191644,
+          "z": 18.75
+        },
+        "hex": {
+          "q": -10,
+          "r": 5
+        },
+        "footprint": [
+          {
+            "q": -10,
+            "r": 5
+          }
+        ],
+        "role": "watchtower"
+      },
+      {
+        "key": "ruby:outpost:2",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -32.47595264191644,
+          "z": 11.25
+        },
+        "hex": {
+          "q": -9,
+          "r": 3
+        },
+        "footprint": [
+          {
+            "q": -9,
+            "r": 3
+          }
+        ]
+      },
+      {
+        "key": "ruby:outpost:3",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -41.13620667976083,
+          "z": -11.25
+        },
+        "hex": {
+          "q": -8,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": -8,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "ruby:outpost:4",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -32.47595264191644,
+          "z": -11.25
+        },
+        "hex": {
+          "q": -6,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": -6,
+            "r": -3
+          }
+        ],
+        "role": "armoury"
+      },
+      {
+        "key": "ruby:outpost:5",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -34.64101615137754,
+          "z": -22.5
+        },
+        "hex": {
+          "q": -5,
+          "r": -6
+        },
+        "footprint": [
+          {
+            "q": -5,
+            "r": -6
+          }
+        ],
+        "role": "bridge_head"
+      },
+      {
+        "key": "ruby:outpost:6",
+        "owner": "ruby",
+        "kind": "outpost",
+        "position": {
+          "x": -43.301270189221924,
+          "z": 15
+        },
+        "hex": {
+          "q": -12,
+          "r": 4
+        },
+        "footprint": [
+          {
+            "q": -12,
+            "r": 4
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:7",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -56.291651245988504,
+          "z": 7.5
+        },
+        "hex": {
+          "q": -14,
+          "r": 2
+        },
+        "footprint": [
+          {
+            "q": -14,
+            "r": 2
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:8",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -60.6217782649107,
+          "z": -7.5
+        },
+        "hex": {
+          "q": -13,
+          "r": -2
+        },
+        "footprint": [
+          {
+            "q": -13,
+            "r": -2
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:9",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -64.95190528383289,
+          "z": -15
+        },
+        "hex": {
+          "q": -13,
+          "r": -4
+        },
+        "footprint": [
+          {
+            "q": -13,
+            "r": -4
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:10",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -56.291651245988504,
+          "z": -15
+        },
+        "hex": {
+          "q": -11,
+          "r": -4
+        },
+        "footprint": [
+          {
+            "q": -11,
+            "r": -4
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:11",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -60.6217782649107,
+          "z": 0
+        },
+        "hex": {
+          "q": -14,
+          "r": 0
+        },
+        "footprint": [
+          {
+            "q": -14,
+            "r": 0
+          }
+        ]
+      },
+      {
+        "key": "ruby:home:12",
+        "owner": "ruby",
+        "kind": "home",
+        "position": {
+          "x": -67.11696879329399,
+          "z": 3.75
+        },
+        "hex": {
+          "q": -16,
+          "r": 1
+        },
+        "footprint": [
+          {
+            "q": -16,
+            "r": 1
+          }
+        ]
+      },
+      {
+        "key": "player:castle:13",
+        "owner": "player",
+        "kind": "castle",
+        "position": {
+          "x": 0,
+          "z": 0
+        },
+        "hex": {
+          "q": 0,
+          "r": 0
+        },
+        "footprint": [
+          {
+            "q": 0,
+            "r": 0
+          },
+          {
+            "q": 1,
+            "r": 0
+          },
+          {
+            "q": 1,
+            "r": -1
+          },
+          {
+            "q": 0,
+            "r": -1
+          },
+          {
+            "q": -1,
+            "r": 0
+          },
+          {
+            "q": -1,
+            "r": 1
+          },
+          {
+            "q": 0,
+            "r": 1
+          }
+        ]
+      },
+      {
+        "key": "player:home:14",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 6.495190528383289,
+          "z": -11.25
+        },
+        "hex": {
+          "q": 3,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": 3,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "player:home:15",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 12.990381056766578,
+          "z": -7.5
+        },
+        "hex": {
+          "q": 4,
+          "r": -2
+        },
+        "footprint": [
+          {
+            "q": 4,
+            "r": -2
+          }
+        ]
+      },
+      {
+        "key": "player:home:16",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 12.990381056766578,
+          "z": 7.5
+        },
+        "hex": {
+          "q": 2,
+          "r": 2
+        },
+        "footprint": [
+          {
+            "q": 2,
+            "r": 2
+          }
+        ]
+      },
+      {
+        "key": "player:home:17",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 10.825317547305481,
+          "z": 11.25
+        },
+        "hex": {
+          "q": 1,
+          "r": 3
+        },
+        "footprint": [
+          {
+            "q": 1,
+            "r": 3
+          }
+        ]
+      },
+      {
+        "key": "player:home:18",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 10.825317547305481,
+          "z": -11.25
+        },
+        "hex": {
+          "q": 4,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": 4,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "player:home:19",
+        "owner": "player",
+        "kind": "home",
+        "position": {
+          "x": 6.495190528383289,
+          "z": 11.25
+        },
+        "hex": {
+          "q": 0,
+          "r": 3
+        },
+        "footprint": [
+          {
+            "q": 0,
+            "r": 3
+          }
+        ]
+      },
+      {
+        "key": "player:outpost:20",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -21.650635094610962,
+          "z": -22.5
+        },
+        "hex": {
+          "q": -2,
+          "r": -6
+        },
+        "footprint": [
+          {
+            "q": -2,
+            "r": -6
+          }
+        ],
+        "role": "shrine"
+      },
+      {
+        "key": "player:outpost:21",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -19.485571585149867,
+          "z": -11.25
+        },
+        "hex": {
+          "q": -3,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": -3,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "player:outpost:22",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -15.155444566227676,
+          "z": 11.25
+        },
+        "hex": {
+          "q": -5,
+          "r": 3
+        },
+        "footprint": [
+          {
+            "q": -5,
+            "r": 3
+          }
+        ],
+        "role": "granary"
+      },
+      {
+        "key": "player:outpost:23",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -8.660254037844386,
+          "z": 7.5
+        },
+        "hex": {
+          "q": -3,
+          "r": 2
+        },
+        "footprint": [
+          {
+            "q": -3,
+            "r": 2
+          }
+        ]
+      },
+      {
+        "key": "player:outpost:24",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -15.155444566227676,
+          "z": 18.75
+        },
+        "hex": {
+          "q": -6,
+          "r": 5
+        },
+        "footprint": [
+          {
+            "q": -6,
+            "r": 5
+          }
+        ],
+        "role": "bridge_head"
+      },
+      {
+        "key": "player:outpost:25",
+        "owner": "player",
+        "kind": "outpost",
+        "position": {
+          "x": -10.825317547305481,
+          "z": -11.25
+        },
+        "hex": {
+          "q": -1,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": -1,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "ruby:wing:26",
+        "owner": "ruby",
+        "kind": "wing",
+        "position": {
+          "x": -51.96152422706631,
+          "z": 15
+        },
+        "hex": {
+          "q": -14,
+          "r": 4
+        },
+        "footprint": [
+          {
+            "q": -14,
+            "r": 4
+          }
+        ]
+      },
+      {
+        "key": "ruby:wing:27",
+        "owner": "ruby",
+        "kind": "wing",
+        "position": {
+          "x": -49.796460717605214,
+          "z": -18.75
+        },
+        "hex": {
+          "q": -9,
+          "r": -5
+        },
+        "footprint": [
+          {
+            "q": -9,
+            "r": -5
+          }
+        ]
+      },
+      {
+        "key": "player:wing:28",
+        "owner": "player",
+        "kind": "wing",
+        "position": {
+          "x": -2.1650635094610964,
+          "z": -11.25
+        },
+        "hex": {
+          "q": 1,
+          "r": -3
+        },
+        "footprint": [
+          {
+            "q": 1,
+            "r": -3
+          }
+        ]
+      },
+      {
+        "key": "player:wing:29",
+        "owner": "player",
+        "kind": "wing",
+        "position": {
+          "x": -2.1650635094610964,
+          "z": 11.25
+        },
+        "hex": {
+          "q": -2,
+          "r": 3
+        },
+        "footprint": [
+          {
+            "q": -2,
+            "r": 3
+          }
+        ]
+      }
+    ]
+  }
+}

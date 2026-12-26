@@ -1,0 +1,1505 @@
+/* Pinned to the viewport, not to the lobby it is mounted inside.
+   As `absolute` it was positioned against `.kingdom-home`, which overflows
+   by about five pixels on a short landscape phone — so the lobby sat scrolled
+   down by five, the battle map rode that scroll up with it, and a band of
+   lobby sky showed along the bottom of the battle. A full-screen overlay has
+   no business depending on how far the screen behind it happens to be
+   scrolled. Nothing in its ancestor chain is transformed, so `fixed` resolves
+   against the viewport exactly as intended. */
+.ruby-battle-map{position:fixed;inset:0;z-index:45;overflow:clip;background:#4b2033}.ruby-battle-canvas,.ruby-battle-canvas canvas{width:100%;height:100%;display:block}.ruby-selection-control:hover,.ruby-selection-control:active{transform:none!important;filter:none!important}.ruby-battle-map header{position:absolute;top:22px;left:50%;z-index:2;transform:translateX(-50%);padding:9px 22px 10px;border:4px solid #ffe59b;border-radius:21px;background:linear-gradient(#b64553,#75233c);box-shadow:0 5px #4b1a30,0 9px 15px #2715238a;color:#fff;text-align:center}.ruby-battle-map header span,.ruby-battle-map header b{display:block;white-space:nowrap}.ruby-battle-map header span{color:#ffe99b;font-size:10px;letter-spacing:1px}.ruby-battle-map header b{font-size:17px;line-height:18px}.ruby-retreat{position:absolute;top:23px;left:25px;z-index:2;border:0;border-radius:20px;background:#fff5d5;color:#6b3041;box-shadow:0 4px #9b765f;font-weight:800}.ruby-retreat-caret{font-size:30px;font-style:normal;line-height:.55}
+.ruby-chat{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:310px;overflow:hidden;border:4px solid #ffe8aa;border-radius:18px;box-shadow:0 5px #40182d,0 12px 18px #220e1c70;background:#441b2e;color:#fff}
+.ruby-chat-title,.ruby-chat-verbs,.ruby-chat-compose{flex-shrink:0}
+.ruby-chat.closed{width:190px}
+.ruby-chat-title{display:flex;box-sizing:border-box;width:100%;align-items:center;justify-content:space-between;border:0;border-radius:0;background:#c74a55;color:#fff5ba;padding:12px 14px;font:800 12px var(--kh-font);letter-spacing:1px;text-align:left}
+.ruby-chat-title:hover{transform:none!important;filter:none!important}
+.ruby-chat-title span{font-size:19px}
+.ruby-chat-log{flex:0 1 auto;min-height:0;height:164px;padding:9px 12px;overflow:auto;background:#32172791}
+.ruby-chat-log p{margin:5px 0;padding:7px 8px;border-radius:10px;background:#ffffff14;font-size:10px;line-height:14px}
+.ruby-chat-log b{color:#ffc86a}
+.ruby-chat-choices{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ruby-chat-choices button{border:2px solid #ffe8aa;border-radius:10px;background:#c74a55;color:#fff5ba;padding:6px 8px;font:800 12px var(--kh-font,Arial,sans-serif);cursor:pointer}
+.ruby-chat-compose{display:flex;gap:6px;padding:9px 10px 10px;border-radius:0 0 18px 18px}
+.ruby-chat-compose input{min-width:0;flex:1;border:2px solid #a95860;border-radius:9px;background:#281220;color:#fff;padding:8px 9px;font:700 10px var(--kh-font);outline:none}
+.ruby-chat-compose input::placeholder{color:#d8a9b0}
+.ruby-chat-compose button{width:34px;border:0;border-radius:9px;background:#eab54d;color:#61243b;font-size:16px}
+.ruby-chat-quick{display:flex;gap:6px;padding:8px 10px 0}
+.ruby-chat-quick button{border:2px solid #ffdda1;border-radius:10px;background:linear-gradient(180deg,#fff7c8,#f0cc75);color:#5a243c;font:900 11px/1 var(--kh-font,Arial,sans-serif);letter-spacing:.55px;padding:7px 8px;box-shadow:0 3px 0 #8a6230;cursor:pointer}
+.ruby-chat-quick button:hover{filter:brightness(1.06)}
+.ruby-chat-quick button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6230}
+.ruby-chat-quick button:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none;box-shadow:0 3px 0 #8a6230}
+.ruby-pan-tip{position:absolute;bottom:18px;left:50%;z-index:2;transform:translateX(-50%);padding:5px 12px;border-radius:12px;background:#371727b8;color:#ffe7ae;font-size:9px;letter-spacing:.8px;pointer-events:none}
+@media(max-width:700px){.ruby-battle-map header{top:12px;transform:translateX(-50%) scale(.78)}.ruby-retreat{top:12px;left:12px}.ruby-chat{max-height:calc(100dvh - 100px);overflow-y:auto}.ruby-pan-tip{bottom:5px;font-size:7px}}
+
+/* Enemy presence and battle conversation belong together on the right edge. */
+.ruby-commands{left:20px;right:auto}
+section[aria-label="Empress Ruby battle map"] .ruby-commands{display:none}
+.ruby-chat-stack{position:absolute;right:20px;bottom:21px;z-index:16}.ruby-chat{left:auto;right:auto;bottom:auto}
+.ruby-battle-map header,.ruby-commands{border-color:transparent}
+.ruby-ruler-thought{position:absolute;right:0;bottom:calc(100% - 16px);z-index:1;display:flex;flex-direction:column;align-items:center;width:310px;height:145px;color:#ffe99b;pointer-events:none;transform-origin:bottom right}
+.ruby-ruler-thought>b{display:block;margin:0 0 4px;color:#fff;font-size:14px;letter-spacing:1.2px;line-height:1;text-shadow:0 2px #67243d,0 4px 7px #250d1bcc}
+.ruby-ruler-thought figure{display:grid;place-items:end center;width:118px;height:126px;margin:0;overflow:visible}
+.ruby-ruler-thought img{width:119px;height:132px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #210b1dcc)}
+.ruby-chat{z-index:2;border-color:transparent}
+@media(max-width:700px){.ruby-chat{left:auto;right:8px;bottom:8px;transform-origin:bottom right}.ruby-ruler-thought{right:8px;bottom:158px;transform:scale(.72)}}
+
+.ruby-turn-indicator{position:absolute;z-index:2;color:#ffe99b;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 3px #67243d,0 6px 10px #250d1bcc;pointer-events:none}
+.ruby-battle-map[data-guided] .ruby-side-panel,
+.ruby-battle-map[data-guided] .ruby-match-clock,
+.ruby-battle-map[data-guided] .ruby-turn-limit,
+.ruby-battle-map[data-guided] .ruby-turn-indicator{display:none}
+/* Field Chat takes orders after Rowan’s opening spotlight clears. */
+.ruby-battle-map[data-guided] .ruby-chat-stack,
+.ruby-battle-map[data-chat-lesson] .ruby-chat-stack{display:block;z-index:9}
+.ruby-lesson-dim{position:absolute;inset:0;z-index:19;background:#0a0614d4;pointer-events:none;animation:ruby-lesson-dim-in .45s ease-out both}
+@keyframes ruby-lesson-dim-in{from{opacity:.55}to{opacity:1}}
+.ruby-turn-limit{position:absolute;top:18px;right:26px;z-index:8;display:grid;justify-items:end;gap:2px;padding:8px 12px;border:3px solid #fff4bc;border-radius:14px;background:#2a1840e8;box-shadow:0 4px 0 #1a0f28;color:#ffe99b;text-align:right;pointer-events:none;font:800 10px var(--kh-font,Arial,sans-serif)}
+.ruby-turn-limit>b{color:#fff;font-size:22px;letter-spacing:1px;line-height:1}
+.ruby-turn-limit>span{font-size:10px;font-weight:800;letter-spacing:1.2px;opacity:.9}
+.ruby-turn-limit.warning>b{color:#ffd16f}
+.ruby-turn-limit.urgent>b{color:#ff8d8d;animation:ruby-clock-pulse .7s ease-in-out infinite alternate}
+.ruby-turns-banner{display:block;margin-top:4px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.1px;text-shadow:0 2px #57243c}
+.ruby-match-clock{position:absolute;top:135px;left:50%;z-index:2;display:grid;justify-items:center;gap:3px;transform:translateX(-50%);color:#ffe99b;text-align:center;text-shadow:0 2px #67243d,0 4px 8px #250d1bcc;pointer-events:none}.ruby-match-clock>b{color:#fff;font-size:30px;letter-spacing:1.5px;line-height:1}.ruby-match-clock-turns{color:#fff;font:800 16px/1 var(--kh-font,Arial,sans-serif);letter-spacing:1px;text-shadow:0 3px #67243d,0 6px 10px #250d1bcc}.ruby-match-clock.warning>b,.ruby-match-clock.warning .ruby-match-clock-turns{color:#ffd16f}.ruby-match-clock.urgent>b,.ruby-match-clock.urgent .ruby-match-clock-turns{color:#ff8d8d;animation:ruby-clock-pulse .7s ease-in-out infinite alternate}@keyframes ruby-clock-pulse{from{transform:scale(.94)}to{transform:scale(1.08)}}
+.ruby-chat-resize{position:absolute;top:0;left:0;z-index:4;width:22px;height:22px;border:0;border-radius:10px 0 10px 0;background:linear-gradient(135deg,#ffe59b 0 2px,transparent 2px 5px,#ffe59b 5px 7px,transparent 7px),linear-gradient(135deg,transparent 10px,#f0b850 10px);cursor:nwse-resize;touch-action:none;opacity:.95}
+.ruby-chat-resize:hover{filter:brightness(1.08)}
+.ruby-chat-log{height:var(--ruby-chat-log-h,164px)!important;max-height:none}
+.ruby-pan-coach{position:absolute;top:50%;left:50%;z-index:3;display:grid;justify-items:center;gap:12px;width:260px;text-align:center;transform:translate(-50%,-50%);color:#ffe99b;pointer-events:none;text-shadow:0 3px #67243d,0 6px 10px #250d1bcc}
+.ruby-pan-coach>b{color:#fff;font-size:26px;letter-spacing:1.4px;animation:ruby-pan-coach-pulse 1.05s ease-in-out infinite alternate}
+.ruby-pan-coach>div{position:relative;width:112px;height:92px}
+.ruby-pan-caret{position:absolute;color:#ffe99b;font-size:30px;font-style:normal;line-height:1;animation:ruby-pan-caret-pulse .92s ease-in-out infinite alternate}
+.ruby-pan-caret.up{top:0;left:50%;transform:translateX(-50%)}.ruby-pan-caret.right{top:50%;right:0;transform:translateY(-50%);animation-delay:.18s}.ruby-pan-caret.down{bottom:0;left:50%;transform:translateX(-50%);animation-delay:.36s}.ruby-pan-caret.left{top:50%;left:0;transform:translateY(-50%);animation-delay:.54s}
+.ruby-pan-mouse{position:absolute;top:50%;left:50%;width:27px;height:39px;border:3px solid #ffe99b;border-radius:15px;transform:translate(-50%,-50%);box-shadow:0 3px #67243d}.ruby-pan-mouse:before{content:"";position:absolute;top:0;left:50%;width:3px;height:13px;background:#ffe99b;transform:translateX(-50%)}
+@keyframes ruby-pan-coach-pulse{from{transform:scale(.9);opacity:.72}to{transform:scale(1.08);opacity:1}}@keyframes ruby-pan-caret-pulse{from{opacity:.45}to{opacity:1}}@keyframes ruby-pan-hand{from{transform:translate(-3px,-2px)}to{transform:translate(4px,3px)}}
+
+/* The quick chips were styled across three breakpoints and then hidden by this
+   one rule, with nothing in the component rendering them either. They are back,
+   and they write the same sentences the parser reads. */
+.ruby-chat-compose{padding-bottom:10px;border-top:1px solid #ffffff12;background:#441b2e}.truce-flag-pole,.truce-flag-cloth,.truce-flag-symbol{position:absolute;display:block}.truce-flag-pole{left:29px;top:0;width:7px;height:51px;border-radius:5px;background:linear-gradient(90deg,#4c2a1c,#d8a85c 47%,#64351f);box-shadow:1px 2px #2c180f}.truce-flag-pole:before{content:'';position:absolute;left:-4px;top:-6px;width:15px;height:15px;border:2px solid #ffe7a3;border-radius:50%;background:#c85057}.truce-flag-cloth{left:35px;top:6px;width:104px;height:39px;border:2px solid #d7dce3;border-radius:2px 15px 15px 2px;background:linear-gradient(125deg,#fff,#dce3e9 55%,#fff);box-shadow:inset -7px 0 #b9c4cf;transform-origin:left center;animation:ruby-truce-cloth 1.7s ease-in-out infinite}.truce-flag-symbol{left:72px;top:12px;color:#9a4a55;font-size:22px;font-style:normal;text-shadow:0 1px #fff}.truce-flag-copy{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:3px 8px;box-sizing:border-box;color:#653344;font:800 8px/10px var(--kh-font);letter-spacing:.4px;text-shadow:0 1px #fff;white-space:normal}.ruby-truce-status[data-live="false"] .truce-flag-copy{color:#8d4650}.ruby-truce-lab{position:absolute;left:18px;bottom:18px;z-index:6;width:154px;padding:9px;border:2px solid #f0c85b;border-radius:12px;background:#421b2de8;box-shadow:0 4px #27111e;color:#fff5c8;font:800 9px var(--kh-font);pointer-events:auto}.ruby-truce-lab>b,.ruby-truce-lab small{display:block}.ruby-truce-lab>b{color:#ffe99b;letter-spacing:.8px}.ruby-truce-lab small{margin:3px 0 7px;color:#e5c3cb;font-size:7px;line-height:9px}.ruby-truce-lab div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ruby-truce-lab button{height:23px;border:1px solid #c78159;border-radius:6px;background:#783344;color:#fff8d8;font:800 9px var(--kh-font)}.ruby-truce-lab button[data-selected]{background:#f0bd54;color:#542139;box-shadow:0 2px #9b6134}@keyframes ruby-truce-cloth{0%,100%{transform:skewY(-2deg) scaleX(1)}50%{transform:skewY(3deg) scaleX(.91)}}
+/* 1: classic pennant. 2: treaty scroll. 3: joined standards. 4: parchment. */.truce-flag-v2 .truce-flag-pole{left:43px;top:7px;height:36px}.truce-flag-v2 .truce-flag-cloth{left:50px;top:8px;width:115px;height:29px;border-radius:16px;background:repeating-linear-gradient(90deg,#d9c691 0 8px,#fff3c8 8px 17px);box-shadow:0 3px #8e7044}.truce-flag-v2 .truce-flag-symbol{left:98px;top:10px;color:#a53c4d;font-size:19px}.truce-flag-v3 .truce-flag-pole{left:48px;height:45px}.truce-flag-v3 .truce-flag-cloth{left:55px;width:50px;border-radius:2px 0 0 14px;background:linear-gradient(135deg,#568bb6,#284f80);box-shadow:none}.truce-flag-v3 .truce-flag-cloth:after{content:'';position:absolute;left:50px;top:0;width:50px;height:39px;border:2px solid #f2c7c9;border-left:0;border-radius:0 14px 14px 0;background:linear-gradient(135deg,#cf5b64,#72293e)}.truce-flag-v3 .truce-flag-symbol{left:91px;top:11px;color:#fff0af;font-size:18px;z-index:1}.truce-flag-v4 .truce-flag-pole{display:none}.truce-flag-v4 .truce-flag-cloth{left:44px;top:2px;width:120px;height:42px;border-color:#a46e3e;border-radius:5px;background:linear-gradient(#fff4c7,#dfbf7f);box-shadow:0 4px #815132;animation:none}.truce-flag-v4 .truce-flag-symbol{left:94px;top:10px;color:#7a4932;font-size:21px}
+/* 5: sealed shield. 6: bound blades. 7: dove pennant. */.truce-flag-v5 .truce-flag-pole{display:none}.truce-flag-v5 .truce-flag-cloth{left:79px;top:0;width:50px;height:48px;border:3px solid #ffe8a1;border-radius:50% 50% 35% 35%;background:linear-gradient(#e8eef2,#8ba1b0);clip-path:polygon(50% 0,100% 18%,88% 72%,50% 100%,12% 72%,0 18%);animation:none}.truce-flag-v5 .truce-flag-symbol{left:91px;top:9px;color:#a33f4a;font-size:25px}.truce-flag-v6 .truce-flag-pole{left:75px;top:2px;height:49px;transform:rotate(-37deg)}.truce-flag-v6 .truce-flag-cloth{left:108px;top:2px;width:7px;height:49px;border-radius:5px;background:linear-gradient(90deg,#b9c9d4,#fff,#7f96a7);box-shadow:none;transform:rotate(37deg);animation:none}.truce-flag-v6 .truce-flag-symbol{left:87px;top:12px;padding:2px 8px;border-radius:12px;background:#fff;color:#c5535c;font-size:17px}.truce-flag-v7 .truce-flag-pole{left:34px}.truce-flag-v7 .truce-flag-cloth{width:112px;height:43px;border-radius:45% 55% 48% 18%;background:linear-gradient(130deg,#f6fbff,#b8e5ed);box-shadow:inset -8px 0 #8fc7d1}.truce-flag-v7 .truce-flag-symbol{left:74px;top:9px;color:#fff;font-size:26px;text-shadow:0 2px #5d9aac}
+/* 8: standard ribbon. 9: royal hanging ribbon. 10: crystal beacon. */.truce-flag-v8 .truce-flag-pole{left:34px;background:repeating-linear-gradient(45deg,#d74d55 0 5px,#fff3dc 5px 10px)}.truce-flag-v8 .truce-flag-cloth{border-color:#ffe59b;border-radius:12px 20px 20px 3px;background:linear-gradient(135deg,#fff7fb,#f2bed6 55%,#fff)}.truce-flag-v8 .truce-flag-symbol{color:#d64f7c;text-shadow:0 1px #fff}.truce-flag-v9 .truce-flag-pole{left:96px;top:0;height:55px}.truce-flag-v9 .truce-flag-cloth{left:57px;top:6px;width:82px;height:43px;border-radius:0 0 18px 18px;background:linear-gradient(90deg,#f0e6d2,#fff,#e4d7bc);box-shadow:inset 0 -6px #c6af87;animation:none}.truce-flag-v9 .truce-flag-symbol{left:87px;top:13px;color:#7f3b4d;font-size:19px}.truce-flag-v10 .truce-flag-pole{left:98px;top:33px;width:9px;height:20px;background:#50322a}.truce-flag-v10 .truce-flag-cloth{left:80px;top:0;width:44px;height:45px;border:0;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 25%,#fff,#baf5ff 24%,#4c9cd1 62%,#36518d);clip-path:polygon(50% 0,92% 28%,78% 86%,50% 100%,22% 86%,8% 28%);box-shadow:0 0 16px #8cf2ff;animation:ruby-crystal-pulse 1.5s ease-in-out infinite}.truce-flag-v10 .truce-flag-symbol{left:90px;top:9px;color:#fff;font-size:20px;text-shadow:0 0 6px #fff}@keyframes ruby-crystal-pulse{50%{filter:brightness(1.3);transform:scale(1.08)}}
+@media(max-width:700px){.ruby-truce-status{transform-origin:top center}.ruby-truce-lab{left:8px;bottom:8px;transform:scale(.78);transform-origin:bottom left}}
+.ruby-battle-map [data-keep],.ruby-battle-map [data-break]{display:inline-block!important;box-sizing:border-box;width:94px;padding:9px 2px!important;vertical-align:middle;white-space:nowrap;font-size:10px}.ruby-battle-map span[style*="color:#ffe0a3"]{color:#b8bec8!important}
+.ruby-chat-log .ruby-chat-action{background:#f0b9332b;border-left:3px solid #f0b933}.ruby-chat-log .ruby-chat-action b{color:#fff0af}.ruby-chat-log .ruby-chat-ruby-label{color:#ff6970}.ruby-chat-log .ruby-chat-you-label{color:#ffc86a}
+/* Truce events borrow the white-flag palette so they read as diplomacy, not orders. */
+.ruby-chat-log .ruby-chat-event{background:#d4d7dc26;border-left:3px solid #d4d7dc;letter-spacing:.4px}.ruby-chat-log .ruby-chat-event-label{color:#fff}
+.ruby-tribute-terms{display:grid;gap:4px;border:1px solid #f0c85b;border-radius:10px;background:#f0b93320;color:#fff5c8;font-size:9px;line-height:12px}.ruby-tribute-terms>b{color:#ffe99b;letter-spacing:.7px}.ruby-tribute-terms span{color:#f7dfe0}.ruby-tribute-terms div{display:flex;gap:5px;margin-top:3px}.ruby-tribute-terms button{flex:1;border:0;border-radius:8px;padding:6px 3px;background:#efbd51;color:#57243c;font:800 8px var(--kh-font);letter-spacing:.35px}.ruby-tribute-terms button+button{background:#7f3d4d;color:#fff3dc}
+.ruby-truce-status .truce-flag-symbol{display:none}
+.ruby-truce-status{position:absolute;left:50%;z-index:4;width:auto;height:auto;color:#ffe99b;text-align:center;pointer-events:none;transform:translateX(-50%);filter:none;background:none;border:0;box-shadow:none;animation:none;font:800 11px var(--kh-font);letter-spacing:1.3px;line-height:1.2;white-space:nowrap;text-shadow:0 2px #67243d,0 4px 8px #250d1bcc}.ruby-truce-status:before,.ruby-truce-status:after{display:none}@media(max-width:700px){.ruby-truce-status{font-size:8px;transform:translateX(-50%)}}
+.ruby-tribute-terms{margin:7px 10px}
+.ruby-tribute-terms>b{font-size:12px}.ruby-tribute-terms span{font-size:10px;line-height:14px}
+.ruby-tribute-terms{padding:11px 8px 5px}
+.ruby-tribute-terms button{font-size:10px}
+.ruby-retreat{display:inline-flex;align-items:center;gap:6px;line-height:1}.ruby-retreat span{letter-spacing:.8px}
+.ruby-retreat{padding:6px 13px;font-size:16px}.ruby-retreat span{font-size:16px}
+.ruby-battle-map header .ruby-win-hint{display:block;margin:4px auto 6px;max-width:280px;color:#ffe9c0;font-size:9px;line-height:1.35;letter-spacing:.2px;white-space:normal;opacity:.95}
+.ruby-surrender-offer{position:absolute;top:62px;left:25px;z-index:2;padding:6px 11px;border:0;border-radius:14px;background:#8b2e3e;color:#fff5d5;box-shadow:0 3px #5a1c28;font:800 11px var(--kh-font);letter-spacing:.7px;cursor:pointer}
+.ruby-surrender-offer:disabled{opacity:.55;cursor:default}
+.ruby-turn-coach{position:absolute;left:50%;bottom:max(72px,calc(env(safe-area-inset-bottom) + 56px));z-index:3;transform:translateX(-50%);padding:8px 14px;border:2px solid #fff4bc;border-radius:14px;background:#2a1840ee;color:#ffe99b;font:700 12px var(--kh-font);letter-spacing:.3px;pointer-events:none;box-shadow:0 4px 0 #1a0f28}
+.ruby-turn-coach>b{color:#fff;font-weight:900}
+.ruby-mind-row{display:grid;grid-template-columns:84px 1fr 36px;align-items:center;gap:5px;min-height:18px}.ruby-mind-row>span{overflow:hidden;color:#f7dfe0;text-overflow:ellipsis;white-space:nowrap}.ruby-mind-row>i{position:relative;display:block;height:7px;overflow:hidden;border-radius:6px;background:#251222;box-shadow:inset 0 1px #0008}.ruby-mind-row>i>em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f0bd54,#ffe99b)}.ruby-mind-row.dynamic>i:after{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#fff9d688;content:""}.ruby-mind-row.dynamic>i>em{background:linear-gradient(90deg,#7b3c55,#ff6970)}.ruby-mind-row>strong{position:relative;color:#fff;text-align:right;font-size:8px;line-height:1.1}.ruby-mind-flash{display:block;color:#ffb0a6;font-size:7px;font-style:normal;animation:ruby-mind-flash 2.8s ease forwards}@keyframes ruby-mind-flash{0%{opacity:1;transform:translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
+.ruby-end-turn-early{position:absolute;right:26px;z-index:2;border:0;border-radius:9px;background:#f0b850;box-shadow:0 3px #aa6d39;color:#63263b;padding:6px 10px;font:800 9px var(--kh-font);letter-spacing:.8px}@media(max-width:700px){.ruby-end-turn-early{transform:scale(.78);transform-origin:top right}}
+.ruby-surrender-terms{border-color:#ff8b7c;background:#8f2e3b88}.ruby-surrender-terms>b{color:#fff0bf}
+.ruby-deal-row{margin-bottom:4px;padding:4px 6px;border-radius:5px;background:#ffffff12;color:#ffe9c6;font-size:8px;line-height:12px}.ruby-deal-row:last-child{margin-bottom:0}.ruby-deal-entry{padding:5px 0;border-bottom:1px solid #ffffff14}.ruby-deal-entry:last-child{border-bottom:0;padding-bottom:0}.ruby-deal-entry>span{display:block;color:#f7dfe0;font-size:8px;line-height:12px}.ruby-deal-entry>span>i{display:block;margin-bottom:2px;color:#c79aa8;font-size:7px;font-style:normal;letter-spacing:.6px}.ruby-deal-entry>em{display:block;margin-top:3px;color:#ffc86a;font-size:7px;font-style:normal;line-height:11px}.ruby-deal-entry.breach>span{color:#ffb0a6}.ruby-deal-entry.breach>em{color:#ff8b7c}
+.ruby-progress{margin:7px auto 0;width:100%;max-width:300px}
+.ruby-progress>i{display:block;height:9px;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#8d3546,#5a1a2c);box-shadow:inset 0 2px #000a}
+.ruby-progress>i>em{display:block;height:100%;border-radius:inherit;background:linear-gradient(180deg,#8ec8f5,#2c5680 58%,#1a3858);transition:width .35s ease}
+.ruby-battle-map header .ruby-progress>span{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:5px;white-space:nowrap}
+.ruby-battle-map header .ruby-progress>span>b{display:inline-block;letter-spacing:.8px}
+.ruby-progress>span>i{color:#ffe99b;font-size:13px;font-style:normal}
+.ruby-progress .yours{color:#a9dcff}
+.ruby-progress .hers{color:#ffb3ba}
+
+.ruby-score-row{display:flex;align-items:stretch;justify-content:center;width:100%;margin:1px auto 6px;overflow:hidden;border:2px solid #ffe59b;border-radius:10px;background:#3a1424;box-shadow:0 3px 0 #2a1020}
+.ruby-score-row>strong{flex:1;min-width:0;padding:3px 0 2px;font:900 24px/1 var(--kh-font,Arial,sans-serif);letter-spacing:0;text-align:center;text-shadow:0 2px #14060c;font-variant-numeric:tabular-nums}
+.ruby-score-row>strong.yours{color:#d9f3ff;background:linear-gradient(180deg,#2c5680,#1a3858)}
+.ruby-score-row>strong.hers{color:#ffd6d9;background:linear-gradient(180deg,#8d3546,#5a1a2c)}
+.ruby-score-row>em{display:grid;place-items:center;flex:none;width:58px;margin:0;border-left:2px solid #ffe59b;border-right:2px solid #ffe59b;background:#4a1830;color:#ffe99b;font:900 13px/1 var(--kh-font,Arial,sans-serif);font-style:normal;letter-spacing:1px}
+.ruby-battle-map header .ruby-sudden-tag{display:block;box-sizing:border-box;width:100%;margin:7px 0 0;padding:4px 6px 5px;border:2px solid #ffd27a;border-radius:6px;background:linear-gradient(180deg,#7a2434,#4c1422);box-shadow:0 2px 0 #2a0c14;color:#ffe7a8;font-size:10px;font-weight:900;line-height:1.2;letter-spacing:.45px;text-align:center;text-shadow:0 1px #2a0c14;white-space:nowrap;animation:ruby-sudden-glow 1.15s ease-in-out infinite alternate}
+@keyframes ruby-sudden-glow{from{text-shadow:0 1px #2a0c14}to{text-shadow:0 1px #2a0c14,0 0 8px #ffd27a}}
+@media(prefers-reduced-motion:reduce){.ruby-battle-map header .ruby-sudden-tag{animation:none}}
+.ruby-chat-verbs{display:flex;flex-wrap:nowrap;gap:6px;padding:8px 10px 2px;background:#321727}
+.ruby-chat-verb{position:relative;flex:1 1 0;min-width:0;min-height:36px;overflow:hidden;border:2px solid #ffdda1;border-radius:10px;background:linear-gradient(180deg,#fff7c8,#f0cc75);color:#5a243c;padding:7px 4px;font:900 14px/1 var(--kh-font,Arial,sans-serif);letter-spacing:.55px;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 3px 0 #8a6230,0 10px 18px #12081255;cursor:pointer;text-shadow:0 1px #fff6da}
+.ruby-chat-verb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,#ffffff33,transparent 52%),repeating-linear-gradient(135deg,#ffffff14 0 2px,transparent 2px 8px);opacity:.18;mix-blend-mode:overlay;pointer-events:none}
+.ruby-chat-verb:hover{filter:brightness(1.06)}
+.ruby-chat-verb:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6230,0 6px 12px #12081255}
+.ruby-chat-verb:focus-visible{outline:2px solid #fff4bc;outline-offset:2px}
+.ruby-chat-verb.verb-pledge{border-color:#ffdda1;background:linear-gradient(180deg,#fff7c8,#f0cc75);color:#5a243c;box-shadow:0 3px 0 #aa6d39,0 10px 18px #12081255}
+.ruby-chat-verb.verb-pledge:active{box-shadow:0 1px 0 #aa6d39,0 6px 12px #12081255}
+.ruby-chat-verb.verb-rumor{border-color:#ffe7bf;background:linear-gradient(180deg,#fff2d6,#e9c07b);color:#5a243c;box-shadow:0 3px 0 #aa6d39,0 10px 18px #12081255}
+.ruby-chat-verb.verb-rumor:active{box-shadow:0 1px 0 #aa6d39,0 6px 12px #12081255}
+.ruby-chat-verb.verb-threaten{border-color:#ffb3ba;background:linear-gradient(180deg,#c74a55,#7b2a3b);color:#fff6d6;box-shadow:0 3px 0 #4a1627,0 10px 18px #12081255}
+.ruby-chat-verb.verb-threaten:active{box-shadow:0 1px 0 #4a1627,0 6px 12px #12081255}
+.ruby-chat-verb.verb-threaten{text-shadow:0 1px #2a0c14}
+.ruby-chat-verb.verb-bribe{border-color:#ffe0a6;background:linear-gradient(180deg,#ffd27a,#e4a83d);color:#5a243c;box-shadow:0 3px 0 #aa6d39,0 10px 18px #12081255}
+.ruby-chat-verb.verb-bribe:active{box-shadow:0 1px 0 #aa6d39,0 6px 12px #12081255}
+.ruby-field-minimap{display:block;width:100%;height:auto}
+.ruby-field-minimap-ground{fill:#2a1520;stroke:#f1ca5044;stroke-width:1.5}
+.ruby-field-minimap-split{stroke:#ffe99b33;stroke-width:1;stroke-dasharray:3 4}
+.ruby-field-minimap-side{fill:#ffb3ba;font:800 8px var(--kh-font,Arial,sans-serif);letter-spacing:.8px}
+.ruby-field-minimap-side.you{fill:#a9dcff}
+.ruby-field-minimap-dot{stroke:#fff6da88;stroke-width:.8}
+.ruby-field-minimap-dot.yours{fill:#4d80b8}
+.ruby-field-minimap-dot.hers{fill:#e23b4a}
+.ruby-field-minimap-dot.neutral{fill:#8a9096}
+.ruby-field-minimap-keep{stroke:#fff6da;stroke-width:.7;fill:none}
+.ruby-field-minimap-hint{margin:4px 2px 0;color:#ffe9c0;font:700 9px/1.3 var(--kh-font,Arial,sans-serif);letter-spacing:.3px}
+.ruby-field-minimap-names{display:block;margin-top:2px;color:#ffe99b88;font-size:8px}
+.ruby-manual-open{position:absolute;top:23px;left:147px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:#fff5d5;box-shadow:0 4px #9b765f;color:#6b3041;font:800 16px var(--kh-font)}@media(max-width:700px){.ruby-manual-open{width:28px;height:28px;font-size:13px}}
+.ruby-music-toggle{left:187px;font-size:14px}@media(max-width:700px){.ruby-music-toggle{font-size:12px}}
+.ruby-music-toggle{position:absolute;top:23px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:#fff5d5;box-shadow:0 4px #9b765f;color:#6b3041;cursor:pointer}.ruby-music-toggle.music-off{color:#8a3f48}@media(max-width:700px){.ruby-music-toggle{width:28px;height:28px}}
+/* Cap height so RECORD/MIND stay compact; new ledger lines scroll inside
+   `.ruby-side-body` instead of stretching the panel up the screen. */
+.ruby-side-panel{position:absolute;left:20px;bottom:20px;z-index:2;display:flex;flex-direction:column;width:252px;height:min(300px,calc(100vh - 160px));max-height:min(300px,calc(100vh - 160px));border:2px solid #f0c85b;border-radius:13px;background:#421b2de8;box-shadow:0 4px #27111e;color:#fff5c8;font:800 9px var(--kh-font);overflow:hidden}
+.ruby-side-tabs{display:flex;flex:0 0 auto;border-bottom:1px solid #f0c85b66}
+.ruby-side-tabs>button{position:relative;flex:1;border:0;background:#0000;color:#e0b6c2;padding:9px 4px;font:800 9px var(--kh-font);letter-spacing:.8px}
+.ruby-side-tabs>button.on{background:#ffffff14;color:#ffe99b;box-shadow:inset 0 -2px #f0c85b}
+.ruby-side-tabs>button>i{position:absolute;top:3px;right:8px;min-width:13px;height:13px;border-radius:7px;background:#ff6970;color:#fff;font-size:8px;font-style:normal;line-height:13px}
+.ruby-side-collapse{flex:0 0 34px!important;color:#ffc86a!important;font-size:13px!important}
+.ruby-side-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.ruby-side-body>section{padding:8px 10px}
+.ruby-side-body>section+section{border-top:1px solid #ffffff1f}
+.ruby-side-body>section>b{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px;color:#ffc86a;font-size:8px;letter-spacing:.8px}
+.ruby-side-body>section>b>em{color:#c79aa8;font-size:7px;font-style:normal;letter-spacing:.4px}
+.ruby-deal-empty{color:#c79aa8;font-size:8px;font-weight:700;line-height:12px}
+.ruby-sovereign-brief{background:linear-gradient(135deg,#ffcf7020,#ffffff08)}.ruby-sovereign-brief> b>em{color:#76d8bd!important}.ruby-sovereign-brief.pulse{animation:ruby-brief-pulse 1.2s ease-out}.ruby-doctrine,.ruby-intent,.ruby-observation-trace,.ruby-memory-trace{padding:6px 7px;border-radius:7px;background:#00000018}.ruby-doctrine+.ruby-intent,.ruby-intent+.ruby-observation-trace,.ruby-intent+.ruby-memory-trace,.ruby-observation-trace+.ruby-memory-trace{margin-top:5px}.ruby-doctrine>span,.ruby-intent>span,.ruby-observation-trace>span,.ruby-memory-trace>span{display:block;color:#c79aa8;font-size:7px;letter-spacing:.65px}.ruby-doctrine>p,.ruby-intent>p,.ruby-observation-trace>p,.ruby-memory-trace>p{margin:3px 0 0;color:#ffe9c6;font-size:8px;line-height:12px}.ruby-doctrine>p{color:#ffe09a;font-style:italic}.ruby-intent>small{display:block;margin-top:4px;color:#9edcc8;font-size:7px;line-height:10px}.ruby-observation-trace>p{color:#a9dcff}.ruby-observation-trace>p,.ruby-memory-trace>p{padding-top:3px;border-top:1px solid #ffffff12}.ruby-observation-trace>p:first-of-type,.ruby-memory-trace>p:first-of-type{border-top:0}
+.ruby-cause-effect{display:grid;gap:4px;margin:0 0 7px;padding:7px;border:1px solid #f0c85b55;border-radius:8px;background:#120c18d9}
+.ruby-cause-effect p{margin:0;color:#ffe9c6;font-size:8px;line-height:11px}
+.ruby-cause-effect span{display:inline-block;min-width:46px;margin-right:5px;color:#c79aa8;font-size:7px;letter-spacing:.6px}
+.ruby-cause-effect .because span{color:#a9dcff}
+.ruby-cause-effect .aim span{color:#76d8bd}
+.ruby-cause-effect .move span{color:#ffc86a}
+.ruby-cause-effect .target span{color:#f1bcff}
+.ruby-sovereign-brief .ruby-thought-speech{margin-top:7px}
+.ruby-side-body>.ruby-anticipation{margin:0;padding:8px 10px;border-bottom:1px solid #ffffff1f}
+.ruby-mind-meters{margin:6px 8px 8px;padding:0;border:1px solid #ffffff14;border-radius:8px;background:#00000022}
+.ruby-mind-meters>summary{cursor:pointer;padding:7px 8px;color:#c79aa8;font-size:7px;letter-spacing:.7px;list-style:none}
+.ruby-mind-meters>summary::-webkit-details-marker{display:none}
+.ruby-mind-meters[open]>summary{border-bottom:1px solid #ffffff12;color:#ffe59b}
+.ruby-mind-meters>section{padding:7px 8px}
+.ruby-brief-hud{position:absolute;left:20px;bottom:20px;z-index:3;width:252px;padding:9px 10px;border:2px solid #f0c85b;border-radius:13px;background:#421b2df2;box-shadow:0 4px #27111e;color:#fff5c8;font:800 9px var(--kh-font)}
+.ruby-brief-hud.pulse{animation:ruby-brief-pulse 1.2s ease-out}
+.ruby-brief-hud>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ruby-brief-hud>header span{color:#76d8bd;font-size:8px;letter-spacing:1px}
+.ruby-brief-hud>header button{border:1px solid #f0c85b88;border-radius:6px;background:#00000033;color:#ffe59b;padding:3px 7px;font:800 7px var(--kh-font);letter-spacing:.6px}
+.ruby-brief-hud p{margin:0 0 4px;color:#ffe9c6;font-size:9px;line-height:12px;font-weight:700}
+.ruby-brief-hud p:last-child{margin-bottom:0}
+.ruby-brief-hud b{display:inline-block;min-width:52px;margin-right:5px;color:#c79aa8;font-size:7px;letter-spacing:.6px}
+.ruby-brief-hud .because b{color:#a9dcff}
+.ruby-brief-hud .aim b{color:#76d8bd}
+.ruby-brief-hud .move b{color:#ffc86a}
+.ruby-brief-hud .target b{color:#f1bcff}
+@keyframes ruby-brief-pulse{0%{box-shadow:0 0 0 0 #ffc86a66,0 4px #27111e}70%{box-shadow:0 0 0 8px #ffc86a00,0 4px #27111e}100%{box-shadow:0 4px #27111e}}
+@media(max-width:700px){.ruby-brief-hud{left:8px;bottom:8px;width:214px;transform:scale(.86);transform-origin:bottom left}}
+@media(max-width:480px){.ruby-brief-hud{left:7px;width:190px;transform:scale(.78)}}
+.ruby-thoughtfield{position:relative;height:126px;margin:3px -5px 7px;border:1px solid #f0c85b44;border-radius:12px;background:radial-gradient(ellipse at 50% 52%,#e8546e25,transparent 44%),linear-gradient(135deg,#130c1fd1,#4e1e38a8);overflow:hidden;isolation:isolate}.ruby-thoughtfield:before{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 12px);content:"";pointer-events:none}.ruby-thoughtfield:after{position:absolute;inset:8px;border:1px solid #ffe59b1f;border-radius:9px;content:"";pointer-events:none}.ruby-thoughtfield svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ruby-thought-orbit{fill:none;stroke:#ffc86a2b;stroke-width:1;stroke-dasharray:2 4;animation:ruby-thought-orbit 9s linear infinite}.ruby-thought-current{fill:none;stroke:url(#thought-current);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 4;animation:ruby-thought-flow 1.8s linear infinite}.ruby-thought-current.east{animation-delay:-.45s}.ruby-thought-current.south{animation-delay:-.9s}.ruby-thought-current.west{animation-delay:-1.35s}.ruby-thoughtfield.shifted .ruby-thought-current{stroke-width:2;animation-duration:.9s}.ruby-thought-core{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:60px;height:60px;border:1px solid #ffe59b;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fff4c7,#c44b61 43%,#5a203d 72%);box-shadow:0 0 0 5px #ffc86a12,0 0 19px #ff6c7b66;color:#fff7d2;text-align:center;transform:translate(-50%,-50%)}.ruby-thought-core span,.ruby-thought-core small{display:block;font-size:6px;letter-spacing:.9px;line-height:8px}.ruby-thought-core span{color:#ffe59b}.ruby-thought-core strong{font-size:10px;line-height:10px;letter-spacing:.4px;text-shadow:0 1px #5c1f35}.ruby-thought-core small{color:#baf3df}.ruby-thought-node{position:absolute;z-index:1;display:grid;grid-template-columns:auto auto;align-items:center;gap:1px;color:#e5c3cb;font-size:6px;letter-spacing:.45px;line-height:7px;text-shadow:0 1px #210b18}.ruby-thought-node i{grid-row:1/3;display:grid;place-items:center;width:16px;height:16px;border:1px solid #ffffff31;border-radius:50%;background:#1f1024b8;color:#ffc86a;font-size:10px;font-style:normal}.ruby-thought-node b{color:#fff0b7;font-size:7px;line-height:7px}.ruby-thought-node.doctrine{left:10px;top:17px}.ruby-thought-node.observed{right:10px;top:17px}.ruby-thought-node.remembers{right:10px;bottom:16px}.ruby-thought-node.field-shift{left:10px;bottom:16px}.ruby-thought-node.observed i{color:#a9dcff}.ruby-thought-node.remembers i{color:#f1bcff}.ruby-thought-node.field-shift i{color:#76d8bd}@keyframes ruby-thought-flow{to{stroke-dashoffset:-14}}@keyframes ruby-thought-orbit{to{stroke-dashoffset:-48}}
+.ruby-thought-speech{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:5px;min-height:35px;margin:-3px -3px 7px;padding:4px 6px;border:1px solid #76d8bd65;border-radius:9px;background:linear-gradient(100deg,#0e2331d9,#45213ddd);box-shadow:inset 0 1px #ffffff16;color:#f6ead2;overflow:hidden}.ruby-thought-speech:before{position:absolute;top:0;bottom:0;left:-20%;width:18%;background:linear-gradient(90deg,transparent,#a9dcff66,transparent);content:"";transform:skewX(-22deg);animation:ruby-speech-scan 2.8s linear infinite}.ruby-thought-speech.listening{border-color:#ffc86ab0}.ruby-thought-speech.listening:before{animation-duration:.7s}.ruby-thought-wave{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:2px;height:23px}.ruby-thought-wave i{display:block;width:2px;height:7px;border-radius:3px;background:#a9dcff;box-shadow:0 0 5px #a9dcff;animation:ruby-speech-wave 1s ease-in-out infinite}.ruby-thought-wave i:nth-child(2){height:13px;animation-delay:-.16s}.ruby-thought-wave i:nth-child(3){height:18px;animation-delay:-.32s}.ruby-thought-wave i:nth-child(4){height:11px;animation-delay:-.48s}.ruby-thought-wave i:nth-child(5){height:6px;animation-delay:-.64s}.ruby-thought-speech.listening .ruby-thought-wave i{background:#ffc86a;box-shadow:0 0 5px #ffc86a;animation-duration:.52s}.ruby-thought-said,.ruby-thought-reading{position:relative;z-index:1;min-width:0}.ruby-thought-said span,.ruby-thought-reading span{display:block;color:#a9dcff;font-size:6px;letter-spacing:.65px;line-height:8px}.ruby-thought-said p{margin:0;overflow:hidden;color:#fff1d2;font-size:7px;line-height:9px;text-overflow:ellipsis;white-space:nowrap}.ruby-thought-reading{padding-left:5px;border-left:1px solid #76d8bd77;text-align:right}.ruby-thought-reading b,.ruby-thought-reading small{display:block;white-space:nowrap}.ruby-thought-reading b{color:#76d8bd;font-size:7px;line-height:8px;letter-spacing:.35px}.ruby-thought-reading small{color:#f0d4a3;font-size:6px;line-height:8px;letter-spacing:.3px}@keyframes ruby-speech-scan{to{left:118%}}@keyframes ruby-speech-wave{50%{transform:scaleY(.36);opacity:.55}}
+.ruby-thoughtfield.signal-truce{box-shadow:inset 0 0 22px #78d6ed28}.ruby-thoughtfield.signal-tribute{box-shadow:inset 0 0 22px #ffc86a32}.ruby-thoughtfield.signal-territory{box-shadow:inset 0 0 22px #76d8bd2f}.ruby-thoughtfield.signal-pledge{box-shadow:inset 0 0 22px #f1bcff30}.ruby-thoughtfield.signal-surrender,.ruby-thoughtfield.signal-withdraw{box-shadow:inset 0 0 26px #ff697044}.ruby-thought-speech.truce{border-color:#a9dcffb8;background:linear-gradient(100deg,#102b42e8,#27234ad9)}.ruby-thought-speech.truce .ruby-thought-wave i{background:#a9dcff;box-shadow:0 0 5px #a9dcff}.ruby-thought-speech.truce .ruby-thought-reading b{color:#a9dcff;text-shadow:0 0 5px #a9dcff}.ruby-thought-speech.tribute{border-color:#ffc86aa8;background:linear-gradient(100deg,#3a2816e8,#4b2632d9)}.ruby-thought-speech.tribute .ruby-thought-wave i{background:#ffc86a;box-shadow:0 0 5px #ffc86a}.ruby-thought-speech.tribute .ruby-thought-reading b{color:#ffc86a;text-shadow:0 0 5px #ffc86a}.ruby-thought-speech.territory{border-color:#76d8bdb8;background:linear-gradient(100deg,#112f2de8,#253f3bd9)}.ruby-thought-speech.territory .ruby-thought-wave i{background:#76d8bd;box-shadow:0 0 5px #76d8bd}.ruby-thought-speech.territory .ruby-thought-reading b{color:#76d8bd;text-shadow:0 0 5px #76d8bd}.ruby-thought-speech.pledge{border-color:#f1bcffb8;background:linear-gradient(100deg,#302147e8,#432b50d9)}.ruby-thought-speech.pledge .ruby-thought-wave i{background:#f1bcff;box-shadow:0 0 5px #f1bcff}.ruby-thought-speech.pledge .ruby-thought-reading b{color:#f1bcff;text-shadow:0 0 5px #f1bcff}.ruby-thought-speech.surrender,.ruby-thought-speech.withdraw{border-color:#ff8b7cae;background:linear-gradient(100deg,#48202ae8,#4d1b2dd9)}.ruby-thought-speech.surrender .ruby-thought-wave i,.ruby-thought-speech.withdraw .ruby-thought-wave i{background:#ff8b7c;box-shadow:0 0 5px #ff8b7c}.ruby-thought-speech.surrender .ruby-thought-reading b,.ruby-thought-speech.withdraw .ruby-thought-reading b{color:#ff8b7c;text-shadow:0 0 5px #ff8b7c}
+/* Collapsed: tabs only — drop the fixed height so it doesn't leave an empty box. */
+.ruby-side-panel.closed{height:auto;max-height:none}
+@media(max-width:700px){.ruby-side-panel{left:8px;width:214px;transform:scale(.86)}.ruby-chat-stack{right:8px;bottom:8px}.ruby-chat{max-width:310px}}
+
+/* The deadline owns the center below the objective; turn status stays clear on the right. */
+.ruby-battle-map header>b{font-size:13px;letter-spacing:.35px}
+
+.ruby-turn-indicator{top:72px;right:26px;left:auto;transform:none;font-size:22px;white-space:nowrap}.ruby-end-turn-early{top:104px}
+.ruby-truce-status{top:181px}
+.ruby-guard-status{top:202px;color:#a9dcff;text-shadow:0 2px #1a3350,0 4px 8px #0a1528cc}
+.ruby-tribute-status{top:223px;color:#ffc86a;text-shadow:0 2px #5a3010,0 4px 8px #2a1508cc}
+.ruby-feud-status{top:244px;color:#ff9aa8;text-shadow:0 2px #5a1828,0 4px 8px #2a0c14cc}
+.ruby-endgame-status{top:160px;color:#ffd27a;letter-spacing:2.2px;text-shadow:0 2px #5a3010,0 4px 10px #2a1508cc}
+.ruby-director-toast{position:absolute;top:72px;left:50%;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:3px solid #ffe59b;border-radius:18px;background:linear-gradient(180deg,#8a2f42,#5a1c30);box-shadow:0 5px #3a1524,0 10px 18px #1a0a1288;color:#ffe99b;pointer-events:none;transform:translate(-50%,-12px);opacity:0;animation:ruby-director-in .28s ease-out forwards}
+.ruby-director-toast.leaving{animation:ruby-director-out .35s ease-in forwards}
+.ruby-director-toast img{width:42px;height:42px;border-radius:12px;border:2px solid #ffd27a;object-fit:cover;background:#2a121c}
+.ruby-director-toast b{font:800 12px var(--kh-font);letter-spacing:1.6px;text-shadow:0 2px #3a1524;white-space:nowrap}
+@keyframes ruby-director-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes ruby-director-out{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-22px)}}
+@media(max-width:700px){.ruby-director-toast{top:54px}.ruby-director-toast img{width:34px;height:34px}.ruby-director-toast b{font-size:10px;letter-spacing:1.2px}}
+.ruby-battle-stats{display:grid;grid-template-columns:max-content max-content;column-gap:10px;row-gap:7px;width:max-content;margin:0 auto 19px;text-align:left;align-items:center;transform:translateX(-25px)}.ruby-battle-stats>div{display:contents}.ruby-battle-stats b{grid-column:2;color:#fff;font-size:15px;font-style:italic;line-height:1;transform:translateX(50px)}.ruby-battle-stats span{grid-column:1;color:#fff5d4;font-size:11px;font-weight:800;letter-spacing:.15px}
+.ruby-battle-story{margin:0 auto 16px;max-width:330px;text-align:left}.ruby-battle-story>span{display:block;margin-bottom:6px;color:#ffe99b;font-size:9px;letter-spacing:1.2px}.ruby-battle-story>p{margin:0 0 5px;color:#ffe9c6;font-size:11px;line-height:15px}.ruby-battle-story>p:last-child{margin-bottom:0}
+@media(max-width:700px){.ruby-turn-limit{top:10px;right:10px;padding:6px 9px;border-width:2px;border-radius:11px;z-index:5}.ruby-turn-limit>b{font-size:16px}.ruby-turn-limit>span{font-size:8px}.ruby-match-clock{top:106px;transform:translateX(-50%) scale(.78);transform-origin:top center}.ruby-end-turn-early{top:62px;right:13px}.ruby-endgame-status{top:124px}.ruby-truce-status{top:142px}.ruby-guard-status{top:160px}.ruby-tribute-status{top:178px}.ruby-feud-status{top:196px}}
+@media(max-width:480px){.ruby-battle-map header{top:8px;max-width:190px;padding:6px 10px;border-width:3px;border-radius:14px}.ruby-battle-map header span{font-size:7px}.ruby-battle-map header>b{font-size:11px;line-height:12px}.ruby-retreat{top:8px;left:8px;padding:4px 7px;font-size:18px;box-shadow:0 3px #9b765f}.ruby-retreat-caret{font-size:23px}.ruby-retreat span{font-size:8px}.ruby-manual-open{width:25px;height:25px;font-size:12px}.ruby-music-toggle{width:25px;height:25px;font-size:11px}.ruby-turn-indicator{right:8px}.ruby-match-clock{transform:translateX(-50%) scale(.64)}.ruby-match-clock>b{font-size:24px}.ruby-match-clock-turns{font-size:9px}.ruby-end-turn-early{top:58px;right:8px;padding:4px 6px;font-size:7px}.ruby-side-panel{left:7px;width:190px;transform:scale(.78)}.ruby-side-tabs>button{padding:7px 3px;font-size:8px}.ruby-side-body>section{padding:6px 8px}.ruby-mind-row{grid-template-columns:66px 1fr 22px;gap:3px;min-height:15px}.ruby-mind-row>span{font-size:7px}.ruby-chat-stack{right:7px;bottom:7px}.ruby-chat{width:280px;max-width:280px}.ruby-chat.closed{width:172px}.ruby-chat-title span{font-size:15px}.ruby-chat-log{padding:6px 8px}.ruby-chat-log p{margin:3px 0;padding:5px 6px;font-size:8px;line-height:11px}.ruby-chat-compose{gap:4px}.ruby-chat-compose input{padding:6px 7px;font-size:8px}.ruby-chat-compose button{width:28px;font-size:13px}.ruby-chat-quick{gap:3px}.ruby-chat-quick button{padding:4px 1px;font-size:7px}.ruby-ruler-thought{right:7px;bottom:128px;transform:scale(.58)}.ruby-truce-status{top:119px;font-size:7px}.ruby-truce-lab{left:7px;bottom:158px;transform:scale(.68);transform-origin:bottom left}.ruby-pan-tip{display:none}.ruby-battle-stats{column-gap:7px;row-gap:5px;transform:none}.ruby-battle-stats b{font-size:13px;transform:none}.ruby-battle-stats span{font-size:9px}}
+@media(max-width:480px){.ruby-side-panel{transform:scale(.64)!important}.ruby-ruler-thought{transform:scale(.46)!important}.ruby-truce-lab{transform:scale(.54)!important}.ruby-chat-title{padding:7px 9px;font-size:8px}.ruby-chat-compose{padding:5px 6px}.ruby-chat-quick{padding:4px 6px 6px}}
+
+/* Mobile battle layout.
+   A phone has height to spare and almost no width, so anything that sat beside
+   something else on desktop has to stack instead. */
+@media(max-width:700px){
+  /* The turn state cannot share a row with a centred title: its longest string,
+     "RUBY AWAITS YOUR DECISION", is 239px wide on a 375px screen and ran clean
+     through the header. Given the full width under the clock it fits at any
+     length. */
+  .ruby-turn-indicator{top:132px;right:auto;left:0;width:100%;text-align:center;font-size:13px;letter-spacing:.6px}
+  /* Retreat already fills the left gutter beside the header, so the two round
+     controls stack beneath it rather than squeezing in next to it. */
+  .ruby-manual-open{top:44px;left:8px}
+  .ruby-music-toggle{top:80px;left:8px}
+  /* Clear of the chat even when a terms card makes it tall. */
+  /* Top-left, under the controls. Bottom-left cannot work in portrait: the chat
+     is 280px wide against a 375px screen, leaving 87px of gutter — narrower than
+     the tab strip — and the chat grows taller whenever terms are on the table,
+     so any fixed offset from the bottom eventually collides. Above it there is
+     free space that nothing else wants. */
+  /* Below the commands panel's footprint, not on top of it. Both were parked at
+     the top-left within 2px of each other, so selecting a monument put BATTLE
+     COMMANDS straight over the mind and record tabs. Commands is transient and
+     keeps the higher spot; this one is always on screen, so it takes the stable
+     one underneath. */
+  .ruby-side-panel{top:250px;bottom:auto;height:min(260px,calc(100dvh - 558px));max-height:min(260px,calc(100dvh - 558px));transform-origin:top left}
+}
+@media(max-width:480px){
+  .ruby-match-clock{top:88px}.ruby-turn-indicator{top:112px;font-size:12px}
+  .ruby-manual-open{top:40px;left:8px}
+  .ruby-music-toggle{top:72px;left:8px}
+  /* Bottom-left, the same corner it uses in landscape. The note above says this
+     corner was impossible in portrait because the chat left only 87px of gutter
+     — the chat is 157px wide at this scale now, so the gutter is 188px and the
+     panel is 122px. Top-left is no longer available anyway: the commands panel
+     takes the space above the middle, and the drag coach owns the middle. */
+  .ruby-side-panel{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));height:min(240px,calc(100dvh - 300px));max-height:min(240px,calc(100dvh - 300px));transform-origin:bottom left}
+}
+
+/* Landscape phone: wide and short.
+   The rules above key off width, so an 812x375 phone was served the desktop
+   layout inside a 375px-tall window — a header 103px tall, a chat 283px tall and
+   a portrait that ran 57px off the top of the screen. Here the scarce axis is
+   vertical, so anything sized for an 800px-tall window is cut down and the
+   things that stack on a portrait phone sit side by side again. */
+@media(max-height:520px){
+  .ruby-battle-map header{top:6px;padding:5px 12px 6px;border-width:3px;border-radius:15px}
+  .ruby-battle-map header span{font-size:8px;letter-spacing:.7px}
+  .ruby-battle-map header b{font-size:12px;line-height:13px}
+  .ruby-progress{margin-top:4px;width:158px}
+  .ruby-progress>i{height:6px}
+  .ruby-progress>span{margin-top:2px}
+  .ruby-progress>span>b{font-size:7px}
+  /* Turn-limit badge owns top-right. Indicator + End Turn stack under it —
+     they used to sit at top:7px and paint over the "25 TURNS LEFT" pill. */
+  .ruby-turn-limit{top:6px;right:10px;padding:5px 9px;border-width:2px;border-radius:11px;z-index:5}
+  .ruby-turn-limit>b{font-size:16px}
+  .ruby-turn-limit>span{font-size:8px}
+  .ruby-turn-indicator{top:52px;right:10px;left:auto;width:auto;text-align:right;font-size:14px}
+  .ruby-end-turn-early{top:74px;right:10px;padding:4px 8px}
+  /* Tucked under the compact header rather than bottom-centre: on a narrow
+     landscape screen the bottom centre is where the chat panel reaches. */
+  .ruby-match-clock{top:92px;bottom:auto;transform:translateX(-50%) scale(.8);transform-origin:top center}
+  .ruby-retreat{top:8px;left:10px;padding:4px 11px;font-size:19px}
+  .ruby-retreat span{font-size:9px}
+  .ruby-manual-open{top:8px;left:120px;width:27px;height:27px;font-size:12px}
+  .ruby-music-toggle{top:8px;left:153px;width:27px;height:27px;font-size:11px}
+  /* Capped so the portrait above it still lands on screen. */
+  .ruby-chat-stack{right:10px;bottom:10px}
+  /* `.ruby-chat-log` has a fixed 164px height, so capping the chat box simply cut
+     the compose row off the bottom of the screen — you could read Ruby but not
+     answer her. Shrinking the log was not enough either: both sides can have
+     terms on the table at once, which is two cards and 288px of content in a
+     247px box.
+     So the chat scrolls as a whole, with the title pinned to its top and the
+     compose row pinned to its bottom. However many cards appear, the input stays
+     on screen and reachable. */
+  .ruby-chat{max-width:290px;overflow-y:auto;max-height:calc(100dvh - 128px)}
+  .ruby-chat-log{height:auto;max-height:132px}
+  .ruby-chat-title{position:sticky;top:0;z-index:2}
+  .ruby-chat-compose{position:sticky;bottom:0;z-index:2;background:#441b2e}
+  /* The title bar and the terms card together took 154px of a 247px chat, which
+     pushed the compose row off the bottom the moment terms appeared. */
+  .ruby-chat-title{padding:6px 10px;font-size:9px}
+  .ruby-tribute-terms{margin:0 8px 5px;padding:6px;gap:2px;font-size:8px;line-height:11px}
+  .ruby-tribute-terms>b{font-size:9px}
+  .ruby-tribute-terms div{margin-top:2px}
+  .ruby-tribute-terms button{padding:5px 3px;font-size:7px}
+  .ruby-ruler-thought{right:4px;bottom:calc(100% - 12px);transform:scale(.5)}
+  .ruby-side-panel{left:10px;bottom:10px;width:228px;height:min(240px,calc(100dvh - 62px));max-height:min(240px,calc(100dvh - 62px))}
+  .ruby-pan-coach{transform:translate(-50%,-50%) scale(.66)}
+}
+.ruby-read-note{margin-bottom:5px;padding:5px 7px;border-left:2px solid #f0c85b;border-radius:0 6px 6px 0;background:#ffffff10;color:#ffe9c6;font-size:8px;font-weight:700;line-height:12px}.ruby-read-note:last-child{margin-bottom:0}
+
+/* Final landscape-mobile scale pass. Landscape phones are wider than the
+   older max-width rules, so explicitly keep the Ruby HUD at home-screen scale. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .ruby-battle-map header { top: 8px; padding: 5px 12px 6px; border-width: 3px; border-radius: 15px}
+  .ruby-battle-map header span { font-size: 8px}
+  .ruby-battle-map header b { font-size: 12px; line-height: 13px}
+  .ruby-progress { width: 158px; margin-top: 4px}
+  .ruby-progress > i { height: 6px}
+  .ruby-progress > span { margin-top: 2px}
+  .ruby-progress > span > b { font-size: 7px}
+
+  .ruby-retreat { top: 8px; left: 8px; padding: 4px 9px; font-size: 17px}
+  .ruby-retreat span { font-size: 9px}
+  .ruby-manual-open,
+  .ruby-music-toggle { top: 8px; width: 27px; height: 27px; font-size: 11px}
+  .ruby-manual-open { left: 112px}
+  .ruby-music-toggle { left: 145px}
+  .ruby-turn-limit { top: 6px; right: 8px; padding: 5px 8px; border-width: 2px; border-radius: 11px; z-index: 5}
+  .ruby-turn-limit > b { font-size: 15px}
+  .ruby-turn-limit > span { font-size: 7px}
+  .ruby-turn-indicator { top: 50px; right: 8px; font-size: 14px}
+  .ruby-end-turn-early { top: 72px; right: 8px; padding: 4px 7px; font-size: 7px}
+  /* Clear of the banner. The header is 78–87px tall across landscape widths
+     once its own scale is applied, and the clock sat at 72px — inside it, with
+     "18:15 left" printed across the progress bar. */
+  .ruby-match-clock { transform: translateX(-50%) scale(.72); transform-origin: top center}
+  .ruby-match-clock > b { font-size: 24px}
+
+  /* Same trap as the side panel: the shorter-landscape block above anchors this
+     to the bottom for the safe area, and anchoring it at the top as well
+     stretched a 198px panel to 287px — tall enough to bury the mind and record
+     bar underneath it. Whichever end holds it, only one may. */
+  .ruby-commands { left: 8px; right: auto; top: 82px; bottom: auto; width: 158px; padding: 7px; transform: none}
+
+  .ruby-side-panel {
+    left: 8px;
+    /* `top` has to be released explicitly. The portrait block pins this panel to
+       top:152px, and a landscape phone under 700px wide matches that block too —
+       so setting only `bottom` here left it anchored at both ends and stretched
+       it into a 217px empty box on a 375px-tall screen. */
+    top: auto;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    transform: none}
+  /* Collapsed means collapsed: `.ruby-side-panel.closed` lifts the max-height for
+     the tall-window layout, and outranks every single-class rule here, so without
+     this the closed panel keeps whatever height the anchors gave it. */
+  .ruby-side-panel.closed { top: auto; height: auto; max-height: none}
+  /* Opened, it has to overlap the commands panel — a 205px commands panel and a
+     230px reading panel do not both fit in the 272px this corner has on a
+     360px-tall screen. So the one the player just opened paints in front,
+     rather than opening behind and appearing not to have opened at all. Its
+     body scrolls, and closing it gives the commands back. */
+  .ruby-side-panel:not(.closed) { z-index: 5}
+  .ruby-mind-row > span { font-size: 7px}
+  .ruby-mind-row > strong { font-size: 7px}
+
+  .ruby-chat-stack { right: 8px; bottom: calc(6px + env(safe-area-inset-bottom))}
+  /* Scrolls as a whole, with the title pinned to its top and the compose row to
+     its bottom. `overflow:hidden` here used to undo that — and because a terms
+     card is 104px inside a 245px box, it clipped the Accept and Refuse buttons
+     off the bottom. On a landscape phone no deal could be sealed or refused at
+     all: the terms arrived and the answer to them was off screen. */
+  .ruby-chat,
+  .ruby-chat.closed { transform: none !important; overflow-x: hidden; overflow-y: auto}
+  .ruby-chat-title { position: sticky; top: 0; z-index: 2}
+  .ruby-chat-compose { position: sticky; bottom: 0; z-index: 2; background: #441b2e}
+  /* Lets the log give way when a card needs the room, rather than holding a
+     fixed height and pushing the card out of the box. */
+  .ruby-chat-log { max-height: 108px}
+  /* When terms are on the table the conversation yields space to the decision,
+     so the buttons that answer them are on screen without scrolling for them.
+     Scrolling still works — this is about what the player sees first. */
+  .ruby-chat:has(.ruby-tribute-terms) .ruby-chat-log { max-height: 56px}
+  /* A 21px button is reachable but not comfortable under a thumb. */
+  .ruby-tribute-terms button { min-height: 30px}
+  .ruby-chat-log { padding: 6px 8px}
+  .ruby-chat-compose { gap: 4px}
+  .ruby-ruler-thought { right: 4px; bottom: calc(100% - 12px); width: 220px; height: 105px; transform: scale(.62); transform-origin: bottom right}
+  .ruby-ruler-thought > b { font-size: 10px}
+  .ruby-ruler-thought figure { width: 86px; height: 90px}
+  .ruby-ruler-thought img { width: 86px; height: 94px}
+
+  .ruby-truce-status { top: 130px; font-size: 7px}
+  .ruby-truce-lab { left: 8px; bottom: calc(6px + env(safe-area-inset-bottom)); width: 132px; padding: 7px; font-size: 8px}
+  .ruby-truce-lab small { margin: 2px 0 5px; font-size: 6px; line-height: 8px}
+  .ruby-truce-lab button { height: 20px; font-size: 8px}
+
+  .ruby-pan-coach { transform: translate(-50%, -50%) scale(.58)}
+
+
+
+
+}
+
+/* Final compact mobile pass: preserve room for the map and make the three
+   persistent overlays secondary to the battle itself. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .ruby-battle-map header { transform: translateX(-50%) scale(.72); transform-origin: top center}
+  .ruby-progress { margin-left: auto; margin-right: auto}
+  .ruby-match-clock { top: 72px}
+  .ruby-chat,
+  .ruby-chat.closed { width: 200px; max-width: 200px; max-height: min(215px, calc(100dvh - 66px))}
+  .ruby-chat-log { height: 88px}
+  .ruby-chat-title { padding: 6px 8px; font-size: 8px}
+  .ruby-chat-title span { font-size: 13px}
+  .ruby-chat-log p { margin: 2px 0; padding: 4px 5px; font-size: 7px; line-height: 9px}
+  .ruby-chat-compose { padding: 4px 5px 5px}
+  .ruby-chat-compose input { padding: 5px 6px; font-size: 7px}
+  .ruby-chat-compose button { width: 25px; font-size: 11px}
+  .ruby-side-panel { width: 174px; height: min(195px, calc(100dvh - 66px)); max-height: min(195px, calc(100dvh - 66px))}
+  .ruby-side-tabs > button { padding: 6px 2px; font-size: 7px}
+  .ruby-side-body > section { padding: 5px 6px}
+  .ruby-side-body > section > b { margin-bottom: 3px; font-size: 6px}
+  .ruby-mind-row { grid-template-columns: 56px 1fr 19px; gap: 2px; min-height: 13px}
+  .ruby-mind-row > span,
+  .ruby-mind-row > strong { font-size: 6px}
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .ruby-battle-map header { transform: translateX(-50%) scale(.68); transform-origin: top center}
+  .ruby-progress { margin-left: auto; margin-right: auto}
+  .ruby-match-clock { top: 76px}
+
+  .ruby-side-panel { transform: scale(.68) !important}
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .ruby-battle-map header { transform: translateX(-50%) scale(.58)}
+  .ruby-progress { margin-left: auto; margin-right: auto}
+  .ruby-match-clock { top: 68px}
+
+  .ruby-side-panel { transform: scale(.56) !important}
+}
+
+.rival-battle-shell{position:contents}
+.rival-battle-banner{position:fixed;top:78px;left:50%;z-index:46;display:flex;align-items:center;gap:8px;transform:translateX(-50%);padding:6px 12px;border:3px solid #ffe59b;border-radius:16px;background:linear-gradient(#3d5f8a,#243a58);box-shadow:0 4px #1a2a40;color:#fff;pointer-events:none}
+.rival-battle-banner img{width:36px;height:36px;object-fit:contain}
+.rival-battle-banner span{font:800 12px var(--kh-font);letter-spacing:.6px}
+.rival-battle-banner small{display:block;color:#c9dff7;font:700 8px var(--kh-font);letter-spacing:.5px}
+
+/* Battle end card: parchment/crimson, same world as the HUD. */
+/* The open book sits in the browser's modal layer, above projected map controls. */
+.battle-manual,.ruby-battle-result {
+  --battle-paper: radial-gradient(ellipse at 40% 12%, #ffefd0, transparent 75%), linear-gradient(100deg,#dec08c,#f4dfb4 15%,#f6e3ba 80%,#e7cfa2);
+  --battle-ink: #3b291e;
+  --battle-rule: #ad854d77;
+  box-sizing:border-box; padding:0; color:var(--battle-ink); font-family:var(--kh-font,'Trebuchet MS',sans-serif);
+  border:2px solid #9d713d; border-radius:8px; box-shadow:0 0 0 2px #442a1c,0 5px 0 #513526,0 18px 52px #160e0acc;
+  background:var(--battle-paper);
+}
+.battle-manual::backdrop,.ruby-battle-result::backdrop { background:#151911ad; backdrop-filter:blur(3px); }
+.battle-manual { width:min(490px,calc(100vw - 28px)); max-height:calc(100dvh - 32px); overflow:hidden; }
+.battle-manual[open] { display:flex; flex-direction:column; }
+.manual-cover,.ruby-end-footer { display:flex; align-items:center; gap:12px; flex:none; background:linear-gradient(105deg,#55212a,#82333c 62%,#55202a); color:#fff2d1; }
+.manual-cover { padding:8px 18px; border-bottom:3px double #d1a459; }
+.manual-cover img { width:44px; height:48px; object-fit:contain; filter:drop-shadow(1px 3px 1px #210e1280); }
+.manual-cover h2 { margin:0; font:700 25px/1.1 Georgia,serif; }
+.manual-cover button,.ruby-end-footer button,.ruby-guide-next { border:1px solid #9d6933; border-radius:5px; background:linear-gradient(#ffe4a3,#e0ad5b); box-shadow:inset 0 1px #fff1cc,0 2px #68432a; color:#3c211c; cursor:pointer; font:800 14px/1.1 var(--kh-font,'Trebuchet MS',sans-serif); }
+.manual-cover button,.ruby-end-footer button { margin-left:auto; padding:8px 14px; min-height:36px; }
+.manual-page { overflow:auto; min-height:0; overscroll-behavior:contain; padding:16px 24px 20px; scrollbar-color:#b88c54 #efdbb4; }
+.manual-advisor { display:flex; align-items:center; gap:10px; margin:0 0 16px; border-bottom:1px solid #b88c54; padding-bottom:8px; }
+.manual-rowan { width:clamp(82px,23vw,120px); height:138px; flex:none; }
+.manual-page h3 { font:700 24px/1.15 Georgia,serif; margin:0 0 5px; }
+.manual-page p,.manual-page dd { margin:0; font:500 16px/1.38 var(--kh-font,'Trebuchet MS',sans-serif); }
+.manual-page strong { color:#702e2c; }
+.manual-unit { display:flex; gap:12px; align-items:center; margin:12px 0; }
+.manual-unit img,.ruby-home-production-choice img { flex:none; object-fit:cover; border:1px solid #a77936; border-radius:5px; box-shadow:0 1px 2px #48251480; }
+.manual-unit img { width:51px; height:56px; }
+.manual-unit b { display:block; color:#6a2b27; font:700 18px/1.3 Georgia,serif; }
+.manual-page details,.ruby-end-record { border-top:1px solid var(--battle-rule); }
+.manual-page summary,.ruby-end-record summary { cursor:pointer; padding:9px 0; color:#623029; font:700 17px/1.25 Georgia,serif; }
+.manual-page summary::marker,.ruby-end-record summary::marker { color:#9a632d; font-size:.8em; }
+.manual-page details[open] { padding-bottom:10px; }
+.manual-page dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 12px; margin:0; }
+.manual-page dt { align-self:baseline; font:700 15px/1.45 var(--kh-font,sans-serif); color:#642e27; }
+.battle-manual :focus-visible,.ruby-battle-result :focus-visible,.ruby-guide button:focus-visible { outline:2px solid #23567b; outline-offset:2px; }
+.manual-page:focus-visible,.ruby-end-body:focus-visible { outline-offset:-3px; }
+@media(max-height:500px) {
+  .battle-manual { max-height:calc(100dvh - 14px); }
+  .manual-cover { padding:5px 14px; }
+  .manual-cover img { width:35px; height:37px; }
+  .manual-page { padding:10px 17px 14px; }
+  .manual-page p,.manual-page dd { font-size:15px; }
+}
+
+/* A castle from the board marks the result on the final page. */
+.ruby-battle-result { width:min(555px,calc(100vw - 30px)); max-height:calc(100dvh - 26px); overflow:hidden; }
+.ruby-battle-result .ruby-end-card { display:flex; flex-direction:column; max-height:calc(100dvh - 34px); padding:0; margin:0; background:transparent; border:0; box-shadow:none; color:var(--battle-ink); text-align:left; }
+.ruby-end-body { min-height:0; overflow:auto; overscroll-behavior:contain; padding:0 23px 6px; scrollbar-color:#b88c54 #efdbb4; }
+.ruby-end-hero { display:flex; align-items:center; gap:18px; padding:15px 0; }
+.ruby-end-art { position:relative; flex:none; width:128px; height:117px; display:flex; align-items:flex-end; justify-content:center; }
+.ruby-end-art::before { content:''; position:absolute; inset:65% 4% 0; background:radial-gradient(ellipse,#73502a65,transparent 65%); }
+.ruby-end-art img { position:relative; max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(1px 3px 1px #62472355); }
+.result-draw .ruby-end-art img { max-width:57%; }
+.result-draw .ruby-end-art img+img { margin-left:-12%; }
+.ruby-end-verdict h1 { margin:0 0 3px; color:#542521; font:700 clamp(37px,5vw,55px)/1 Georgia,serif; }
+.ruby-end-verdict p { margin:0; font:600 16px/1.4 var(--kh-font,sans-serif); }
+.ruby-end-score { display:flex; align-items:center; gap:14px; padding:8px 13px; border:1px solid #5f402d; border-radius:5px; background:linear-gradient(100deg,#264665,#333634 49%,#723237); color:#fff2d5; }
+.ruby-end-score>div:first-child,.ruby-end-score>div:last-child { display:flex; align-items:baseline; gap:7px; }
+.ruby-end-score>div:last-child { flex-direction:row-reverse; }
+.ruby-end-score span,.ruby-end-record small { font:700 14px/1.3 var(--kh-font,sans-serif); }
+.ruby-end-score b { font:700 30px/1 Georgia,serif; }
+.ruby-end-score-center { flex:1; text-align:center; }
+.ruby-end-score-track { height:5px; background:#d0656e; margin-top:4px; }
+.ruby-battle-map[data-rival] .ruby-end-score { background:linear-gradient(100deg,#264665,#333634 49%,color-mix(in srgb,var(--rival-ink) 55%,#121721)); }
+.ruby-battle-map[data-rival] .ruby-end-score-track { background:var(--rival-ink); }
+.ruby-battle-map[data-rival] .ruby-supply-marker[data-owner="ruby"] { border-bottom-color:var(--rival-ink); }
+.ruby-end-score-track i { display:block; height:100%; box-sizing:border-box; border-right:2px solid #f4dfaf; background:#86b9df; }
+.ruby-end-record:first-of-type { margin-top:9px; }
+.ruby-end-record small { float:right; color:#715740; }
+.ruby-end-record dl { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 8px; }
+.ruby-end-record dl div+div { border-left:1px solid var(--battle-rule); padding-left:9px; }
+.ruby-end-record dt,.ruby-end-record p { margin:0 0 4px; font:500 15px/1.3 var(--kh-font,sans-serif); }
+.ruby-end-record dd { margin:0; font:700 20px/1.1 Georgia,serif; }
+.ruby-end-footer { padding:10px 20px; border-top:3px double #cba46b; flex-wrap:wrap; }
+.ruby-end-footer strong { display:flex; align-items:center; gap:5px; font-size:16px; }
+.ruby-end-footer img { width:28px; height:29px; object-fit:contain; }
+@media(max-width:500px),(max-height:500px){
+  .ruby-end-art { width:83px; height:78px; }
+  .ruby-end-hero { padding:8px 0; gap:12px; }
+  .ruby-end-body { padding:0 16px 3px; }
+  .ruby-end-footer { padding:7px 14px; }
+  .ruby-end-record summary { padding:7px 0; }
+  .ruby-end-record dl { grid-template-columns:repeat(2,1fr); }
+}
+
+
+
+/* The objective card, the clock, and the corner controls used to be pinned to
+   fixed pixels, so a taller card landed on the clock and Surrender landed on
+   Retreat. Each cluster is a column now, so the pieces stack instead of paint
+   over each other. */
+.ruby-battle-map .ruby-top-stack{
+  position:absolute;
+  top:14px;
+  left:50%;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:max-content;
+  max-width:min(420px,calc(100vw - 340px));
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.ruby-battle-map .ruby-top-stack header[data-peek]{opacity:.12}
+.ruby-battle-map .ruby-top-stack header{
+  transition:opacity .12s;
+  position:relative;
+  top:auto;
+  left:auto;
+  max-width:100%;
+  transform:none;
+}
+.ruby-battle-map .ruby-top-stack .ruby-match-clock{
+  position:relative;
+  top:auto;
+  right:auto;
+  bottom:auto;
+  left:auto;
+  gap:6px;
+  transform:none;
+}
+.ruby-battle-map .ruby-top-stack .ruby-match-clock>b{line-height:1.05}
+.ruby-chat-stack .ruby-ruler-thought{bottom:calc(100% + 8px);left:0;right:0;width:auto;align-items:center;text-align:center}
+.ruby-chat-stack:has(.ruby-chat.closed) .ruby-ruler-thought{width:190px}
+.ruby-battle-map .ruby-chat-compose input{
+  font:700 15px/20px var(--kh-font);
+}
+.ruby-battle-map .ruby-chat-compose button{
+  width:42px;
+  font-size:18px;
+}
+.ruby-battle-map .ruby-top-right .ruby-turn-limit{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:700 30px/1 var(--kh-font,Arial,sans-serif);letter-spacing:1.5px;text-align:right;white-space:nowrap;text-shadow:0 3px #67243d,0 6px 10px #250d1bcc}
+.ruby-battle-map .ruby-top-right .ruby-turn-limit.warning{color:#ffd16f}
+/* Headline clock wipes the badge; overtime has to be restated here or it stays white. */
+.ruby-battle-map .ruby-top-right .ruby-turn-limit.sudden{color:#ffe28a;text-shadow:0 3px #5c1828,0 0 12px #ffb03acc,0 6px 10px #250d1bcc;box-shadow:inset 0 -4px 0 #f0b850;font-variant-numeric:tabular-nums}
+.ruby-battle-map[data-guided] .ruby-turn-limit{display:none}
+@media(max-width:480px){}
+@media(max-width:1024px) and (orientation:landscape){}
+.ruby-battle-map .ruby-top-stack .ruby-director-toast{
+  position:relative;
+  top:auto;
+  left:auto;
+  transform:none;
+  animation:ruby-director-in-flow .28s ease-out forwards;
+}
+@keyframes ruby-director-in-flow{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:none}
+}
+.ruby-battle-map .ruby-top-left,
+.ruby-battle-map .ruby-top-right{
+  position:absolute;
+  top:16px;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  pointer-events:none;
+}
+.ruby-battle-map .ruby-top-left{left:16px;align-items:flex-start}
+.ruby-field-map{pointer-events:auto;border:2px solid #f1ca50;background:#3a1828;box-shadow:0 8px 10px #250d1bcc}
+.ruby-field-map-key{display:flex;align-items:center;justify-content:center;margin:0 2px 4px;color:#fff6da;font:800 11px/1 var(--kh-font,Arial,sans-serif);letter-spacing:1.2px;text-align:center}
+.ruby-field-map-cols{display:flex;gap:8px}
+.ruby-field-map ol{list-style:none;margin:0;padding:0;flex:1;min-width:0}
+.ruby-field-map li{display:flex;align-items:center;gap:4px;min-height:15px;color:#fff6da;font:700 12px/1.15 Arial,sans-serif;white-space:nowrap}
+.ruby-field-map li.side{margin-bottom:2px;color:#ffe99b;font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.ruby-field-map li i{width:7px;height:7px;border-radius:2px;flex:none}
+.ruby-field-map li[data-kind="outpost"] i{border-radius:50%}
+.ruby-field-map li[data-kind="castle"] i{width:9px;height:9px}
+.ruby-field-map li.yours i{background:#4d80b8}
+.ruby-field-map li.hers i{background:#e23b4a}
+.ruby-selection-name{color:#fff;font:800 14px/1.1 Arial,sans-serif;letter-spacing:.3px;text-shadow:0 2px #2a101c;white-space:nowrap}
+.ruby-selection-toolbar{box-sizing:border-box;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;border:2px solid #d6aa5d;background:linear-gradient(#793041,#421823);box-shadow:0 4px 0 #281018,0 8px 18px #180b18a6}
+.ruby-selection-toolbar .ruby-selection-close{position:absolute;top:4px;right:4px;width:26px;height:26px;padding:0;display:grid;place-items:center;border:1px solid #b88b54;border-radius:50%;background:#56232b;color:#ffe8b0;box-shadow:inset 0 1px #bf816866;font:700 13px/1 Arial,sans-serif;cursor:pointer}
+.ruby-selection-toolbar .ruby-selection-name{padding:3px 24px;flex-basis:100%;text-align:center;white-space:normal;line-height:1.3;color:#fff0cb}
+.ruby-home-production{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:1px solid #d6aa5d80}
+.ruby-home-production[hidden]{display:none}
+.ruby-home-production-status{grid-column:1/-1;text-align:center;color:#ffe4a1;font:800 16px/1.3 Arial,sans-serif}
+.ruby-home-production-choice{display:flex;align-items:center;justify-content:center;border:2px solid #ac7d49;background:linear-gradient(#f8e8c2,#dfc297);color:#532a26;box-shadow:0 3px #291218;cursor:pointer;font:800 16px/1.1 Arial,sans-serif}
+.ruby-home-production-choice[aria-pressed="true"]{border-color:#ffe9a4;background:linear-gradient(#ffdf88,#dca243);color:#381b17;box-shadow:0 3px #291218,inset 0 0 0 1px #fff0b8,0 0 10px #ffd27566}
+.ruby-home-production-check{width:12px;visibility:hidden}
+.ruby-home-production-choice[aria-pressed="true"] .ruby-home-production-check{visibility:visible}
+.ruby-home-production-choice:focus-visible{outline:3px solid #fff5cc;outline-offset:3px}
+.ruby-home-production-choice:disabled{opacity:.55;cursor:not-allowed}
+.ruby-supply-marker{position:absolute;white-space:pre-line;transform:translate(-50%,-100%);pointer-events:none;width:max-content;max-width:min(410px,calc(100% - 16px));box-sizing:border-box;border:2px solid #ffe5a0;background:linear-gradient(#77402c,#3b211b);box-shadow:0 3px #24120e,0 0 15px #f8c75b66;color:#fff0bb;font:900 16px/1.25 Arial,sans-serif;text-align:center;z-index:7}
+.ruby-supply-marker[data-owner="player"]{border-bottom:4px solid #78c6ff}
+.ruby-supply-marker[data-owner="ruby"]{border-bottom:4px solid #ee6974}
+.ruby-supply-marker[hidden]{display:none}
+@media(max-height:500px){
+  .ruby-selection-toolbar{gap:6px!important}
+  .ruby-home-production-choice{position:relative}
+  .ruby-home-production-check{top:4px;right:5px}
+}
+.ruby-tribute-payers{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ruby-tribute-payers small{flex-basis:100%;color:#5a3144}
+.ruby-tribute-payers button{border:0;border-radius:8px;background:#f3e2c8;color:#3a1828;padding:6px 8px;font:700 13px Arial,sans-serif;cursor:pointer}
+.ruby-tribute-payers button.chosen{background:#f1ca50}
+@media(max-height:700px){
+  .ruby-field-map li{font-size:10px;min-height:13px}
+}
+.ruby-battle-map .ruby-top-right{right:16px;align-items:flex-end;max-width:320px}
+.ruby-turn-actions:not(:has(.ruby-end-turn-early:is(:hover,:focus-visible))) + .ruby-end-turn-detail[data-routine]{display:none}
+.ruby-end-turn-detail{max-width:132px;color:#fff2d1;font:700 11px/1.25 system-ui;text-align:right;text-shadow:0 1px 3px #2c1622}
+.ruby-battle-map .ruby-top-left-tools{display:flex;align-items:center;gap:8px}
+.ruby-battle-map .ruby-top-left .ruby-retreat,
+.ruby-battle-map .ruby-top-left .ruby-manual-open,
+.ruby-battle-map .ruby-top-left .ruby-music-toggle,
+.ruby-battle-map .ruby-top-left .ruby-surrender-offer,
+.ruby-battle-map .ruby-top-right .ruby-turn-limit,
+.ruby-battle-map .ruby-top-right .ruby-turn-indicator,
+.ruby-battle-map .ruby-top-right .ruby-end-turn-early{
+  position:relative;
+  top:auto;
+  right:auto;
+  left:auto;
+  transform:none;
+  pointer-events:auto;
+}
+.ruby-battle-map .ruby-top-left .ruby-retreat-caret{font-size:18px;line-height:1}
+.ruby-battle-map .ruby-top-right .ruby-turn-indicator{
+  width:auto;
+  max-width:160px;
+  text-align:right;
+  white-space:normal;
+}
+.ruby-battle-map .ruby-endgame-status{top:230px}
+.ruby-battle-map .ruby-truce-status{top:252px}
+.ruby-battle-map .ruby-guard-status{top:274px}
+.ruby-battle-map .ruby-tribute-status{top:296px}
+.ruby-battle-map .ruby-feud-status{top:318px}
+@media(max-width:900px){
+  .ruby-battle-map .ruby-top-stack{
+    max-width:calc(100vw - 500px);
+    transform:translateX(-50%) scale(.88);
+    transform-origin:top center;
+  }
+}
+@media(max-height:520px){
+  .ruby-battle-map .ruby-top-stack{top:6px;transform:translateX(-50%) scale(.76);transform-origin:top center}
+  .ruby-battle-map .ruby-top-left,
+  .ruby-battle-map .ruby-top-right{top:6px}
+  .ruby-battle-map .ruby-endgame-status{top:150px}
+  .ruby-battle-map .ruby-truce-status{top:168px}
+  .ruby-battle-map .ruby-guard-status{top:186px}
+  .ruby-battle-map .ruby-tribute-status{top:204px}
+  .ruby-battle-map .ruby-feud-status{top:222px}
+}
+
+/* Pending offers can also be reopened from Field Chat. */
+.ruby-terms-doc{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:8px 10px;
+  padding:8px 8px 8px 10px;
+  border:1px solid #e7d3a8;
+  border-radius:6px;
+  background:linear-gradient(#fffdf8,#f4e6c8);
+  box-shadow:0 2px 0 #c4a574;
+}
+.ruby-terms-doc-page{
+  position:relative;
+  flex:none;
+  width:28px;
+  height:36px;
+  background:#fff;
+  border:1px solid #d9c49a;
+  box-shadow:2px 2px 0 #c4a574;
+}
+.ruby-terms-doc-page:before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  border-width:0 9px 9px 0;
+  border-style:solid;
+  border-color:#f4e6c8 #c4a574 #f4e6c8 #f4e6c8;
+}
+.ruby-terms-doc-page:after{
+  content:"";
+  position:absolute;
+  left:5px;
+  right:8px;
+  top:12px;
+  height:2px;
+  background:#e4d3b0;
+  box-shadow:0 5px 0 #e4d3b0,0 10px 0 #e4d3b0;
+}
+.ruby-terms-doc>b{
+  flex:1;
+  min-width:0;
+  color:#3a2416;
+  font:800 14px/1.1 var(--kh-font,Arial,sans-serif);
+  letter-spacing:.6px;
+}
+.ruby-terms-doc>button{
+  flex:none;
+  border:0;
+  border-radius:10px;
+  background:#f0b850;
+  box-shadow:0 3px #aa6d39;
+  color:#57243c;
+  padding:8px 10px;
+  font:800 12px var(--kh-font,Arial,sans-serif);
+  letter-spacing:.4px;
+  cursor:pointer;
+}
+/* A nonmodal dispatch rises from the map edge; the rest of the field stays interactive. */
+.ruby-terms-sheet{
+  position:absolute;
+  left:16px;
+  bottom:0;
+  z-index:40;
+  width:min(370px,calc(100vw - 32px));
+  animation:ruby-dispatch-rise .38s cubic-bezier(.2,.8,.2,1) both;
+}
+@media(min-width:961px){
+  .ruby-terms-sheet{left:auto;right:min(calc(100% - 386px),calc(var(--offer-chat-width,200px) + 34px));bottom:21px}
+}
+.ruby-battle-map[data-onboard-terms] .ruby-turn-actions,
+.ruby-battle-map[data-onboard-terms] .ruby-end-turn-detail{display:none}
+@keyframes ruby-dispatch-rise{from{transform:translateY(105%);opacity:.3}to{transform:translateY(0);opacity:1}}
+.ruby-terms-paper{
+  position:relative;
+  max-height:min(62vh,570px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid #d8bb7c;
+  border-bottom:0;
+  border-radius:5px 18px 0 0;
+  background:repeating-linear-gradient(0deg,#d9bd7a08 0 1px,transparent 1px 4px),linear-gradient(105deg,#ebd5a8,#fff7df 14%,#f5e5bf 88%,#d7b977);
+  box-shadow:0 -5px 28px #180e1655,inset 5px 0 10px #b2944f20;
+  color:#3a2416;
+  scrollbar-width:thin;
+  scrollbar-color:#b99454 #f5e5bf;
+}
+
+
+dialog.ruby-forfeit{position:fixed;inset:0;margin:auto;padding:22px;width:min(360px,90vw);max-height:90dvh;border-radius:18px;pointer-events:auto}
+dialog.ruby-forfeit::backdrop{background:#130e20a8}
+.ruby-terms-close{position:absolute;top:9px;right:9px;width:32px;height:32px;border:0;border-radius:50%;background:#e7d1a8;color:#3a2416;font:800 22px/1 Arial,sans-serif;cursor:pointer}
+.ruby-terms-paper .ruby-tribute-terms,
+.ruby-terms-paper .ruby-surrender-terms{display:grid;gap:12px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#3a2416;font-size:15px;line-height:1.5}
+.ruby-terms-paper .ruby-tribute-terms>b{padding-right:24px;color:#3a2416;font-size:20px;line-height:1.2;letter-spacing:.3px}
+.ruby-terms-paper .ruby-tribute-terms span,
+.ruby-terms-paper .ruby-tribute-terms small{display:block;color:#4a3020;font-size:15px;line-height:1.5}
+.ruby-terms-paper .ruby-tribute-terms small{font-size:15px;color:#715430}
+.ruby-terms-paper .ruby-tribute-terms div{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.ruby-terms-paper .ruby-tribute-terms button{flex:1;min-height:44px;border:1px solid #bd8e37;border-radius:6px;padding:9px 10px;background:#efc467;box-shadow:0 2px #aa7a39;color:#402d12;font:800 14px/1.3 var(--kh-font,Arial,sans-serif);letter-spacing:.3px;cursor:pointer}
+.ruby-terms-paper .ruby-tribute-terms button+button{background:#f7ebd0;box-shadow:0 2px #b59c73;color:#533a24}
+.ruby-terms-paper .ruby-tribute-terms button:disabled{opacity:.45;cursor:not-allowed}
+.ruby-terms-paper .ruby-tribute-terms .ruby-deal-place{display:inline;min-height:0;padding:1px 3px;margin:0 1px;background:#ffe09c;border:0;border-bottom:2px solid #b9841e;border-radius:3px;box-shadow:none;color:#49320e;font:700 15px/1.6 var(--kh-font,Arial,sans-serif);letter-spacing:0;box-decoration-break:clone}
+.ruby-terms-paper button:focus-visible{outline:3px solid #927019;outline-offset:3px}
+.ruby-terms-paper .ruby-tribute-terms .ruby-deal-place:hover,
+.ruby-terms-paper .ruby-tribute-payers button:hover,
+.ruby-terms-paper .ruby-tribute-payers button.chosen{background:#ffd45c;color:#362300}
+.ruby-terms-paper .ruby-tribute-payers small{flex-basis:100%}
+.ruby-terms-paper .ruby-tribute-payers button{flex:0 1 auto}
+.ruby-deal-map-label{position:absolute;transform:translate(-50%,-100%);border:2px solid #ffd45c;border-radius:6px;background:#392c0cf2;color:#ffe7a0;padding:5px 9px;font:800 13px/1.2 var(--kh-font,Arial,sans-serif);box-shadow:0 3px 12px #0008;pointer-events:none;white-space:nowrap;z-index:8}
+.ruby-deal-map-label[hidden]{display:none}
+.ruby-terms-tabs{position:absolute;left:16px;bottom:12px;z-index:40;display:flex;gap:8px}
+.ruby-terms-tabs button{padding:12px;border:1px solid #ba985b;border-radius:7px;background:#f7e5bc;color:#4a3020;font-weight:800;box-shadow:0 3px 12px #0005;cursor:pointer}
+/* The dispatch has priority over the potions and Rowan in the same corner. */
+.ruby-battle-map[data-terms-open] .ruby-potion-station,
+.ruby-battle-map[data-terms-open] .ruby-guide{visibility:hidden;pointer-events:none}
+@media(max-width:960px){.ruby-battle-map[data-terms-open] .ruby-chat-stack{visibility:hidden;pointer-events:none}}
+@media(max-width:640px){
+  .ruby-terms-sheet{left:8px;width:min(350px,calc(100vw - 16px))}
+  .ruby-terms-paper{max-height:48dvh}
+  .ruby-terms-paper .ruby-tribute-terms>b{font-size:18px}
+
+  .ruby-battle-map[data-terms-open] .ruby-chat-stack{visibility:hidden;pointer-events:none}
+}
+@media(max-height:520px){.ruby-terms-paper{max-height:70dvh}}
+@media(prefers-reduced-motion:reduce){.ruby-terms-sheet{animation:none}}
+
+.ruby-chat-quick{flex-wrap:wrap}
+.ruby-sfx-toggle { font: 800 8px var(--kh-font, Arial, sans-serif); letter-spacing: 0; }
+.ruby-chat-log p:not(.ruby-chat-action):not(.ruby-chat-event) { font-style: italic; }
+.ruby-chat-log .ruby-chat-action,
+.ruby-chat-log .ruby-chat-event { font-style: normal; }
+
+/* Ruby's 2D portrait is gone: she is a 3D genie on her palace, and her mood
+   tag floats above her head (positioned every frame from the render loop). */
+.ruby-queen-mood{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform;transition:opacity .25s;opacity:0}
+.ruby-queen-mood>b{display:block;margin-bottom:6px;padding:5px 13px;border:2px solid #f0c85b;border-radius:999px;background:#3a0f22e6;box-shadow:0 0 12px #ff2a5566,0 3px 0 #1d0712;color:#fff;font-size:13px;letter-spacing:1.2px;line-height:1;white-space:nowrap;text-shadow:0 2px #67243d}
+@media(max-width:700px){.ruby-queen-mood>b{padding:4px 9px;font-size:10px}}
+
+/* Gem purse: sits just left of the objective banner. Earned gems fly into it. */
+.ruby-battle-map header .battle-resources{position:absolute;left:50%;top:100%;margin-top:6px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ruby-battle-map header .battle-stores{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 6px;border:2px solid #d7af65;border-radius:999px;background:#241913f5;box-shadow:0 3px 0 #160e07;color:#ffdb99;font:600 13px/1 system-ui;letter-spacing:0;text-transform:none}
+.ruby-battle-map header .battle-stores span{display:flex;align-items:center;gap:4px;color:inherit;font:inherit;letter-spacing:inherit}
+.battle-stores span+span{border-left:1px solid #c49a5e80;padding-left:7px}
+.battle-stores strong{color:#fff;font:800 18px/1 system-ui}
+.battle-stores img.order-resource{width:28px;height:28px}
+.ruby-battle-map header .ruby-gem-counter{position:relative;display:flex;align-items:center;gap:5px;padding:3px 13px 3px 6px;border:2px solid #bfeaff;border-radius:999px;background:#12304ae6;box-shadow:0 3px 0 #0a1c2c,0 0 12px #35d6ff55;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.ruby-battle-map header .ruby-gem-counter strong{color:#fff;font:800 18px/1 var(--kh-font,Arial,sans-serif);letter-spacing:.5px}
+.ruby-battle-map header .ruby-gem-counter img{filter:drop-shadow(0 0 5px #35d6ffaa)}
+.ruby-battle-map header .ruby-gem-counter em{position:absolute;left:50%;top:100%;margin-top:4px;color:#9be9ff;font:800 18px/1 var(--kh-font,Arial,sans-serif);font-style:normal;white-space:nowrap;text-shadow:0 2px #0a1c2c;animation:ruby-gem-gain 1.6s ease-out both}
+@keyframes ruby-gem-gain{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}70%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-14px) scale(1)}}
+.manual-page p + h3 { margin-top: 14px; }
+.ruby-battle-map header[data-compact-score] :is(.ruby-objective-title,.ruby-objective-detail) { display:none }
+.ruby-battle-map .ruby-top-stack header[data-compact-score] .ruby-progress { margin-top:0 }
+/* On narrow screens the minimap owns the left; tuck the purse under the banner. */
+@keyframes ruby-gem-gain-side{0%{opacity:0;transform:translate(-8px,-50%)}15%,70%{opacity:1;transform:translate(0,-50%)}100%{opacity:0;transform:translate(0,-120%)}}
+
+/* Objective banner: a larger share-of-the-field bar. */
+.ruby-battle-map header .ruby-objective-title{display:block;white-space:normal}
+.ruby-objective-detail{margin:4px auto 0;max-width:300px;color:#fff2d1;font:700 11px/1.25 system-ui}
+.ruby-battle-map header .ruby-progress{max-width:100%}
+.ruby-battle-map header .ruby-progress>i{border:2px solid #ffe59b;border-radius:8px;background:linear-gradient(180deg,#8d3546,#5a1a2c);box-shadow:inset 0 2px #000a,0 2px 0 #3a1422}
+
+/* Queen's Potions: bigger text, and hidden until the pointer comes near the
+   bottom-left corner. The padded station is the hover zone. Touch screens have
+   no hover, so they always show it. */
+.ruby-battle-map .ruby-potion-station{left:12px!important;bottom:10px!important;pointer-events:none!important}
+.ruby-potion-station :is(.ruby-queen-potion-group,.ruby-player-potion-group,.ruby-queen-potion-badge,.ruby-player-potion-badge){pointer-events:auto}
+.ruby-bridge-closed{position:absolute;transform:translate(-50%,-50%);pointer-events:none;background:#651727f2;border:1px solid #ffcb94;color:white;font:700 12px/1.3 system-ui;padding:3px 7px;border-radius:8px;white-space:nowrap}
+.ruby-potion-result{align-self:flex-start;max-width:min(280px,42vw);padding:6px 10px;border:1px solid #ffd27a;border-radius:12px;background:#331824f5;color:#fff4d2;font:700 13px/1.3 Arial,sans-serif}
+.ruby-potion-station :is(.ruby-queen-potion-badge,.ruby-player-potion-badge):hover{z-index:2}
+@media(max-width:1160px){
+  .ruby-potion-station :is(.ruby-queen-potion-badge,.ruby-player-potion-badge){padding:3px 5px!important;gap:2px!important}
+  .ruby-potion-station :is(.ruby-queen-potion-badge,.ruby-player-potion-badge)>span{font-size:10px!important}
+}
+@media(max-width:870px){
+  .ruby-potion-station :is(.ruby-queen-potion-badge,.ruby-player-potion-badge)>span{display:none}
+}
+/* ---------- First-match onboarding with Rowan ---------- */
+/* Keep the board clear during the first home choice. Reveal the score on the first march. */
+.ruby-battle-map[data-onboard] .ruby-top-right,
+.ruby-battle-map[data-onboard] .ruby-chat-stack,
+.ruby-battle-map[data-guided] .ruby-potion-station,
+.ruby-battle-map[data-onboard] .ruby-potion-station,
+.ruby-battle-map[data-onboard] .ruby-side-panel,
+.ruby-battle-map[data-onboard] .ruby-queen-mood,
+.ruby-battle-map[data-onboard] .ruby-pan-coach,
+
+.ruby-battle-map[data-onboard] .ruby-top-left-tools>:not(.ruby-retreat),
+.ruby-battle-map[data-onboard] .ruby-top-stack{display:none!important}
+.ruby-battle-map[data-onboard="move"] .ruby-top-stack,
+.ruby-battle-map[data-onboard="archers"] .ruby-top-stack,
+.ruby-battle-map[data-onboard="attack"] .ruby-top-stack,
+.ruby-battle-map[data-onboard="leaving"] .ruby-top-stack{display:flex!important}
+.ruby-battle-map[data-hud-reveal] .ruby-top-right,
+.ruby-battle-map[data-hud-reveal] .ruby-chat-stack,
+.ruby-battle-map[data-hud-reveal] .ruby-potion-station,
+.ruby-battle-map[data-hud-reveal] .ruby-top-left>:not(.ruby-top-left-tools),
+.ruby-battle-map[data-hud-reveal] .ruby-top-left-tools>:not(.ruby-retreat){animation:ruby-hud-reveal .9s ease-out both}
+@keyframes ruby-hud-reveal{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+
+.ruby-guide{position:absolute;left:10px;bottom:0;z-index:11;display:flex;align-items:flex-end;gap:0;pointer-events:none;animation:ruby-guide-rise .7s cubic-bezier(.2,1.25,.4,1) both}
+.ruby-guide.leaving{animation:ruby-guide-fall .95s cubic-bezier(.5,-0.4,.8,.4) both}
+@keyframes ruby-guide-rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes ruby-guide-fall{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-34px) rotate(-4deg)}100%{transform:translateY(125%) rotate(10deg)}}
+.ruby-guide-sprite{width:144px;height:174px;flex:none;filter:drop-shadow(0 10px 10px #0007)}
+.ruby-guide-card{position:relative;box-sizing:border-box;width:min(305px,46vw);margin:0 0 38px -10px;padding:12px 15px 10px;border:2px solid #a57a42;border-radius:6px;background:radial-gradient(ellipse at 48% 0,#fff2cd,transparent 85%),linear-gradient(105deg,#e5c696,#f2dcb3 57%,#e2c392);box-shadow:inset 0 0 0 1px #fff0c8,0 2px 0 1px #543923,0 6px 12px #170f0c75;color:#3d2a21;pointer-events:none;animation:ruby-guide-card .2s ease-out both}
+.ruby-guide-card::before{content:"";position:absolute;left:-7px;bottom:24px;width:9px;height:9px;transform:rotate(45deg);border:solid #a57a42;border-width:0 0 2px 2px;background:#e6ca9e}
+@keyframes ruby-guide-card{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.ruby-guide-title{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.ruby-guide-title b{padding:2px 8px 3px;background:#702a32;color:#fff1c9;border-block:1px solid #a87842;font:700 14px/1.2 Georgia,serif}
+.ruby-guide-title span{color:#553224;font:700 18px/1.1 Georgia,serif}
+.ruby-guide-card p{margin:0;font:600 15px/1.35 var(--kh-font,'Trebuchet MS',sans-serif)}
+.ruby-guide-actions{display:flex;align-items:center;gap:12px;margin-top:7px}
+.ruby-guide-next{padding:6px 14px;min-height:29px}
+.ruby-guide-next:hover,.manual-cover button:hover,.ruby-end-footer button:hover{filter:brightness(1.07)}
+.ruby-guide-skip{margin-left:auto;padding:6px 3px;border:0;background:none;color:#684330;font:700 13px/1.2 var(--kh-font,sans-serif);text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ruby-guide,.ruby-guide-card,.ruby-guide.leaving{animation:none}}
+/* Objective bar: left = yours (blue), right = hers (crimson). Same order as SCORE. */
+.ruby-battle-map header .ruby-progress>i>em.yours{border-radius:4px 0 0 4px;background:linear-gradient(180deg,#8ec8f5,#2c5680 58%,#1a3858);box-shadow:inset 0 1px #d9f3ffaa,3px 0 0 #fff6da}
+.ruby-battle-map header .ruby-progress .hers{color:#ffb3ba}
+.ruby-battle-map header .ruby-progress.sudden>i{border-color:#ffd27a;box-shadow:inset 0 2px #000a,0 0 0 1px #ffd27a,0 2px 0 #3a1422}
+
+/* If she has terms standing during the guide, moves are locked until they are
+   answered, so Field Chat comes back for that. */
+.ruby-battle-map[data-onboard="letters"] .ruby-chat-stack,
+.ruby-battle-map[data-onboard][data-onboard-terms] .ruby-chat-stack{display:block!important}
+.ruby-battle-map[data-onboard="letters"] .ruby-chat-title { outline:2px solid #ffe7a5; outline-offset:2px; }
+
+/* Leave map input available around the instructions and the training buttons. */
+.ruby-guide-card button{pointer-events:auto}
+@media(max-width:700px),(max-height:520px){
+  .ruby-guide{left:4px}
+  .ruby-guide-sprite{width:73px;height:95px}
+  .ruby-guide-card{width:min(265px,48vw);margin:0 0 8px -8px;padding:8px 10px}
+  .ruby-guide-card p{font-size:14px;line-height:1.3}
+  .ruby-guide-card .ruby-guide-actions{margin-top:4px}
+}
+.ruby-top-left-actions{display:flex;align-items:center;gap:8px}
+.ruby-battle-map[data-arranging]>:not(.ruby-battle-canvas):not(.ruby-map-editor):not(.ruby-battle-render-status){display:none!important}
+.ruby-battle-map[data-arranging] .ruby-selection-layer{display:none!important}
+.ruby-battle-map[data-arranging] canvas{touch-action:none}
+.ruby-map-editor{position:absolute;z-index:50;top:12px;left:50%;transform:translateX(-50%);box-sizing:border-box;border:4px solid #ffe59b;background:linear-gradient(150deg,#8f3348,#521f37);color:#fff5d4;box-shadow:0 8px #371326,0 20px 42px #10040ccc;font:800 13px/1.45 var(--kh-font,Arial,sans-serif);text-shadow:0 1px #2a0c14;max-height:calc(100dvh - 24px);overflow:auto}
+.ruby-map-editor:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#ffffff14,transparent 55%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 13px);pointer-events:none}
+.ruby-map-editor>*{position:relative;z-index:1}
+.ruby-map-editor strong{letter-spacing:1.6px;font-size:15px;color:#ffe99b;text-shadow:0 2px #1a0710}
+.ruby-map-editor p{margin:6px 0;color:#ffe9c6;font:700 14px/1.55 var(--kh-font,Arial,sans-serif);letter-spacing:.2px}
+.ruby-map-editor p[role=status]{color:#9edcc8;margin-bottom:0;font:800 13px/1.35 var(--kh-font,Arial,sans-serif)}
+.ruby-map-editor-roles{border:2px solid #f0c85b88;background:linear-gradient(180deg,#2a1020dd,#120813dd);box-shadow:inset 0 1px #ffffff12}
+.ruby-map-editor-roles>b{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;letter-spacing:1px;color:#ffe99b;text-transform:uppercase}
+.ruby-map-editor-role-grid{display:flex;flex-wrap:wrap;gap:6px}
+.ruby-map-editor-role-grid>button.active{border-color:#ffe59b;background:linear-gradient(180deg,#f0b850,#ffe99b 60%,#d79d3f);color:#4f1e33;box-shadow:0 3px 0 #aa6d39}
+.ruby-map-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.ruby-map-editor button{border:2px solid #c78159;background:#783344;color:#fff8d8;border-radius:12px;min-height:36px;padding:7px 10px;cursor:pointer;font:900 14px/1 var(--kh-font,Arial,sans-serif);letter-spacing:.6px;box-shadow:0 3px 0 #3a1422;text-transform:uppercase}
+.ruby-map-editor button:hover{filter:brightness(1.06)}
+.ruby-map-editor button:active{transform:translateY(2px);box-shadow:0 1px 0 #3a1422}
+.ruby-map-editor button:disabled{opacity:.45;cursor:default}
+.ruby-map-editor button:focus-visible{outline:2px solid #fff4bc;outline-offset:3px}
+@media(max-width:700px){.ruby-map-editor{font-size:13px}.ruby-map-editor button{font-size:13px;padding:6px}}
+@media(max-height:500px){.ruby-map-editor{font-size:13px}.ruby-map-editor strong{font-size:12px}.ruby-map-editor-actions{margin:6px 0}.ruby-map-editor button{padding:5px 8px;font-size:13px}}
+.ruby-map-editor-actions{border-top:1px solid #ffffff1f;padding-top:10px;margin-top:10px}
+.ruby-map-editor-actions>button:last-child{margin-left:auto}
+.ruby-move-destination{position:absolute;z-index:3;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:auto;border:2px solid #72ffad;border-radius:8px;padding:7px 10px;background:#073522;color:#d5ffe6;box-shadow:0 3px 0 #031b12,0 0 14px #52ff9b80;font:900 12px/1.15 system-ui;letter-spacing:.3px;cursor:pointer}
+.ruby-move-destination::after{content:"";position:absolute;left:calc(50% - 5px);top:100%;border:5px solid transparent;border-top-color:#72ffad}
+.ruby-move-destination.hostile{border-color:#ffb566;background:#512308;color:#fff1df;box-shadow:0 3px 0 #281200,0 0 14px #ffa24b80}
+.ruby-move-destination.hostile::after{border-top-color:#ffb566}
+.ruby-move-destination.unavailable{z-index:1;padding:1px 5px;border:1px solid #929aa3;border-radius:5px;background:#1b2530bd;color:#c4ccd4;box-shadow:none;font-size:15px;pointer-events:none;opacity:.72}
+.ruby-move-destination.unavailable::after{display:none}
+.ruby-move-destination[hidden],.ruby-move-status[hidden]{display:none}
+.ruby-move-destination:hover,.ruby-move-destination:focus-visible{filter:brightness(1.25);outline:2px solid #fff;outline-offset:2px}
+.ruby-move-status{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(440px,85vw);padding:6px 10px;border:1px solid #72ffad;border-radius:7px;background:#10251ff5;color:#e6fff1;font:700 11px/1.3 system-ui;text-align:center;pointer-events:none}
+@media(max-height:500px){.ruby-move-destination{font-size:11px;padding:6px 8px}.ruby-move-status{font-size:10px;max-width:300px}}
+.ruby-move-destination-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:2}
+.ruby-move-destination-lines line{stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+@media(max-width:900px),(max-height:520px){
+  .ruby-battle-map header .ruby-score-row{margin-bottom:4px;border-radius:8px}
+  .ruby-battle-map header .ruby-score-row>strong{padding:2px 0 1px}
+  .ruby-battle-map header .ruby-score-row>em{letter-spacing:.4px}
+  .ruby-battle-map header .ruby-sudden-tag{margin-top:4px;padding:3px 4px 3px;font-size:17px;letter-spacing:.3px}
+  .ruby-battle-map header .ruby-progress>i{border-width:2px}
+}
+@media(max-width:700px){
+  .ruby-chat-verbs{gap:4px;padding:6px 8px 0}
+  .ruby-chat-verb{min-height:36px;padding:6px 2px;font-size:13px;letter-spacing:.3px}
+}
+@media(max-width:1024px) and (orientation:landscape){
+  .ruby-chat-verbs{gap:4px;padding:4px 6px 0}
+  .ruby-chat-verb{min-height:36px;padding:5px 2px;font-size:13px;letter-spacing:.15px}
+}
+
+/* Compact field HUD: reduce the containers, keeping the copy readable. */
+.ruby-battle-map .ruby-top-stack{gap:5px}
+.ruby-battle-map .ruby-top-stack header{padding:6px 12px;border-width:2px;border-radius:12px}
+.ruby-battle-map header .ruby-progress{width:240px;margin-top:5px}
+.ruby-battle-map header .ruby-progress>i{height:10px}
+.ruby-battle-map header .ruby-score-row>strong{font-size:20px}
+.ruby-battle-map header .ruby-score-row>em{width:58px;font-size:13px}
+.ruby-battle-map header .ruby-progress>span>b{font-size:12px}
+.ruby-battle-map .ruby-match-clock>b{font-size:24px}
+.ruby-battle-map .ruby-top-right .ruby-turn-limit{font-size:24px}
+.ruby-battle-map .ruby-top-right .ruby-turn-indicator{font-size:14px}
+.ruby-battle-map .ruby-top-left,.ruby-battle-map .ruby-top-right{gap:6px}
+.ruby-field-map{width:212px;padding:6px;border-radius:8px}
+.ruby-selection-toolbar{width:290px;padding:7px;gap:6px!important;border-radius:8px}
+.ruby-selection-toolbar .ruby-selection-name{font-size:14px}
+.ruby-home-production{gap:5px;padding-top:5px}
+.ruby-home-production-status{font-size:14px}
+.ruby-home-production-choice img{width:30px;height:30px;}
+.ruby-home-production-choice{min-height:38px;padding:3px 5px;gap:3px;font-size:14px;border-radius:6px}
+.ruby-supply-marker{padding:5px 8px;font-size:14px;border-radius:6px}
+.ruby-battle-map .ruby-chat-title{padding:8px 10px}
+.ruby-battle-map .ruby-chat-log p{padding:6px 8px;font-size:14px;line-height:19px}
+.ruby-battle-map .ruby-chat-log .ruby-chat-ruby-label,
+.ruby-battle-map .ruby-chat-log .ruby-chat-you-label,
+.ruby-battle-map .ruby-chat-log .ruby-chat-order-label,
+.ruby-battle-map .ruby-chat-log .ruby-chat-event-label{font-size:14px}
+.ruby-battle-map .ruby-chat-compose{padding:6px 8px}
+.ruby-battle-map .ruby-chat-compose input{padding:6px 8px}
+.ruby-battle-map .ruby-chat-verbs{gap:4px;padding:5px 8px 2px;display:grid;grid-template-columns:1.42fr .94fr 1.23fr .86fr;container-type:inline-size}
+.ruby-battle-map .ruby-chat-verbs .ruby-chat-verb{font-family:Arial,sans-serif;font-size:clamp(9px,3.85cqw,13px);padding-inline:0}
+.ruby-battle-map .ruby-chat-verb{flex:1 1 auto;min-height:30px;padding:4px 2px;font-size:13px;letter-spacing:0;border-radius:6px}
+.ruby-map-editor{width:min(620px,calc(100% - 24px));padding:10px 12px;border-width:2px;border-radius:12px}
+.ruby-map-editor-roles{margin:6px 0 4px;padding:7px;border-radius:8px}
+.ruby-terms-paper{padding:16px}
+@media(max-height:500px){
+  .ruby-chat{--ruby-chat-max-width:300px;max-height:180px}
+  .ruby-battle-map .ruby-chat-verb{font-size:12px}
+  .ruby-selection-toolbar{width:260px;padding:6px}
+  .ruby-home-production-choice{flex-direction:row;min-height:38px}
+  .ruby-home-production-check{position:static}
+}
+@media(pointer:coarse){.ruby-battle-map .ruby-chat-verb,.ruby-home-production-choice{min-height:40px}}
+
+.ruby-order-confirm {
+  position:absolute;left:50%;bottom:min(12%,70px);z-index:28;transform:translateX(-50%);
+  box-sizing:border-box;width:min(320px,calc(100% - 24px));max-height:calc(100% - min(12%,70px) - 12px);overflow:auto;
+  padding:12px;border:2px solid #d6aa5d;border-radius:12px;background:linear-gradient(#793041,#421823);
+  box-shadow:0 4px 0 #281018,0 8px 18px #180b18a6;color:#fff0cb;pointer-events:auto;
+  font:700 13px/1.25 system-ui;
+}
+.ruby-order-confirm[hidden],.ruby-order-status:empty{display:none}
+.ruby-order-heading{display:block;font-size:16px;text-align:center}
+.ruby-order-route{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0}
+.ruby-order-route>div{padding:5px 8px;border-radius:6px;background:#351523}
+.ruby-order-route small{color:#8edfff;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.ruby-order-route div+div small{color:#ffad98}
+[data-action="move"] .ruby-order-route div+div small{color:#86f8bb}
+.ruby-order-route strong{color:#ffefd0;overflow-wrap:anywhere}
+.ruby-order-route span{display:block;color:#d3e3ef;font-weight:500;margin-top:2px}
+.ruby-order-confirm [data-availability]:empty{display:none}
+.ruby-order-confirm [data-availability]{color:#ffe3aa}
+.ruby-order-count [data-count]{color:#ffe19c;font-size:16px;font-variant-numeric:tabular-nums}
+.ruby-order-confirm [data-adjust]{font-size:18px;min-width:36px;padding:3px}
+.ruby-order-confirm [data-cancel],.ruby-order-confirm [data-max]{background:#20384c;color:#fff0cb}
+.ruby-order-confirm [data-confirm]{box-shadow:inset 0 2px 0 #ffffff40,0 2px 0 #0d1421;letter-spacing:.04em}
+.ruby-order-confirm button:focus-visible{outline:2px solid white;outline-offset:2px}
+.ruby-order-confirm p{margin:8px 0;text-align:center}
+.ruby-order-count,.ruby-order-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.ruby-order-confirm button{min-height:34px;padding:5px 10px;border:1px solid #d6aa5d;border-radius:6px;background:#fff0cb;color:#4b2033;font:inherit;cursor:pointer}
+.ruby-order-confirm [data-confirm]:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
+.ruby-order-confirm [data-confirm]{background:#79b84b;color:#192b16}
+.ruby-order-confirm:is([data-action="attack"],[data-action="volley"]) [data-confirm]{background:#c84b58;color:#fff}
+.ruby-order-status{
+  position:absolute;left:50%;bottom:10px;z-index:27;transform:translateX(-50%);
+  max-width:calc(100% - 24px);padding:6px 10px;border:1px solid #d6aa5d;border-radius:8px;
+  background:#351523f5;color:#fff0cb;pointer-events:none;text-align:center;font:700 12px/1.25 system-ui;
+}
+/* Potions leave the bottom corner free while the player reviews an offer. */
+@media(min-width:1121px){
+  .ruby-battle-map[data-terms-open] .ruby-order-status:not(:empty){
+    left:12px;right:auto;transform:none;margin:0;box-sizing:border-box;
+    max-width:calc(100% - var(--open-chat-inset) - 400px)
+  }
+}
+@media(min-width:640px) and (max-width:960px){
+  .ruby-battle-map[data-terms-open]:has(.ruby-terms-sheet) .ruby-order-status:not(:empty){
+    left:402px;right:10px;bottom:10px;transform:none;margin:auto;width:fit-content;max-width:calc(100% - 412px);box-sizing:border-box
+  }
+}
+@media(max-width:639px), (min-width:961px) and (max-width:1120px){
+  .ruby-battle-map[data-terms-open] .ruby-terms-sheet{bottom:76px}
+  .ruby-battle-map[data-terms-open]:has(.ruby-terms-sheet) .ruby-order-status:not(:empty){
+    left:10px;right:10px;bottom:10px;transform:none;margin:0;width:fit-content;max-width:min(430px,100% - 20px);box-sizing:border-box
+  }
+}
+.ruby-order-status[data-phase="rejected"]{border-color:#ffb566}
+
+.ruby-battle-map > .ruby-battle-render-status {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: linear-gradient(#10203670, #081121a8), url('./assets/ruby-opening/ruby-ford.webp') center / cover #14283b;
+  text-shadow: 0 2px 8px #111;
+  color: #fff2d7;
+  text-align: center;
+}
+.ruby-battle-render-status p { margin: 0; }
+.ruby-battle-render-status button {
+  padding: 8px 12px;
+  border: 1px solid #bbaa7a;
+  border-radius: 6px;
+  background: #fff0cb;
+  color: #28221a;
+}
+
+.ruby-guide-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background: #10192680;
+  animation: rowan-focus 1.9s ease-out forwards;
+}
+.ruby-guide-focus:not([data-stage="homes"]) {
+  animation-duration: 850ms;
+  background: #10192656;
+}
+@keyframes rowan-focus {
+  0%, 45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruby-guide-focus { display: none; }
+}
+
+/* Keep both marked sites clear while Rowan teaches movement and attacks. */
+@media(max-height:680px){
+  .ruby-battle-map[data-guided] :is([data-lesson="home-march"],[data-lesson="one-attack"]) ~ .ruby-chat-stack :is(.ruby-chat-title,.ruby-chat-verbs){display:none}
+  .ruby-battle-map[data-guided] :is([data-lesson="home-march"],[data-lesson="one-attack"]) ~ .ruby-chat-stack .ruby-chat-log{height:32px!important;padding:3px 10px}
+}
+@media(max-height:460px){
+  .ruby-battle-map[data-guided] .ruby-top-stack{display:none}
+  .ruby-battle-map[data-guided] .ruby-chat-stack{zoom:.88}
+}
+
+.ruby-lesson-site {
+  position:absolute;left:0;top:0;padding:7px 11px;border:1px solid #ffe2a1;border-radius:20px;
+  font:800 13px/1.2 system-ui;color:#fff4d2;background:#153d62;box-shadow:0 3px 8px #10162680;
+  white-space:nowrap;pointer-events:none;
+}
+button.ruby-lesson-site {pointer-events:auto;cursor:pointer;min-height:36px}
+button.ruby-lesson-site:hover {filter:brightness(1.25)}
+.ruby-lesson-site[data-owner=ruby] {background:#922f39}
+.ruby-practice-spotlight {position:absolute;inset:0;pointer-events:none}
+.ruby-practice-spotlight ~ .ruby-lesson-site {
+  border:2px solid #ffdd89;box-shadow:0 2px 0 #603916,0 4px 10px #05091699;
+  background:linear-gradient(#225d89,#123658);color:#fff9e7;
+}
+.ruby-practice-spotlight ~ .ruby-lesson-site[data-owner=ruby] {background:linear-gradient(#ae3841,#731e31)}
+.ruby-practice-spotlight ~ .ruby-lesson-site:focus-visible {outline:2px solid white;outline-offset:3px}
+.ruby-order-focus {position:absolute;inset:0;opacity:0;transition:opacity .22s ease;pointer-events:none}
+[data-order-focus] .ruby-order-focus {opacity:1;pointer-events:auto}
+[data-order-focus] .ruby-order-focus polyline:last-of-type {animation:order-flow 1.2s linear infinite}
+@keyframes order-flow {to{stroke-dashoffset:-30}}
+[data-order-focus] .ruby-order-confirm {
+  top:auto;bottom:3%;transform:translateX(-50%);width:min(410px,96%);
+  font-size:14px;background:linear-gradient(150deg,#263e55,#0d192b);box-shadow:0 9px 32px #070e22a8,inset 0 0 0 3px #132034;
+}
+[data-order-focus] .ruby-order-confirm[data-dock="right"] {left:auto;right:2%;transform:none}
+[data-order-focus] .ruby-order-route>div {background:#0b192a;border-left:3px solid #8edfff}
+[data-order-focus] .ruby-order-route>div+div {border-color:#ff957a}
+[data-order-focus] [data-action="move"] .ruby-order-route>div+div {border-color:#72ffad}
+.ruby-battle-map .ruby-top-right .ruby-truce-status {position:static;transform:none;font-size:11px;letter-spacing:.5px;background:#132e47;padding:4px 8px;border-radius:6px}
+[data-order-focus] .ruby-order-heading {color:#ffe4aa;font:700 19px Georgia,serif}
+[data-order-focus] .ruby-order-count[hidden] {display:none}
+[data-order-focus] .ruby-order-count[hidden]+.ruby-order-actions {width:100%}
+[data-order-focus] .ruby-order-actions button {flex:1;min-height:38px}
+.ruby-battle-map:has(.ruby-order-confirm:not([hidden])) :is(.ruby-selection-toolbar,.ruby-lesson-site,.practice-guide,.ruby-chat-stack,.ruby-director-toast) {visibility:hidden}
+@media(max-height:600px) {
+  [data-order-focus] .ruby-order-confirm {padding:6px 10px;width:min(520px,96%);font-size:12px}
+  [data-order-focus] :is(.ruby-order-count,.ruby-order-actions) {display:inline-flex;width:49%;margin:0;vertical-align:middle}
+  [data-order-focus] .ruby-order-route {margin:4px 0}
+  [data-order-focus] .ruby-order-route>div {padding:3px 6px}
+  [data-order-focus] .ruby-order-route span{margin:0}
+  [data-order-focus] .ruby-order-count{gap:5px}
+  [data-order-focus] .ruby-order-heading{font-size:16px}
+  [data-order-focus] .ruby-order-confirm [data-outcome]{font-size:12px;padding:4px 7px}
+  [data-order-focus] .ruby-order-confirm p {margin:4px 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ruby-order-focus {transition:none}
+  [data-order-focus] .ruby-order-focus polyline:last-of-type {animation:none}
+}
+
+.ruby-order-confirm [data-outcome]{color:#edf2fa;background:#0b1728a8;padding:9px 10px;border-radius:7px;font:500 14px/1.38 system-ui;text-align:left}
+.ruby-order-confirm [data-outcome] strong{color:#ffe3a1;font-weight:750}
+.ruby-order-confirm [data-outcome] em{display:block;color:#ffc398;font-weight:700;font-style:normal}
+.ruby-order-confirm .ruby-order-compare{display:block;margin:3px auto 0;padding:3px 7px;background:transparent;color:#afddff;border:0;text-decoration:underline;text-underline-offset:3px;font-size:12px;min-height:28px}
+
+img[data-rowan] {
+  object-fit: contain;
+  object-position: center bottom;
+  align-self: center;
+  pointer-events: none;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  img[data-rowan] { animation: scout-arrives .23s ease-out both; }
+  @keyframes scout-arrives {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Keep Rowan's drill clear until the player needs the chat log. */
+.ruby-battle-map[data-guided] .ruby-top-stack,
+.ruby-battle-map[data-guided] .ruby-battle-canvas:not([data-lesson="chat"]) ~ .ruby-chat-stack .ruby-chat-log,
+.ruby-battle-map[data-guided] .ruby-battle-canvas:is([data-lesson="homes-land"],[data-lesson="outposts-land"]) ~ .ruby-chat-stack { display:none!important }
+.ruby-battle-map .ruby-top-stack header .ruby-progress>i,
+.ruby-battle-map .ruby-top-stack header>span:first-of-type { display:none }
+.ruby-battle-map .ruby-top-stack header .ruby-score-row { margin:0 }
+.ruby-battle-map .ruby-top-stack header .ruby-progress>span { margin-top:2px }
+
+@media (min-aspect-ratio: 3/2) and (min-width: 701px) and (max-width: 1000px) {
+  .ruby-battle-map:not([data-guided]) .ruby-chat-stack { zoom: .88 }
+  .ruby-battle-map:not([data-guided]) .ruby-chat:not(.ruby-correspondence) { max-height: min(226px, 58dvh) }
+}
+@media (min-aspect-ratio: 3/2) and (min-width: 701px) {
+  .ruby-battle-map .ruby-top-stack { left: clamp(50%, calc(50% + 160px - 16vh), 54%) }
+}
+
+.ruby-turn-actions{display:flex;gap:7px;align-items:center;pointer-events:auto}
+.ruby-suggest{font:700 12px/1.1 system-ui;color:#fff2ce;background:#162e48;border:1px solid #efc782;border-radius:9px;padding:6px 9px;cursor:pointer;box-shadow:0 2px 4px #29160e66}
+.ruby-suggest:disabled{opacity:.6;cursor:default}
+.ruby-suggest:hover:enabled{background:#245079}
+.ruby-battle-map:has(.ruby-order-confirm:not([hidden])) :is(.ruby-turn-actions,.ruby-end-turn-detail,.ruby-order-status){visibility:hidden}
+@media(max-width:800px){.ruby-suggest{font-size:10px;padding:5px 6px}.ruby-turn-actions{gap:4px}}
+.ruby-battle-map:has(.ruby-order-confirm:not([hidden])) .ruby-potion-station{visibility:hidden}
+[data-order-focus] .ruby-supply-marker{visibility:hidden}
+.ruby-battle-map:has([data-order-focus]) .ruby-top-stack header :is(.ruby-objective-title,.ruby-objective-detail,.battle-resources){display:none}
+@media(max-width:800px){.ruby-supply-marker{max-width:215px;font-size:11px}}
+.ruby-top-stack:has(.ruby-director-toast) .battle-resources{visibility:hidden}
+@media (max-width:960px) {
+  .ruby-battle-map .ruby-top-right .ruby-turn-limit { font-size:clamp(16px,2.2vw,21px);letter-spacing:.5px }
+}
+@media (orientation:landscape) and (max-width:700px) {
+  .ruby-battle-map .ruby-top-stack { max-width:clamp(152px,calc(100vw - 390px),230px) }
+  .ruby-battle-map .ruby-top-right .ruby-turn-limit { font-size:16px }
+  .ruby-battle-map .ruby-top-stack header { padding:5px 7px }
+  .ruby-battle-map header .ruby-score-row>em { width:42px;font-size:10px }
+}
+@media (orientation:landscape){
+  .ruby-battle-map{--potion-space:min(38vw,520px)}
+  .ruby-potion-station{max-width:calc(var(--potion-space) - 22px)}
+  .ruby-potion-station :is(.ruby-queen-potion-group,.ruby-player-potion-group)>div:last-child{flex-wrap:wrap}
+  .ruby-order-status{left:var(--potion-space);right:var(--chat-inset, 300px);transform:none;max-width:none;width:fit-content;margin:auto}
+  /* Reserve the opening frame before ResizeObserver measures expanded chat. */
+  .ruby-battle-map:has(.ruby-chat:not(.closed)) .ruby-order-status{right:max(var(--chat-inset, 0px),min(var(--open-chat-inset),52vw))}
+}
+@media (orientation:landscape) and (max-width:870px){
+  .ruby-battle-map{--potion-space:174px}
+}
+@media (orientation:landscape) and (max-width:700px){
+  .ruby-order-status{padding:4px 6px;font-size:11px;line-height:1.2;text-wrap:balance}
+  .ruby-battle-map:has(.ruby-chat:not(.closed)) .ruby-order-status{left:8px;bottom:78px}
+}
+@media (max-width:700px), (max-height:500px){
+  .ruby-battle-map:not([data-guided]) .ruby-chat.closed{width:fit-content;max-width:168px}
+  .ruby-battle-map .ruby-chat.closed .ruby-chat-title{gap:8px;min-height:36px;font:800 11px/1.15 Arial,sans-serif}
+  .ruby-supply-marker{max-width:220px;font:700 12px/1.2 Arial,sans-serif;text-wrap:balance;padding:4px 6px}
+}
+
+.ruby-end-highlight { margin:10px 0; font:500 15px/1.35 var(--kh-font,sans-serif); }
+.ruby-end-highlight strong { color:#742736; margin-right:5px; }
+.ruby-end-footer:has(button:nth-of-type(3)) { gap:6px; padding-inline:12px; }
+.ruby-end-footer:has(button:nth-of-type(3)) button { padding-inline:8px; font-size:13px; }
+.ruby-end-footer:has(button:nth-of-type(3)) button:not(:last-child) { color:#ffedc9; background:#49242c; }
+
+.ruby-battle-map[data-rival] .ruby-top-stack header,
+.ruby-battle-map[data-rival] .ruby-chat-title,
+.ruby-battle-map[data-rival] .ruby-director-toast {
+  background: linear-gradient(var(--rival-ink), color-mix(in srgb, var(--rival-ink) 47%, #121721));
+  border-color: #ffe3ac;
+}
+.ruby-battle-map[data-rival] .ruby-chat-log .ruby-chat-ruby-label { color:color-mix(in srgb,var(--rival-ink) 36%,white); }
+.ruby-battle-map[data-rival] .ruby-chat { background: color-mix(in srgb, var(--rival-ink) 35%, #162033); }
+.ruby-battle-map[data-rival] header .ruby-progress .hers { color: #fff2c4; }
+.ruby-battle-map .ruby-chat-verbs[data-more]{grid-template-columns:.8fr 1.1fr 1fr 1.36fr .84fr}
+.ruby-battle-map .ruby-chat-verbs[data-more] .ruby-chat-verb{font-size:clamp(9px,3.5cqw,12px)}
+.ruby-chat-preview{flex:none;padding:5px 10px 0;color:#fff0c7;font:600 13px/1.3 Arial,sans-serif;overflow-wrap:anywhere;max-height:3.9em;overflow:auto}
+@media (max-height: 550px) {
+  .ruby-battle-map:not([data-guided]) .ruby-chat:has(.ruby-convoy-invite) {
+    max-height: min(320px, calc(100dvh - 76px));
+    overflow-y: auto;
+  }
+  .ruby-chat:has(.ruby-convoy-invite) .ruby-chat-log { min-height: 80px; }
+}
+
+.ruby-battle-map[data-rival] .ruby-score-row>strong.hers {
+  background:color-mix(in srgb,var(--rival-ink) 65%,#121721);color:#fff2c4;
+}
+.ruby-battle-map[data-rival] > .ruby-battle-render-status {background:#181524}
+.ruby-battle-map[data-convoy-choice] .ruby-supply-marker {visibility:hidden}
+
+.ruby-potion-station :is(.ruby-shrine-refill,.ruby-opening-shrine) {
+  pointer-events:auto;
+  align-self:flex-start;
+  max-width:100%;
+  background:#421f25f5;
+  color:#fff6e0;
+  font-weight:600;font-size:13px;line-height:1.25;
+  font-family:inherit;
+  border:1px solid #efb477;
+  border-radius:8px;
+  padding:5px 9px;
+  text-align:left;
+  cursor:pointer;
+}
+:is(.ruby-shrine-refill,.ruby-opening-shrine) strong {color:#ffdc92;text-decoration:underline}
+:is(.ruby-shrine-refill,.ruby-opening-shrine):hover {background:#62303a}
+
+.ruby-opening-shrine small { display: none }
+@media (max-height: 500px) {
+  .ruby-potion-station .ruby-opening-shrine { font-size: 11px; padding: 5px }
+  .ruby-opening-shrine span { position: absolute; width: 1px; height: 1px; overflow: hidden }
+  .ruby-opening-shrine small { display: inline; font-size: inherit }
+}
+
+.ruby-chat-title[data-letter] {
+  background: linear-gradient(#ffe8ad,#ddb36b);
+  color: #432015;
+  letter-spacing: .2px;
+}
+.ruby-battle-map:not([data-guided]) .ruby-chat:has(.ruby-chat-log[data-offer]) {
+  max-height: min(78dvh, 430px);
+}
+.ruby-battle-map .ruby-chat-log[data-offer] {
+  --ruby-chat-log-h: auto;
+  max-height: min(44vh, 260px);
+  overflow-y: auto;
+}
+.ruby-battle-map .ruby-chat-verbs[data-offer] { grid-template-columns: 1fr 1fr; }
+
+.ruby-battle-map .ruby-correspondence {
+  box-sizing: border-box;
+  width: min(352px, calc(100vw - 22px));
+  max-width: calc(100vw - 22px);
+  background: #292020;
+  border-color: #876448;
+  max-height: min(64dvh, 470px);
+  overflow: auto;
+}
+.ruby-battle-map .ruby-correspondence.closed {
+  width: fit-content;
+  margin-left: auto;
+}
+.ruby-correspondence .ruby-chat-title { position: sticky; top: 0; z-index: 1; gap: 14px; }
+.ruby-letter-body[aria-label="Practice letter"] { max-height:calc(100dvh - 88px); overflow:auto; }
+.ruby-letter-body { padding: 12px; color: #f7e8d4; font: 14px/1.45 Arial, sans-serif; }
+.ruby-letter-body h3 { margin: 0 0 8px; color: #ffe7b1; font: 700 17px/1.2 Georgia, serif; }
+.ruby-letter-body p { margin: 0 0 9px; }
+.ruby-letter-body form { display: grid; gap: 8px; }
+.ruby-letter-body form p { margin: 0; }
+.ruby-letter-body label { display: grid; gap: 4px; }
+.ruby-letter-body :is(input, select) {
+  width: 100%;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 5px 7px;
+  color: #fff6e5;
+  background: #191519;
+  border: 1px solid #a78969;
+  border-radius: 5px;
+  font: inherit;
+}
+.ruby-letter-actions { display: grid; gap: 6px; }
+.ruby-letter-body button {
+  min-height: 34px;
+  padding: 5px 8px;
+  color: #fff2d6;
+  background: #54372d;
+  border: 1px solid #af8050;
+  border-radius: 5px;
+  font: 700 13px/1.2 Arial, sans-serif;
+  cursor: pointer;
+}
+.ruby-letter-body button:hover:not(:disabled) { background: #704738; }
+.ruby-letter-body button:disabled { opacity: .58; cursor: default; }
+.ruby-letter-secondary { margin-top: 9px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ruby-letter-body .ruby-letter-back { margin-bottom: 9px; background: transparent; border-color: transparent; padding-left: 0; }
+.ruby-letter-body .ruby-chat-log { height: auto; max-height: min(30dvh, 174px); padding: 0; }
+.ruby-letter-compose { margin-top: 8px; }
+@media (max-height: 500px) {
+  .ruby-battle-map .ruby-correspondence { max-height: calc(100dvh - 96px); }
+  .ruby-letter-body[aria-label="Practice letter"] { max-height:calc(100dvh - 88px); overflow:auto; }
+.ruby-letter-body { padding: 8px; }
+  .ruby-letter-body .ruby-letter-back { min-height: 28px; margin-bottom: 4px; }
+}
+
+.ruby-battle-map .ruby-score-info {
+  pointer-events:auto; cursor:pointer; color:inherit; background:none; border:0;
+  padding:4px 0; width:100%; font:inherit; letter-spacing:0
+}
+.ruby-battle-map .ruby-score-explanation {
+  position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px;
+  width:max-content; max-width:85vw; padding:10px 14px; border:2px solid #d7ad63;
+  border-radius:12px; background:#19253a; color:#fff1cb; font:600 13px/1.5 system-ui;
+  text-align:left; text-transform:none; letter-spacing:0; text-shadow:none; z-index:5
+}
+
+.ruby-letter-alert {
+  display:flex; align-items:center; width:min(255px,75vw); margin:0 0 6px auto;
+  background:linear-gradient(#473121,#281b19); border:1px solid #dea957;
+  border-radius:12px; box-shadow:0 4px 12px #150b0a66; pointer-events:auto
+}
+.ruby-letter-alert button {
+  padding:10px; color:#ffefcf; background:none; border:0; cursor:pointer;
+  font:600 13px/1.4 system-ui; text-align:left
+}
+.ruby-letter-alert b {color:#ffcc71}
+.ruby-letter-alert button:last-child {font-size:20px}
+@media(prefers-reduced-motion:no-preference){
+  .ruby-letter-alert {animation:letter-arrival .32s ease-out}
+  @keyframes letter-arrival {from {opacity:0;transform:translateY(10px)}}
+}
+.ruby-battle-map .ruby-top-stack header:has(.ruby-score-info:is(:hover,:focus-visible,[aria-expanded="true"])) {opacity:1}
+
+.ruby-offer-questions{margin-top:14px;border-top:1px solid #ad8c55;padding-top:10px}
+.ruby-offer-questions summary{cursor:pointer;font-weight:bold}
+.ruby-offer-questions form{display:flex;gap:6px;margin-top:10px}
+.ruby-offer-questions input{min-width:0;flex:1;background:#fffaea;color:#3a2416;border:1px solid #ad8c55;padding:8px;font-size:16px}
+.ruby-offer-questions button{background:#562920;color:#fff6da;border:0;border-radius:5px;padding:10px 16px;cursor:pointer}
+.ruby-term-drafts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ruby-offer-questions .ruby-term-drafts button{background:#fff6da;color:#562920;border:1px solid #ad8c55;padding:7px;font-size:14px}
+.ruby-offer-questions p{font-size:15px;line-height:1.4;margin:8px 0 0}
+
+.ruby-letter-secondary button:last-child:nth-child(odd) { grid-column: 1/-1; }
+.royal-scroll {
+  background: radial-gradient(ellipse at center,#fff3cf88 25%,#af672344 100%),
+    repeating-linear-gradient(3deg,#8c51130b 0 1px,transparent 1px 4px), #edcd91;
+  color:#412415; padding:15px 14px; border-block:5px ridge #b78447;
+  box-shadow:inset 0 0 18px #72370988; border-radius:6px 3px;
+  font:15px/1.35 Georgia,serif;
+  animation: royal-unroll .4s ease-out;
+}
+@keyframes royal-unroll { from { clip-path:inset(0 0 96%); } to { clip-path:inset(0); } }
+@media (prefers-reduced-motion:reduce) { .royal-scroll { animation:none; } }
+.royal-scroll h3 { color:#71261b; font-size:16px; text-align:center; }
+.royal-scroll textarea {
+  width:100%; box-sizing:border-box; padding:4px 6px; resize:vertical; color:#341b0f;
+  background:repeating-linear-gradient(transparent 0 25px,#814c282d 25px 26px);
+  border:1px solid #87522566; font:italic 19px/26px "Snell Roundhand","Apple Chancery","URW Chancery L",Georgia,serif;
+}
+.royal-scroll textarea::placeholder { color:#755132; }
+.ruby-letter-body .royal-scroll select { color:#482313; background:#ffefc9; border-color:#8c592c; }
+.ruby-letter-body .royal-scroll button { background:linear-gradient(#a43326,#681711); border:2px ridge #dc9355; border-radius:20px; }
+.royal-record { margin:6px 0 12px; padding:8px 0; border-block:1px solid #ad794b; overflow-wrap:anywhere; font:15px/1.35 Georgia,serif; }
+.royal-record p { margin:5px 0; }
+.royal-status { color:#ffd18f; }
+.royal-answer { margin:8px 0; padding:10px 14px; border-left:3px solid #903c29; background:linear-gradient(105deg,#edce94,#fff0c7 45%,#ecd29d); color:#462212; font:italic 17px/1.35 Georgia,serif; box-shadow:0 2px 4px #381b1133; }
+.royal-answer footer { text-align:right; font-weight:bold; }
+@media (prefers-reduced-motion:no-preference) {
+  .royal-answer { animation:open-reply .35s ease-out; }
+  @keyframes open-reply { from {clip-path:inset(0 0 100%)} to {clip-path:inset(0)} }
+}
+.court-moment { --wax:#922433; margin:8px 0; padding:10px; border:1px solid #edc275; border-radius:8px; background:linear-gradient(125deg,var(--wax),#201721 75%); color:#fff3d6; text-align:left; }
+.court-moment[data-voice=guardian]{--wax:#90560e}
+.court-moment[data-voice=trader]{--wax:#135447}
+.court-moment[data-voice=raider]{--wax:#983614}
+.court-moment .court-speaker { display:flex; align-items:center; gap:10px; color:#f4d799; font:14px Georgia,serif; }
+.court-moment .court-speaker img { width:42px; height:42px; object-fit:cover; border:1px solid #edc275; border-radius:50%; }
+.court-moment .court-speaker strong { display:block; font-size:18px; color:white; }
+.court-moment[data-event=castle], .court-moment[data-event=breach] { border-left:5px double #ff785b; box-shadow:inset 0 -10px 25px #d53a1b33; }
+.court-moment[data-event=expiry], .court-moment[data-event=final] { border-block:4px double #ffda83; }
+.court-moment form { display:grid; gap:5px; margin-top:8px; }
+.court-moment small { color:#ffdc93; }
+@media (prefers-reduced-motion:no-preference){.court-moment { animation:open-reply .32s ease-out; }}
+.ruby-order-confirm [data-outcome] > span{display:block;font-variant-numeric:tabular-nums}
+.ruby-order-confirm [data-outcome] summary{cursor:pointer;color:#b3dcf3;padding:5px 0}
+.ruby-order-confirm [data-outcome] details{font-size:.92em}
+.ruby-order-route::after{content:"→";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffe3a1}
+
+.ruby-field-warning {
+  display:grid; grid-template-columns:48px 1fr; gap:3px 10px; width:min(302px,78vw); margin:0 0 6px auto; padding:10px 14px;
+  color:#fff2d0; background:linear-gradient(115deg,#4c2118,#261817);
+  box-shadow:0 4px 14px #14080066,inset 3px 0 #e5ae59; border:1px solid #d89a50; border-radius:9px;
+  font:600 13px/1.35 system-ui; text-align:left; pointer-events:auto; cursor:pointer;
+}
+.ruby-field-warning img {align-self:center}
+.ruby-field-warning strong {font:700 16px Georgia,serif;color:#ffda8a}
+.ruby-field-warning:hover {border-color:#ffe5a1}
+@media (prefers-reduced-motion:no-preference) {
+  .ruby-field-warning {animation:letter-arrival .32s ease-out}
+}
+.ruby-field-warning[data-icon="beacon"],.ruby-field-warning[data-icon="snow"],.ruby-field-warning[data-icon="flood"] {
+  background:linear-gradient(115deg,#20394c,#111d2a);
+}
+.ruby-field-warning[data-icon="sabotage"] {background:linear-gradient(115deg,#412445,#211427)}
+.ruby-field-warning[data-icon="guard"],.ruby-field-warning[data-icon="rescue"] {background:linear-gradient(115deg,#174535,#122622)}
+.ruby-field-warning small {grid-column:2;font:italic 14px Georgia,serif;color:#ffefbf}
+.ruby-field-warning :is(span,strong) {grid-column:2}
+.ruby-field-warning .field-site {display:flex;justify-content:space-between;align-items:center}
+.ruby-field-warning .field-site b {white-space:nowrap;margin-left:6px;padding:1px 6px;border:1px solid #ffdfae;border-radius:9px;color:white;font:700 12px system-ui;background:#a12941}
+.ruby-field-warning .field-site b[data-owner="player"] {background:#205983}
+.ruby-field-warning .field-timing {font-size:11px;color:#ebceb0}
+.ruby-field-warning img {grid-row:1 / span 4}

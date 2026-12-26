@@ -1,0 +1,268 @@
+.film-hub {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: start center;
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem 2rem;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(120, 40, 30, 0.35), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(30, 50, 80, 0.4), transparent 45%),
+    linear-gradient(160deg, #1a1410 0%, #0d1218 55%, #121018 100%);
+  color: #f2e8d8;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.film-hub header {
+  max-width: 42rem;
+  margin: 0 auto 1.5rem;
+}
+
+.film-hub header span {
+  display: block;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-bottom: 0.4rem;
+}
+
+.film-hub h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.film-hub header p {
+  margin: 0;
+  max-width: 38rem;
+  line-height: 1.45;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.film-hub header code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.film-hub ol {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(42rem, 100%);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.film-hub li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 0.6rem;
+  align-items: stretch;
+}
+
+.film-hub li > button {
+  text-align: left;
+  border: 1px solid rgba(242, 232, 216, 0.18);
+  background: rgba(255, 248, 235, 0.06);
+  color: inherit;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.3rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.film-hub li > button:hover {
+  background: rgba(255, 248, 235, 0.12);
+  border-color: rgba(242, 232, 216, 0.4);
+}
+
+.film-hub li strong {
+  font-size: 1.05rem;
+}
+
+.film-hub li span {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  opacity: 0.82;
+  font-family: system-ui, sans-serif;
+}
+
+.film-hub li em {
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e8b070;
+  font-family: system-ui, sans-serif;
+}
+
+.film-hub-copy {
+  align-self: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 232, 216, 0.55);
+  text-decoration: none;
+  padding: 0.4rem;
+  font-family: system-ui, sans-serif;
+}
+
+.film-hub-copy:hover {
+  color: #f2e8d8;
+}
+
+.film-hub footer {
+  max-width: 42rem;
+  margin: 1.4rem auto 0;
+  font-size: 0.8rem;
+  opacity: 0.65;
+  font-family: system-ui, sans-serif;
+}
+
+.film-hub footer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.film-hub footer .quiet,
+.film-strip .quiet {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font: inherit;
+}
+
+.film-strip {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 90;
+  width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(12, 14, 18, 0.92);
+  border: 1px solid rgba(242, 232, 216, 0.2);
+  color: #f2e8d8;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, sans-serif;
+}
+
+.film-strip.collapsed {
+  left: 0.55rem;
+  bottom: 0.55rem;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.film-strip.collapsed .film-strip-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #000;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.film-strip header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.film-strip header b {
+  font-size: 0.95rem;
+}
+
+.film-strip > p {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.88;
+}
+
+.film-strip-paste {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+  align-items: start;
+  margin: 0 0 0.55rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 232, 216, 0.18);
+}
+
+.film-strip-paste code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #f4e4c4;
+  word-break: break-word;
+}
+
+.film-strip-paste button {
+  border: 1px solid rgba(242, 232, 216, 0.3);
+  background: #c45c3a;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.film-strip ul {
+  margin: 0 0 0.55rem;
+  padding-left: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #e8b070;
+}
+
+.film-strip nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.35rem;
+}
+
+.film-strip nav button {
+  border: 1px solid rgba(242, 232, 216, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border-radius: 8px;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.film-strip nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.film-strip nav button.primary {
+  background: #c45c3a;
+  border-color: #c45c3a;
+}
+
+.film-strip nav button.hub {
+  padding-inline: 0.65rem;
+}

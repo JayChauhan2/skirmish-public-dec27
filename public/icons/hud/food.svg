@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <radialGradient id="crust" cx=".42" cy=".16" r=".83">
+   <stop stop-color="#fff4ad"/><stop offset=".36" stop-color="#ffc654"/><stop offset=".75" stop-color="#e78320"/><stop offset="1" stop-color="#973811"/>
+  </radialGradient>
+  <linearGradient id="cut" x2="0" y2="1"><stop stop-color="#9b4217"/><stop offset="1" stop-color="#ffe397"/></linearGradient>
+ </defs>
+ <g transform="rotate(-28 32 32)">
+  <path fill="#813510" stroke="#411c09" stroke-width="3" d="M2 37C2 22 11 12 31 12S62 22 62 37Q61 52 32 52T2 37"/>
+  <path fill="url(#crust)" stroke="#ffca69" stroke-width="1.6" d="M3 34C5 19 16 12 32 12S60 21 61 34Q60 45 32 45T3 34"/>
+  <path fill="url(#cut)" stroke="#fff1a4" stroke-width="1.6" d="M12 20Q22 11 24 34Q19 23 12 20M25 13Q36 10 38 33Q31 18 25 13M40 14Q50 13 51 31Q45 19 40 14"/>
+  <path fill="#ffe699" d="M6 32Q10 36 22 38Q9 39 6 32"/>
+ </g>
+</svg>

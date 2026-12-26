@@ -1,0 +1,396 @@
+.kh-dock-icon img{
+  display:block;
+  width:38px;
+  height:38px;
+  max-width:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 0 #8a432d);
+}
+.kh-dock-item:nth-child(5) .kh-dock-icon img{width:46px;height:46px}
+
+.kh-battle-icon{
+  display:block;
+  width:43px;
+  height:43px;
+  margin:1px auto -1px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 0 #a52e2f);
+}
+
+.battle-loading{background:#718ba0}
+.battle-sky-shine{display:none}
+
+/* Classic cartoon iris: blue exists outside a transparent circular window.
+   The window contracts to fully cover the screen, then expands again. */
+@property --iris-hole{syntax:'<length>';inherits:false;initial-value:150vmax}
+.battle-iris{--iris-hole:150vmax;position:absolute;inset:0;z-index:70;pointer-events:none;background:#718ba0 center/cover no-repeat;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 var(--iris-hole),#000 calc(var(--iris-hole) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent 0 var(--iris-hole),#000 calc(var(--iris-hole) + 1px));will-change:--iris-hole}
+.battle-iris.closing{animation:battle-iris-close .31s cubic-bezier(.7,0,.35,1) both}
+.battle-iris.closed{--iris-hole:0px}
+.battle-iris.opening{--iris-hole:0px;animation:battle-iris-open .36s cubic-bezier(.25,.8,.3,1) both}
+@keyframes battle-iris-close{from{--iris-hole:150vmax}to{--iris-hole:0px}}
+@keyframes battle-iris-open{from{--iris-hole:0px}to{--iris-hole:150vmax}}
+
+.kh-resource>span img{display:block;width:34px;height:34px;object-fit:contain}
+.kh-gold>span,.kh-gems>span,.kh-stars>span{background:transparent!important;clip-path:none!important;color:transparent!important;text-shadow:none!important}
+.kh-resource>span{position:absolute;left:7px;top:calc(50% + 6px);bottom:auto;margin:0;transform:translateY(-50%)}
+.kh-resource small,.kh-resource b{grid-column:2}
+.kh-resource b{grid-row:1/3;align-self:center;line-height:1;transform:translateY(2px)}
+.kh-resource strong{box-sizing:border-box;padding-bottom:2px}
+
+/* Clash-style resource bars: the amount sits inside an inset pill and the
+   resource artwork intentionally breaks the right edge. */
+.kh-resource{display:block;min-width:158px;height:46px;padding:0 51px 0 43px;border:3px solid #3f4525;border-radius:23px;background:linear-gradient(180deg,#9aaa54 0%,#6e7d38 46%,#526126 100%);box-shadow:inset 0 2px 0 #d8e68c,inset 0 -3px 0 #3d481e,0 3px 0 #29331b99;color:#fff;text-shadow:0 2px 2px #2d351d;text-align:right}
+.kh-resource>span{left:auto;right:-11px;top:calc(50% + 4px);width:51px;height:51px;z-index:1}
+.kh-resource>span img{width:43px;height:43px}
+.kh-resource b{position:absolute;right:50px;top:50%;grid-row:auto;display:block;margin:0;font-size:22px;white-space:nowrap;transform:translateY(calc(-50% + 2px))}
+.kh-resource strong{left:7px;right:auto;top:50%;padding-bottom:2px;transform:translateY(-50%)}
+.kh-header-actions{margin-left:auto}
+.kh-gems{background:linear-gradient(180deg,#d56ce2 0%,#a62bb6 48%,#761a87 100%);border-color:#62236d;box-shadow:inset 0 2px 0 #f4a4fa,inset 0 -3px 0 #61126c,0 3px 0 #3c164099}
+.kh-stars{background:linear-gradient(180deg,#9baa55 0%,#6e7d38 46%,#526126 100%)}
+
+/* Keep the lower-left kingdom card focused on the kingdom name. */
+.kh-kingdom-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:19px 15px 14px}
+.kh-kingdom-card p{position:relative;margin:0 0 7px;font-size:13px;letter-spacing:1.8px}
+.kh-kingdom-card h1{position:relative;margin:0;font-size:38px;line-height:.88;letter-spacing:-1.4px;text-shadow:0 3px #ffa167}
+
+/* These panels keep their depth through shadow, without the bright framing rims. */
+.kh-quest,.kh-kingdom-card,.kh-event{border:0}
+
+/* The Baloo glyphs sit high in their line boxes; offset this paired label as one. */
+.kh-player>span:last-child{transform:translateY(3px)}
+
+.kh-toast{border:0}
+
+.kh-builder{position:absolute;right:24px;bottom:22px;z-index:3;width:360px;border-radius:22px;background:linear-gradient(150deg,#fffef4ed,#f4e6bded);box-shadow:0 5px #a98b55,0 12px 20px #173f6066;color:#5a4235;overflow:hidden}
+.kh-builder-toggle{position:absolute;right:24px;bottom:22px;z-index:3;height:54px;padding:0 24px;border:0;border-radius:17px;background:linear-gradient(#f86b49,#d83435);box-shadow:0 5px #9f2830,0 10px 17px #173f6066;color:#fff;font:800 16px var(--kh-font);letter-spacing:1px;text-shadow:0 2px #a72f30}.kh-builder-toggle:hover{transform:translateY(-2px) scale(1.03)}
+.kh-builder header{display:flex;align-items:baseline;justify-content:center;gap:7px;padding:11px 9px 10px;background:linear-gradient(#f86b49,#d83435);color:#fff;text-shadow:0 2px #a72f30}
+.kh-builder header b{font-size:19px;line-height:19px;letter-spacing:1px}.kh-builder header small{font-size:10px;letter-spacing:1.4px;color:#fff7cf}
+.kh-builder-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:8px 9px 0;background:transparent}.kh-builder-tabs button{height:25px;border:1px solid #d8d4cb;border-radius:8px;background:#f8f7f2;color:#715d53;font-size:10px;font-weight:800;letter-spacing:.8px;text-shadow:none}.kh-builder-tabs button.active{border-color:#c98b83;background:#fffdfa;color:#b3423f;box-shadow:inset 0 -3px #d95952}.kingdom-home .kh-builder-tabs button:hover{transform:none;filter:none}
+.kh-builder-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:258px;padding:9px;overflow-y:auto}
+.kh-builder-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:9px;background:#eadab5}.kh-builder-actions button{height:35px;border:0;border-radius:10px;background:#b9a37b;box-shadow:0 3px #826c50;color:#fff;font:800 11px var(--kh-font);letter-spacing:1px}.kh-builder-actions button:last-child{background:#54bd57;box-shadow:0 3px #318436}
+.kh-landmark > div{display:grid;justify-items:center;gap:4px;min-height:100px;padding:7px 3px 5px;border-radius:12px;background:transparent;box-shadow:none;color:#7b563a;text-align:center;cursor:grab!important}.kh-landmark > div,.kh-landmark > div *{cursor:grab!important}.kh-landmark > div:active,.kh-landmark > div:active *,.kh-landmark > div.dragging,.kh-landmark > div.dragging *{cursor:grabbing!important}
+.kh-builder-list b{display:grid;gap:1px;font-size:10px;line-height:11px;letter-spacing:.4px}.kh-builder-list b small{color:#b64a42;font-size:10px;line-height:10px;letter-spacing:.8px}.kh-landmark > div.at-limit{opacity:.48;cursor:not-allowed!important}.kh-landmark > div.at-limit,.kh-landmark > div.at-limit *{cursor:not-allowed!important}.kh-builder-preview{position:relative;display:block;width:98px;height:72px;overflow:visible}.kh-builder-preview-3d{overflow:hidden;border-radius:12px;background:radial-gradient(circle at 42% 30%,#f6edd4,#c5d6ae);box-shadow:inset 0 0 0 2px #c4a86a55}.kh-builder-preview-3d img,.kh-builder-preview-3d canvas{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.kh-landmark > div>em.kh-builder-blurb{display:block;max-width:96px;margin:0 auto;color:#7a5a42;font:600 8px/1.2 var(--kh-font);font-style:normal;letter-spacing:.1px}
+.kh-builder-flair-note{margin:0 8px 6px;padding:6px 8px;border-radius:8px;background:#efe2c4;color:#6b4a36;font:700 9px/1.3 var(--kh-font)}
+/* Keep the game composition comfortable on common laptop-sized desktop screens.
+   Wide external monitors retain the larger presentation above this breakpoint. */
+@media (min-width:821px) and (max-width:1700px){
+  .kh-top-hud{inset:12px 20px auto;transform:scale(.84);transform-origin:top left;width:calc((100% - 40px) / .84)}
+  .kh-quest{left:20px;top:102px;transform:scale(.84);transform-origin:top left}
+  .kh-kingdom-card{left:20px;bottom:20px;transform:scale(.84);transform-origin:bottom left}
+  .kh-event{right:20px;top:112px;transform:scale(.84);transform-origin:top right}
+  .kh-builder{right:20px;bottom:18px;transform:scale(.84);transform-origin:bottom right}
+  .kh-builder-toggle{right:20px;bottom:18px;transform:scale(.84);transform-origin:bottom right}
+  .kh-dock{bottom:16px;transform:translateX(-50%) scale(.84);transform-origin:bottom center}
+  .kh-toast{bottom:128px;transform:translate(-50%,15px) scale(.84)}
+  .kh-toast.visible{transform:translate(-50%,0) scale(.84)}
+}
+@media(max-width:820px){.kh-builder{right:8px;bottom:78px;transform:scale(.72);transform-origin:bottom right}.kh-builder-toggle{right:8px;bottom:78px;transform:scale(.72);transform-origin:bottom right}}
+
+/* Mobile layout: use the available width instead of scaling interactive panels. */
+@media (max-width: 700px) {
+  .kh-builder,
+  .kh-builder-toggle {
+    right: 10px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: none;
+  }
+
+  .kh-builder {
+    width: min(360px, calc(100vw - 20px));
+    max-height: min(68vh, 560px);
+  }
+
+  .kh-builder-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: min(48vh, 360px);
+    overscroll-behavior: contain;
+  }
+
+  .kh-builder-toggle {
+    height: 48px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .kh-builder-actions button,
+  .kh-builder-tabs button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  .kh-builder,
+  .kh-builder-toggle {
+    right: 8px;
+  }
+
+  .kh-builder {
+    width: calc(100vw - 16px);
+    max-height: 70vh;
+  }
+
+  .kh-builder-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 46vh;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+  .kh-builder,
+  .kh-builder-toggle {
+    right: 10px;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    transform: none;
+    transform-origin: bottom right;
+  }
+
+  .kh-builder-toggle { height: 42px; padding-inline: 13px; font-size: 12px; }
+  .kh-builder { width: min(300px, calc(100vw - 20px)); max-height: 70vh; }
+}
+
+/* Every action control uses the same centered icon-over-label rhythm. */
+.kh-dock-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0}
+.kh-dock-icon{position:relative;margin:0 auto}
+.kh-dock-icon img{position:absolute;inset:0;margin:auto}
+.kh-battle{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+
+@media (max-width:820px){
+  .kh-dock-icon img{width:29px;height:29px}
+  .kh-dock-item:nth-child(5) .kh-dock-icon img{width:35px;height:35px}
+  .kh-battle-icon{width:36px;height:36px}
+  .kh-resource>span img{width:27px;height:27px}
+  .kh-resource>span{left:auto;right:-7px}
+}
+
+@media (max-width:560px){
+  .kh-dock-icon img{width:26px;height:26px}
+  .kh-dock-item:nth-child(5) .kh-dock-icon img{width:31px;height:31px}
+  .kh-battle-icon{width:32px;height:32px}
+}
+
+/* Must come after the desktop-width rules above: landscape phones are wide
+   enough to match those rules even though their viewport is short. */
+@media (max-width: 900px) and (max-height: 560px) and (orientation: landscape) {
+  .kh-kingdom-card {
+    left: 10px;
+    right: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    transform: scale(.56);
+    transform-origin: bottom left;
+  }
+
+  .kh-dock {
+    left: 50%;
+    right: auto;
+    bottom: env(safe-area-inset-bottom);
+    gap: 2px;
+    transform: translateX(-50%);
+  }
+
+  .kh-dock-item { width: 44px; min-width: 40px; }
+  .kh-dock-icon { width: 36px; height: 33px; }
+  .kh-battle { width: 86px; min-width: 0; height: 58px; top: -6px; }
+
+  .kh-builder,
+  .kh-builder-toggle {
+    right: 10px;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    transform: none;
+    transform-origin: bottom right;
+  }
+}
+
+/* Safari may report more than 560px of layout height while its browser chrome
+   is visible. Keep these positions active for every phone/tablet-width
+   landscape viewport instead of falling back to the desktop composition. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .kh-top-hud {
+    transform: none;
+    width: auto;
+    inset-inline: 12px;
+  }
+
+  .kh-quest { left: 12px; }
+
+  .kh-kingdom-card {
+    left: 12px;
+    right: auto;
+    bottom: env(safe-area-inset-bottom);
+    transform: scale(.54);
+    transform-origin: bottom left;
+  }
+
+  .kh-currencies {
+    right: 12px;
+    width: 104px;
+    gap: 3px;
+  }
+  .kh-currency { width: 104px; min-width: 104px; height: 28px; }
+
+  .kh-dock {
+    left: 50%;
+    right: auto;
+    bottom: env(safe-area-inset-bottom);
+    gap: 1px;
+    transform: translateX(-50%);
+  }
+
+  .kh-dock-item { width: 43px; min-width: 38px; }
+  .kh-dock-icon { width: 35px; height: 32px; }
+  .kh-battle { width: 84px; min-width: 0; height: 56px; top: 0; }
+
+  .kh-builder,
+  .kh-builder-toggle {
+    right: 8px;
+    bottom: env(safe-area-inset-bottom);
+    transform: none;
+    transform-origin: bottom right;
+  }
+
+  .kh-builder-toggle { height: 40px; padding-inline: 12px; font-size: 11px; }
+  .kh-builder { width: min(290px, calc(100vw - 16px)); max-height: 68vh; }
+}
+
+/* Compact the open builder on landscape phones and tablets. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .kh-builder {
+    width: min(290px, calc(100vw - 16px));
+    max-height: min(250px, 68dvh);
+    overflow: hidden;
+  }
+  .kh-builder header { padding: 7px 8px; }
+  .kh-builder header b { font-size: 14px; line-height: 14px; }
+  .kh-builder header small { font-size: 8px; }
+  .kh-builder-tabs { padding: 5px 7px 0; }
+  .kh-builder-tabs button { height: 30px; min-height: 30px; }
+  .kh-builder-list { gap: 4px; max-height: 145px; padding: 6px; }
+  .kh-landmark > div { min-height: 72px; padding: 4px 2px; gap: 2px; }
+  .kh-builder-preview { width: 70px; height: 48px; }
+  .kh-builder-preview-3d img, .kh-builder-preview-3d canvas { width: 100%; height: 100%; }
+  .kh-builder-list b { font-size: 8px; line-height: 9px; }
+  .kh-builder-actions { gap: 5px; padding: 6px; }
+  .kh-builder-actions button { height: 32px; min-height: 32px; font-size: 9px; }
+}
+
+/* Give the mobile builder its own clear column below the HUD controls. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .kh-currencies {
+    top: 8px;
+    left: 50%;
+    right: auto;
+    width: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    z-index: 6;
+  }
+  .kh-currency {
+    width: clamp(58px, 11vw, 78px);
+    min-width: clamp(58px, 11vw, 78px);
+    height: 28px;
+    padding: 2px 3px;
+    grid-template-columns: 18px auto;
+    grid-template-rows: 9px 11px;
+  }
+  .kh-currency i { width: 17px; height: 17px; font-size: 10px; }
+  .kh-currency small { font-size: 5px; line-height: 6px; }
+  .kh-currency b { font-size: 8px; line-height: 8px; }
+
+  .kh-builder {
+    top: 10px;
+    right: 8px;
+    bottom: 10px;
+    width: min(286px, calc(100vw - 16px));
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    z-index: 6;
+  }
+  .kh-builder-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-y: auto;
+  }
+  .kh-landmark > div { min-height: 78px; }
+}
+
+/* Keep transient notices directly above the battle control on mobile. */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .kh-toast {
+    bottom: calc(110px + env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 6px 9px;
+    border-radius: 10px;
+    font: 600 13px/1.3 system-ui, sans-serif;
+    text-align: center;
+    white-space: normal;
+    transform: translate(-50%, 15px);
+  }
+  .kh-toast.visible { transform: translate(-50%, 0); }
+  .kh-kingdom-card h1 {
+    width: 100%;
+    font-size: 22px;
+    line-height: 19px;
+    letter-spacing: -1.2px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 740px) and (max-width: 1024px) and (orientation: landscape) {
+  .kingdom-home .kh-dock { gap: 12px; bottom: 15px; }
+  .kingdom-home .kh-dock-item { width: 72px; }
+  .kingdom-home .kh-battle { width: 116px; height: 76px; }
+  .kingdom-home .kh-battle b { font-size: 19px; line-height: 21px; }
+}
+
+.kingdom-home:has(> .kh-builder) > :is(.kh-top-hud,.kh-quest,.kh-dock,.kh-kingdom-card) { display: none; }
+.kingdom-home .kh-builder-flair-note { font: 600 12px/1.35 system-ui,sans-serif; }
+.kingdom-home .kh-landmark > div > em.kh-builder-blurb { font: 500 11px/1.25 system-ui,sans-serif; }
+.kingdom-home .kh-builder-list { grid-auto-rows: max-content; align-content: start; }
+.battle-challenger {
+  display:grid;justify-items:center;align-content:center;height:100%;gap:8px;
+  background:radial-gradient(ellipse at 50% 38%,#99633b,#352434 52%,#0c1221);
+  color:#ffe4a6;font:700 clamp(16px,2vw,26px) var(--kh-font,system-ui);text-shadow:0 3px 6px #130d17;
+}
+.battle-challenger img{height:40vh;filter:drop-shadow(0 10px 18px #170e18aa)}
+.battle-challenger strong{font-size:1.7em}
+.kingdom-home .kh-landmark > div[aria-pressed="true"] { background:#fff0b3;box-shadow:inset 0 0 0 3px #c48126; }
+.kingdom-home .kh-landmark > div.locked { opacity:.8; }
+.kingdom-home .kh-landmark > div[draggable="false"], .kingdom-home .kh-landmark > div[draggable="false"] * { cursor:pointer!important; }
+.kingdom-home .kh-builder-actions button:disabled { opacity:.65; }
+
+.kingdom-home .kh-landmark > div.locked {
+  background:#e3e0dc; box-shadow:inset 0 0 0 1px #938d86; filter:grayscale(1); opacity:1;
+}
+.kingdom-home .kh-landmark > div.locked b,
+.kingdom-home .kh-landmark > div.locked > em.kh-builder-blurb {color:#484746}
+.kingdom-home .kh-landmark > div.locked[aria-disabled="true"],
+.kingdom-home .kh-landmark > div.locked[aria-disabled="true"] * {cursor:not-allowed!important}
+.kh-shortfall {display:block;font-weight:750}
+.kh-shortfall {background:#535150;color:white;border-radius:6px;padding:2px 4px;margin-top:3px}
+
+.kh-landmark { position:relative; min-width:0; display:grid; }
+.kh-landmark-info {
+  position:absolute; top:3px; right:3px; width:28px; height:28px; padding:0;
+  border:2px solid #ffe2a2; border-radius:50%; color:#fff1ca;
+  background:linear-gradient(#325c78,#132d47); box-shadow:0 2px 3px #39231180;
+  font:italic bold 19px/1 Georgia,serif; cursor:pointer;
+}
+.kh-landmark-info:is(:hover,:focus-visible) { outline:2px solid #6e441d; color:white; }
+.kh-landmark-scroll form { text-align:center; }
+@media (prefers-reduced-motion:no-preference) {
+  .kh-landmark-scroll[open] {
+    display:grid; grid-template-rows:auto 1fr auto;
+    animation:landmark-unroll .34s ease-out;
+  }
+  .kh-landmark-scroll[open] form { min-height:0; overflow:auto; animation:landmark-ink .18s .14s both; }
+  @keyframes landmark-unroll {
+    from { grid-template-rows:auto 0fr auto; }
+  }
+  @keyframes landmark-ink { from { opacity:0; } to { opacity:1; } }
+}

@@ -1,0 +1,25 @@
+-- Optional: run once in Supabase SQL editor so usernames sync from the game.
+create table if not exists player_profiles (
+  username text primary key,
+  kingdom_name text not null,
+  victories int default 0,
+  updated_at timestamptz default now()
+);
+
+alter table player_profiles enable row level security;
+
+create policy "profiles upsert"
+  on player_profiles for insert
+  to anon
+  with check (true);
+
+create policy "profiles update"
+  on player_profiles for update
+  to anon
+  using (true)
+  with check (true);
+
+create policy "profiles select"
+  on player_profiles for select
+  to anon
+  using (true);

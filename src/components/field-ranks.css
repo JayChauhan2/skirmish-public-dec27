@@ -1,0 +1,527 @@
+.field-ranks {
+  position: absolute;
+  z-index: 45;
+  pointer-events: auto;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(405px, calc(100vw - 545px));
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #d3ac63;
+  color: #fff1cb;
+  background: linear-gradient(#35241afa, #1e1410f5);
+  box-shadow: 0 4px 18px #1409007a;
+  font: 600 12px/1.25 system-ui;
+  text-align: center;
+}
+.field-ranks button {
+  box-sizing: border-box;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #bf95556b;
+  background: #523426;
+  border-radius: 7px;
+  min-height: 29px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.field-ranks button:disabled {
+  filter: saturate(0.3);
+  opacity: 0.67;
+  cursor: default;
+}
+.rank-line,
+.rank-tools,
+.rank-preview > div,
+.rank-preview strong,
+.rank-line button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rank-line button {
+  flex: 1;
+  justify-content: center;
+  background: linear-gradient(#244664, #132738);
+  text-align: left;
+  font: bold 15px Georgia;
+  padding: 6px 3px;
+}
+.field-ranks svg {
+  color: #ffd988;
+  flex-shrink: 0;
+}
+.field-ranks small {
+  display: block;
+  font: 600 11px/1.4 system-ui;
+  color: #f2d69e;
+}
+.rank-tools {
+  margin-top: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bb995c #35241a;
+}
+.rank-tools button {
+  flex: 1;
+}
+.rank-preview strong {
+  flex: 1;
+  justify-content: center;
+  font: bold 15px Georgia;
+}
+.rank-preview > div button {
+  font: 20px Georgia;
+  min-width: 33px;
+}
+.rank-preview small {
+  margin: 4px;
+}
+.rank-preview .rank-send {
+  background: linear-gradient(#993d31, #671d16);
+  width: 100%;
+  padding: 8px;
+}
+.field-ranks button:is(:hover, :focus-visible, [data-local]):enabled {
+  border-color: #ffd67c;
+  background: #81512a;
+}
+.ruby-battle-map:has(.ruby-order-confirm:not([hidden])) .field-ranks {
+  display: none;
+}
+.ruby-battle-map:has(.field-ranks) .ruby-order-status {
+  bottom: var(--field-clearance, 128px);
+}
+@media (max-width: 980px) {
+  .field-ranks {
+    width: min(355px, 52vw);
+    bottom: 8px;
+  }
+  .rank-line button {
+    font-size: 12px;
+  }
+  .field-ranks svg {
+    width: 18px;
+  }
+  .field-ranks small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 540px) {
+  .field-ranks {
+    bottom: 4px;
+    width: 40vw;
+  }
+  .rank-line button {
+    padding: 2px;
+  }
+  .field-ranks button {
+  box-sizing: border-box;
+    min-height: 24px;
+  }
+  .rank-tools {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 620px) {
+  .field-ranks {
+    width: 94vw;
+    bottom: 98px;
+  }
+}
+.unit-drill > div:first-child,
+.rank-alternatives {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 6px auto;
+}
+.unit-drill > div:first-child button,
+.ruby-order-confirm .rank-alternatives button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: #302117;
+  color: #ffe4ac;
+  border: 1px solid #ab8346;
+  border-radius: 6px;
+  min-height: 30px;
+  font: bold 13px Georgia;
+  padding: 3px;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+}
+.unit-drill > div:first-child button[aria-pressed="true"] {
+  background: #215175;
+  color: white;
+}
+.unit-drill,
+.rank-alternatives {
+  font: 600 12px/1.5 system-ui;
+}
+.unit-drill svg,
+.rank-alternatives svg {
+  width: 17px;
+  height: 18px;
+}
+.enemy-crest {
+  display: flex;
+  background: #852531;
+  border-radius: 5px;
+}
+.rank-tools {
+  flex-wrap: wrap;
+}
+.rank-tools button {
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+}
+.rank-tools button svg {
+  width: 14px;
+  height: 15px;
+}
+.ruby-battle-map:is(
+    [data-onboard="convoy"],
+    [data-onboard="letters"],
+    [data-onboard="units"]
+  )
+  .ruby-order-status {
+  visibility: hidden;
+}
+@media (orientation: landscape) and (min-width: 871px) {
+  .field-ranks {
+    width: min(508px, 100vw - var(--potion-space) - 180px);
+    left: max(var(--potion-space), 50vw - 254px);
+    transform: none;
+  }
+}
+@media (orientation: landscape) and (max-width: 870px) {
+  .field-ranks {
+    width: clamp(288px, 100vw - 348px, 450px);
+    bottom: 4px;
+  }
+}
+@media (max-width: 1100px) {
+  .rank-tools button svg { width: 12px; }
+  .rank-tools button {
+    font-size: 10px;
+  }
+}
+@media (max-width: 655px) {
+  .rank-line button {
+    font-size: 11px;
+  }
+  .rank-line svg {
+    width: 15px;
+  }
+  .rank-tools button {
+    padding-inline: 2px;
+  }
+  .rank-tools {
+    gap: 2px;
+  }
+}
+
+@media (max-width: 1100px), (max-height: 550px) {
+  .rank-preview strong {
+    font-size: 12px;
+  }
+  .rank-line button {
+    font-size: 12px;
+  }
+  .unit-drill > div:first-child button,
+  .ruby-order-confirm .rank-alternatives button {
+    font-size: 11px;
+    min-height: 24px;
+  }
+  .unit-drill {
+    font-size: 11px;
+  }
+}
+
+.unit-drill > div:last-child span::before {
+  content: "";
+  display: inline-block;
+  width: 0.67em;
+  height: 0.67em;
+  border: 1px solid #422709;
+  background: #52ff9b;
+  margin-right: 3px;
+  border-radius: 50%;
+}
+.unit-drill > div:last-child span + span::before {
+  background: #ff8845;
+}
+.field-ranks .rank-context {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  padding: 2px;
+  min-height: 21px;
+  margin-bottom: 3px;
+  color: #ffdfa4;
+  background: #443121;
+}
+.field-ranks .rank-context[data-danger="true"] {
+  background: #822e20;
+  color: white;
+}
+.rank-tools button[data-unavailable="true"] {
+  color: #ccb69f;
+  background: #33251e;
+}
+.field-report summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.field-report button {
+  display: block;
+  width: 100%;
+  margin-block: 4px;
+  cursor: pointer;
+  background: #432a19;
+  color: #ffe6ab;
+  border: 1px solid #b28d55;
+  border-radius: 5px;
+  padding: 6px;
+}
+.ruby-order-confirm .rank-alternatives {
+  flex-wrap: wrap;
+}
+.ruby-order-confirm .rank-alternatives button {
+  flex-basis: 40%;
+}
+
+.rank-line button[data-unavailable="true"] {
+  background: #32343b;
+  color: #e7d7c0;
+}
+.field-ranks .rank-context,
+.field-ranks .rank-send {
+  white-space: normal;
+}
+.field-report details {
+  margin-block: 7px;
+}
+.rank-tools button { flex: 1 0 21%; }
+.rank-tools button:last-child { flex-basis: 25%; }
+.rank-preview small { font-size: 13px; color: #fff0d5; }
+@media (max-width: 760px) {
+  .rank-tools button { flex-basis: 29%; }
+  .rank-preview small { font-size: 11px; }
+}
+
+@media (orientation: landscape) {
+  .ruby-chat-stack :is(.ruby-letter-alert, .ruby-field-warning) {
+    box-sizing: border-box;
+    max-width: calc(var(--field-side-room, 100vw) - 28px);
+  }
+}
+@media (orientation: landscape) and (max-width: 1170px) {
+  .ruby-battle-map:has(.field-ranks) .ruby-field-warning {
+    grid-template-columns: 26px 1fr;
+    gap: 3px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .ruby-battle-map:has(.field-ranks) .ruby-field-warning img {
+    width: 26px;
+    height: 26px;
+    grid-row: 1;
+  }
+  .ruby-battle-map:has(.field-ranks) .ruby-field-warning :is(span, small) {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .ruby-battle-map:has(.field-ranks) .ruby-letter-alert button {
+    padding: 6px;
+  }
+}
+
+.rank-preview .rank-cost {
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  padding: 5px 0;
+  margin: 5px 0;
+  border-block: 1px solid #bf955555;
+  background: #160e0a66;
+  font-size: 12px;
+}
+.rank-cost span { display: inline-flex; align-items: center; gap: 4px; }
+.rank-cost [data-short="true"] { color: #ffac94; }
+.rank-preview small b { color: #ffda87; }
+.field-impact {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: bold 14px Georgia, serif;
+  white-space: nowrap;
+  border-radius: 16px;
+  padding: 4px 9px;
+  background: #102b41f5;
+  color: #ffe1a1;
+  border: 1px solid #e4bf79;
+  box-shadow: 0 3px 9px #10080499;
+  z-index: 4;
+}
+.field-impact[data-side="ruby"] { background: #581f20f5; }
+.rank-stock, .rank-stock span, .rank-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.rank-stock { gap: 14px; padding-bottom: 4px; font-size: 11px; }
+.field-ranks .rank-price {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 3px;
+  color: #ffe09e;
+  gap: 1px;
+  font: bold 11px system-ui;
+}
+.field-ranks .rank-price svg { width: 13px; height: 13px; }
+.rank-tools button { flex-basis: auto; }
+.rank-line button small { white-space: normal; }
+@media (max-height: 540px) {
+  .rank-stock { padding-bottom: 1px; }
+  .rank-tools button { font-size: 10px; padding: 2px; }
+}
+
+/* Keep Rowan's choices clickable, including on short landscape screens. */
+.ruby-battle-map:has(.field-coach) .field-ranks { visibility: hidden; }
+@media (max-height: 540px) {
+  .rank-line button { min-width: 0; }
+  .rank-tools button { flex: 1 0 auto; }
+  .rank-tools button:last-child { flex-basis: auto; }
+  .rank-line button > svg { width: 14px; }
+}
+
+.field-ranks .open-wheel {
+  width:100%; display:flex; align-items:center; justify-content:center; gap:14px;
+  background:radial-gradient(ellipse at top,#345677,#102338);
+  font: bold 21px Georgia; padding:5px; letter-spacing:.035em;
+}
+.open-wheel small {letter-spacing:normal}
+.field-ranks .rank-stock {font-size:14px; padding:6px 0 2px;gap:12px}
+.rank-stock span:first-child {color:#ffdf88}
+.rank-stock svg {width:20px;height:20px}
+.field-ranks .order-wheel {
+  margin:auto; padding:0; border:none; background:transparent; color:#fff2ce;
+  width:min(790px,98vw,130dvh); height:min(680px,96dvh,86vw);
+  max-width:none; max-height:none; overflow:visible;
+}
+.order-wheel::backdrop {background:radial-gradient(ellipse,#110d0ac9,#0b0f18ae)}
+.wheel-face {position:relative;width:100%;height:100%;container-type:size}
+.wheel-face::before {
+  content:""; position:absolute; inset:6% 8%; border-radius:50%; border:4px double #d4ae62;
+  background:radial-gradient(ellipse,#211816 42%,#875e32 43%,#19171dec 44% 60%,#d6b277 60.4%,#302216ef 61%),
+    repeating-conic-gradient(#bc9145 0deg 1deg,#231a10 1deg 6deg);
+  box-shadow:0 0 0 6px #160e0bca,0 12px 44px #090503;
+}
+.wheel-hub,.field-ranks .wheel-order {
+  position:absolute; transform:translate(-50%,-50%); text-align:center;pointer-events:auto;
+}
+.wheel-hub {top:50%;left:50%;width:43%;font:600 clamp(12px,2.4cqh,16px)/1.35 system-ui}
+.wheel-hub strong {font:bold clamp(18px,4.6cqh,32px) Georgia;color:#ffdfa1}
+.wheel-hub p {margin:1.5cqh auto}
+.wheel-balance {color:#ffdb81;margin-top:1cqh}
+.wheel-hub button {min-width:100px}
+.field-ranks .wheel-order {
+  border:1px solid #c69d59; border-radius:24% / 42%;
+  width:20%; height:18%; padding:2px; background:linear-gradient(#533a29,#251713);
+  box-shadow:inset 0 0 0 3px #211810,inset 0 0 0 4px #a6804f75,0 5px 12px #09050299;
+  font:bold clamp(12px,2.95cqh,21px) Georgia;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:scale .14s,box-shadow .14s; transform:none!important;
+}
+.field-ranks .wheel-order[data-unit-id] {background:linear-gradient(#294968,#112334)}
+.field-ranks .wheel-order[data-unavailable=true] {background:#302f31;color:#c4bbb2}
+.field-ranks .wheel-order:is(:hover,:focus-visible):enabled {
+  scale:1.09;z-index:2;background:linear-gradient(#85551f,#402413);
+  box-shadow:0 0 22px #ffbf526b,inset 0 0 0 2px #ffdb90;
+}
+.field-ranks .wheel-order > svg {width:6cqh;height:6cqh;filter:drop-shadow(0 2px 2px #130c06)}
+.field-ranks .wheel-order :is(small,.rank-price) {font:600 clamp(11px,2.3cqh,15px) system-ui}
+.field-ranks .wheel-order .rank-price svg {width:1.24em;height:1.24em}
+.field-ranks .rank-preview small {font-size:clamp(13px,1.2vw,17px)}
+.field-ranks .rank-preview :is(strong,.rank-send,.rank-cost) {font-size:clamp(14px,1.25vw,18px)}
+.rank-preview .rank-send {min-height:39px}
+@media (max-height:500px) {
+  .field-ranks .rank-stock {font-size:12px;padding:2px}
+  .wheel-hub p {margin:4px auto}
+  .field-ranks .open-wheel {font-size:16px}
+}
+@media (max-aspect-ratio: 6/5), (max-height:390px) {
+  .field-ranks .order-wheel {height:auto;max-height:94dvh;overflow:auto;background:#211915;border:1px solid #b88c48;border-radius:18px}
+  .wheel-face {display:grid;grid-template-columns:repeat(3,1fr); gap:5px;container-type:normal;height:auto;padding:8px;box-sizing:border-box}
+  .wheel-face::before {display:none}
+  .wheel-face :is(.wheel-hub,button.wheel-order) {position:static;transform:none;width:auto;height:auto;min-height:75px;scale:1!important;font-size:13px}
+  .wheel-hub {grid-column:1/-1}
+  .field-ranks .wheel-order > svg {width:26px;height:26px}
+  .field-ranks .wheel-order :is(small,.rank-price) {font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .order-wheel[open] .wheel-order {animation:wheel-rise .22s backwards}
+  .rank-preview,.rank-stock span {animation:order-up .22s ease-out}
+  .open-wheel:hover svg {transform:rotate(90deg);transition:transform .35s}
+}
+@keyframes wheel-rise {from {opacity:0;translate:0 10px}}
+@keyframes order-up {from {opacity:.4;transform:translateY(6px)}}
+.wheel-balance svg {vertical-align:middle;margin-right:4px;width:1.25em;height:1.25em}
+.field-impact {font-size:17px;padding:6px 12px}
+.field-impact small {border-left:1px solid #ad9059;padding-left:7px;color:#fff5dd}
+@media (min-aspect-ratio:6/5) and (min-height:391px) {
+  .wheel-face[data-dense=true] .wheel-order {width:17%;height:15%;margin:0;translate:8.8% 10%;font-size:clamp(11px,2.4cqh,17px)}
+  .wheel-face[data-dense=true] .wheel-order > svg {height:4.5cqh}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.wheel-order,.field-impact) {--motion:standard-raise}
+  :is([data-action=cavalry],[data-action=raid],[data-action=ambush],[data-action=rangers]) {--motion:standard-charge}
+  :is([data-action=engines],[data-action=wreck],[data-action=siege]) {--motion:standard-impact}
+  :is([data-action=watch],[data-action=plant]) {--motion:standard-veil}
+  [data-action=defect] {--motion:standard-flip}
+  [data-action=blockade] {--motion:standard-sail}
+  .wheel-order:is(:hover,:focus-visible) > svg,.field-impact > svg {animation:var(--motion) .85s ease-in-out 2}
+}
+@keyframes standard-raise {40% {translate:0 -5px;filter:drop-shadow(0 4px 4px #ffd873)}}
+@keyframes standard-charge {25% {translate:-4px 1px;rotate:-10deg} 60% {translate:6px -3px;rotate:9deg}}
+@keyframes standard-impact {40% {translate:0 -6px;rotate:-12deg} 53% {translate:0 3px;scale:1.15 .85}}
+@keyframes standard-veil {50% {opacity:.38;scale:.9;filter:drop-shadow(0 0 6px #a8ccff)}}
+@keyframes standard-flip {50% {transform:rotateY(180deg)}}
+@keyframes standard-sail {30% {translate:-2px -3px;rotate:-9deg} 70% {translate:2px 2px;rotate:8deg}}
+
+img.order-resource {
+  display:inline-block;
+  width:1.45em;
+  height:1.45em;
+  vertical-align:middle;
+  flex:none;
+  object-fit:contain;
+  filter:drop-shadow(0 1px 1px #160b04);
+}
+.field-ranks .rank-price img.order-resource { width:1.6em;height:1.6em }
+
+.field-impact.shot-caption {
+  left:50%;
+  top:81%;
+  transform:translate(-50%,-50%);
+  max-width:96%;
+  white-space:normal;
+  text-align:center;
+  font-size:clamp(13px,1.35vw,18px);
+  box-shadow:0 4px 18px #120a05aa,inset 0 0 0 1px #f4c97788;
+}
+.field-impact.shot-caption small {white-space:nowrap}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Colors sampled from the live app: #4785a6 is .kingdom-home's own background
+       (src/kingdom-home.css), #ffd947/#f36c2a are the .kh-crown badge's fill and
+       ink. Reusing them means the icon reads as "this app" instead of a generic
+       placeholder, and keeps this file the single source of truth for the
+       PWA palette instead of a second guess at brand colors. -->
+  <rect width="512" height="512" fill="#4785a6"/>
+  <!-- Content is kept inside the center ~60% of the canvas so the icon still
+       reads correctly once an OS crops it to a circle/squircle for the
+       maskable purpose (safe zone per the W3C maskable icon spec). -->
+  <g transform="translate(256 256)">
+    <path d="M -110 40
+             L -130 -70
+             L -62 -10
+             L 0 -100
+             L 62 -10
+             L 130 -70
+             L 110 40
+             Z"
+          fill="#ffd947" stroke="#f36c2a" stroke-width="14" stroke-linejoin="round"/>
+    <rect x="-110" y="40" width="220" height="34" rx="10" fill="#ffd947" stroke="#f36c2a" stroke-width="14"/>
+    <circle cx="-130" cy="-70" r="16" fill="#f36c2a"/>
+    <circle cx="0" cy="-100" r="18" fill="#f36c2a"/>
+    <circle cx="130" cy="-70" r="16" fill="#f36c2a"/>
+  </g>
+</svg>

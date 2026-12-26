@@ -1,0 +1,83 @@
+.identity-setup {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.identity-setup, .vale-loading {
+  background: linear-gradient(#10203670, #081121a8), url('../assets/ruby-opening/ruby-ford.webp') center / cover #14283b;
+}
+.vale-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #fff4cf;
+  font: 700 clamp(20px,3vw,32px) var(--kh-font);
+  text-shadow: 0 2px 8px #111;
+}
+@media (max-height: 410px) {
+  .identity-setup .identity-setup-card { gap: 6px; padding: 12px 16px; }
+}
+.identity-setup-card {
+  width: min(380px, 100%);
+  padding: 22px 20px 20px;
+  border: 4px solid #fff4bc;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #4a6f8a, #2d4a62);
+  box-shadow: 0 8px 0 #1e3548, 0 18px 32px #0008;
+  color: #fff;
+  display: grid;
+  gap: 12px;
+}
+.identity-setup-card > p {
+  margin: 0;
+  color: #ffe99b;
+  font: 800 11px Arial;
+  letter-spacing: 1.4px;
+}
+.identity-setup-card h2 {
+  margin: 0;
+  color: #fff8d8;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.identity-setup-card label {
+  display: grid;
+  gap: 5px;
+  font: 700 11px Arial;
+  letter-spacing: 0.4px;
+  color: #dcecf5;
+}
+.identity-setup-card input {
+  padding: 10px 12px;
+  border: 2px solid #fff6cb;
+  border-radius: 12px;
+  background: #fffdf6;
+  color: #2a3340;
+  font: 700 15px Arial;
+}
+.identity-setup-error {
+  color: #ffc9c9;
+  font: 700 12px Arial;
+}
+.identity-setup-card > button.primary {
+  margin-top: 4px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #79b84b;
+  color: #fff;
+  font: 900 13px Arial;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 4px #4a7a2e;
+}
+.court-transfer { color: #fff0b3; text-align: center; font-size: clamp(18px, 3vw, 28px); }
+.identity-setup-card .court-transfer { font: 700 13px Arial; }
+.identity-setup-card .battle-loading-progress { margin-top: 5px; height: 9px; }

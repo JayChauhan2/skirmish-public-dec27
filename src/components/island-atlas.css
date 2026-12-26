@@ -1,0 +1,72 @@
+.realm-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 24;
+  overflow: hidden;
+}
+.realm-controls button {
+  pointer-events: auto;
+  position: absolute;
+  color: #fff7d4;
+  background: #162a32ed;
+  border: 1px solid #dcc692;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font: 600 14px Georgia, serif;
+  box-shadow: 0 3px 9px #13252d60;
+  cursor: pointer;
+}
+.realm-controls button:hover { background: #304951 }
+.realm-controls .realm-pin {
+  transform: translate(clamp(32px, 9vmin, 96px), -50%);
+  border-bottom-width: 4px;
+  max-width: 185px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.realm-controls:not(.show-realms) .realm-pin { display: none }
+.realm-controls .realm-pin:nth-of-type(5) {
+  transform: translate(calc(-100% - clamp(32px, 9vmin, 96px)), -50%);
+}
+.realm-back { left: 16px; top: 16px }
+.realm-controls .realm-wide { left: 126px; top: 16px; font: bold 18px/16px system-ui }
+.ruby-battle-map[data-exploring] :is(.field-ranks,.ruby-top-left,.ruby-chat-stack,.ruby-top-stack,.ruby-potion-station,.ruby-pan-coach),
+.ruby-battle-map[data-exploring] .ruby-battle-canvas > div:not(.realm-controls) { visibility: hidden }
+@media (max-width: 900px), (max-aspect-ratio: 3/2) {
+  .realm-controls .realm-pin { font-size: 11px; padding: 6px; max-width: 132px }
+
+}
+.realm-pin[data-sending]::after {
+  content: "Sending supplies";
+  display: block;
+  color: #ffdb82;
+  font: 600 11px system-ui;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .realm-pin[data-sending] { animation: supply-glow 1.8s ease-in-out infinite alternate }
+  @keyframes supply-glow { to { box-shadow: 0 0 14px #ffcf62 } }
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .realm-controls .realm-pin:nth-of-type(n) { transform: translate(-50%, calc(-100% - 6vmin)) }
+  .realm-controls .realm-pin:is(:first-child, :nth-of-type(3)) { transform: translate(-50%, 6vmin) }
+}
+
+.show-realms .realm-marker {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff7d4;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #112427;
+}
+.realm-controls.show-realms .realm-pin {
+  transform: translate(-50%, -135%);
+  font-size: clamp(10px, 1.6vmin, 14px);
+  padding: 4px clamp(3px, calc(2vmin - 6px), 8px);
+  max-width: 19vw;
+}
+

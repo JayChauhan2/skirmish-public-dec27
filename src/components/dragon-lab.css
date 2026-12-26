@@ -1,0 +1,147 @@
+.dragon-lab {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #210d1dcc;
+  backdrop-filter: blur(3px);
+}
+
+.dragon-lab-card {
+  position: relative;
+  width: min(720px, 96vw);
+  max-height: min(860px, 94vh);
+  overflow: auto;
+  padding: 18px 18px 16px;
+  border: 4px solid #ffe59b;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #8f3348, #521f37);
+  box-shadow: 0 8px #371326, 0 20px 42px #10040ccc;
+  color: #fff5d4;
+}
+
+.dragon-lab-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff5d5;
+  color: #6b3041;
+  font: 800 22px/1 var(--kh-font, Arial, sans-serif);
+  cursor: pointer;
+}
+
+.dragon-lab-card > header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-right: 36px;
+}
+
+.dragon-lab-card > header > span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #ffd947;
+  font-size: 26px;
+}
+
+.dragon-lab-card h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-shadow: 0 3px #57243c;
+}
+
+.dragon-lab-card header p {
+  margin: 2px 0 0;
+  color: #ffe99b;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+.dragon-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dragon-lab-tabs > button {
+  border: 2px solid #ffe59b66;
+  border-radius: 12px;
+  background: #441b2e;
+  color: #fff6da;
+  padding: 8px 10px;
+  font: 800 11px var(--kh-font, Arial, sans-serif);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+
+.dragon-lab-tabs > button.on {
+  border-color: #ffe59b;
+  background: #c74a55;
+}
+
+.dragon-lab-tabs > button > i {
+  margin-left: 6px;
+  color: #ffc86a;
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.dragon-lab-blurb {
+  margin: 0 0 10px;
+  color: #ffe9c6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dragon-lab-stage {
+  width: 100%;
+  height: min(360px, 46vh);
+  border: 3px solid #ffe59b88;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2a1520;
+}
+
+.dragon-lab-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.dragon-lab-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.dragon-lab-actions .primary {
+  border: 0;
+  border-radius: 12px;
+  background: #f0b850;
+  box-shadow: 0 4px #aa6d39;
+  color: #57243c;
+  padding: 10px 14px;
+  font: 800 13px var(--kh-font, Arial, sans-serif);
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+
+.dragon-lab-actions .primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

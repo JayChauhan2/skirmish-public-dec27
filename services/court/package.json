@@ -1,0 +1,1 @@
+{"name":"skirmish-court","private":true,"type":"module","scripts":{"start":"node service.mjs"},"dependencies":{"node-llama-cpp":"^3.22.4"}}

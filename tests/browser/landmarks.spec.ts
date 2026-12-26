@@ -1,0 +1,170 @@
+import { expect, test } from "@playwright/test";
+
+test("campaign progress, permanent purchase and one active guard survive reload", async ({page}) => {
+  test.setTimeout(95000);
+  await page.setViewportSize({width:960,height:540});
+  const click = (name:string) => page.getByRole("button",{name,exact:true}).click({timeout:20000});
+  const menu = page.locator(".kh-builder-list");
+  const card = (name:string) => menu.getByRole("button",{name:new RegExp(name)});
+  const progress = page.locator(".kh-quest");
+  await page.goto("/");
+  await click("Skip opening");
+  await page.getByLabel("Your name").fill("Tester");
+  await page.getByLabel("Kingdom name").fill("Stone Vale");
+  await page.getByLabel("Kingdom name").press("Enter");
+  await click("SKIP PRACTICE");
+  await click("Skip tour");
+  await expect(page.locator(".kh-player")).toContainText("0 wins");
+  await expect(progress).toContainText("0 OF 4");
+  await expect(page.locator('.clash-village-map')).toHaveAttribute('data-arrival','ready');
+  await page.setViewportSize({width:568,height:320});
+  await expect(page.locator('.kh-battle')).toBeInViewport({ratio:1});
+  await expect(page.locator('.kh-builder-toggle')).toBeInViewport({ratio:1});
+  await page.setViewportSize({width:960,height:540});
+  await click("Kingdom guide");
+  await expect(page.getByRole("dialog")).toContainText("savings");
+  await click("Close");
+  await click("MAP BUILDER");
+  await expect(menu.locator('[draggable=true]')).toHaveCount(1);
+  await expect(menu.locator("[draggable=true]")).toContainText("BANNER");
+  await expect(menu).not.toContainText(/\+\d/);
+  const buttons = menu.locator(".kh-landmark-info");
+  await expect(buttons).toHaveCount(12);
+  for (const button of await buttons.all()) {
+    await button.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("p")).toHaveText(/^[^.]+\. [^.]+ extra troops?\.$/);
+    await dialog.getByRole("button",{name:"Got it"}).click();
+    await expect(button).toBeFocused();
+  }
+  await expect(page.locator(".kh-builder header small")).toHaveText("500 gems");
+  await expect(menu.locator('[aria-pressed=true]')).toHaveCount(0);
+  await expect(card("CAMPFIRE")).toBeDisabled();
+  await expect(card("LANTERN")).toContainText("150 gems");
+  await card("LANTERN").click();
+  await expect(page.locator(".kh-builder-flair-note")).toContainText("150 gems");
+  await click("BACK");
+  await expect(card("BANNER")).toContainText("Free");
+  await card("BANNER").click();
+  await card("BANNER").click();
+  await card("GARDEN").click();
+  await click("BUY");
+  await expect(card("GARDEN")).toContainText("Active");
+  await expect(card('BANNER')).toContainText('Placed');
+  await click("SAVE");
+  const layout = () => page.evaluate(()=>JSON.parse(localStorage.getItem("skirmish.builder-map.v1")!));
+  expect((await layout()).filter((item:any)=>item.type==="bannerpost")).toHaveLength(1);
+  await click("MAP BUILDER");
+  await card("MILL").click();
+  await click("BACK");
+  await card("BANNER").click();
+  await click("CANCEL");
+  await expect(progress).toContainText("Granary B");
+  const fight = async () => {
+    await click("BATTLE!");
+    await page.getByRole("button",{name:/^Empress Ruby/}).click();
+    await click("Play Anyway");
+    await expect(page.locator(".ruby-battle-canvas")).toHaveAttribute("data-world-ready","true",{timeout:20000});
+  };
+  await fight();
+  await expect(page.locator(".ruby-retreat")).toHaveCount(0);
+  const surrender = page.locator(".ruby-surrender-offer");
+  await expect(surrender).toContainText("125 gems");
+  await surrender.click();
+  await expect(page.getByRole("dialog",{name:"Confirm surrender"})).toContainText("125 gems");
+  await click("KEEP FIGHTING");
+  await expect(page.locator(".ruby-gem-counter")).toContainText("350");
+  await surrender.click();
+  await page.locator(".ruby-surrender-terms").getByText("SURRENDER",{exact:true}).click();
+  await expect(page.locator(".ruby-end-footer")).toContainText("-125 gems");
+  await expect(page.locator('.ruby-end-highlight').first()).not.toContainText('savings are safe');
+  await click("Return to kingdom");
+  await click("RECORD");
+  await expect(page.getByLabel("Battle record",{exact:true})).toContainText("1 lost");
+  await expect(page.getByLabel("Battle record",{exact:true})).toContainText("This ruler distrusts you.");
+  await click("Close record");
+  await expect(progress).toContainText("0 OF 4");
+  await page.evaluate(async () => {
+    const path = "/src/campaignProgress.ts";
+    (await import(path)).applyCampaignMatch("Empress Ruby", "territory_defeat");
+  });
+  await page.reload();
+  await click("Skip opening");
+  await expect(progress).toContainText("1 OF 4");
+  await expect(page.locator(".kh-player")).toContainText("0 wins");
+  await click("MAP BUILDER");
+  const wallet = page.locator(".kh-builder header small");
+  const before = parseInt(await wallet.innerText());
+  expect(before).toBe(225);
+  await expect(card("CAMPFIRE")).toBeEnabled();
+  await card("LANTERN").click();
+  await click("BUY");
+  await expect(wallet).toHaveText((before - 150) + " gems");
+  await expect(card("LANTERN")).toContainText("Active");
+  await click("SAVE");
+  await page.reload();
+  await click("Skip opening");
+  await expect(progress).toContainText("Outpost E");
+  await fight();
+  expect(await page.evaluate(()=> (window as any).__debugGetBuildings().filter((b:any)=>["P-A","P-B","P-E"].includes(b.id)).map((b:any)=>[b.id,b.troops]).sort())).toEqual([["P-A",0],["P-B",0],["P-E",2]]);
+});
+
+for (const [label, price, id, ruler] of [
+  ["IRON GATE",750,"P-A","Empress Ruby"], ["SUN SPIRE",900,"P-L","Queen Marigold"],
+  ["IRON GATE",750,"P-A","Duke Bramble"], ["SUN SPIRE",900,"P-L","Lord Cinder"]
+] as const) {
+  test(`${label} ward against ${ruler} unlocks at its price and survives a reload`, async ({page}) => {
+    test.setTimeout(95000);
+    const click = (name:string) => page.getByRole("button",{name,exact:true}).click({timeout:20000});
+    await page.goto("/");
+    await click("Skip opening");
+    await page.getByLabel("Your name").fill("Tester");
+    await page.getByLabel("Kingdom name").fill("Stone Vale");
+    await page.getByLabel("Kingdom name").press("Enter");
+    await click("SKIP PRACTICE");
+    await click("Skip tour");
+    await click("MAP BUILDER");
+    const card = page.locator(".kh-builder-list").getByRole("button",{name:new RegExp(label)});
+    await expect(card).toBeDisabled();
+    await expect(card).toHaveCSS("filter","grayscale(1)");
+    await expect(card).toHaveAttribute("draggable","false");
+    await expect(card).toContainText(`Need ${price-500} more`);
+    await page.evaluate(async gems => {
+      const path = "/src/playtestLedger.ts";
+      const key = "skirmish.wallet.v1:" + (await import(path)).playtestTesterId();
+      localStorage.setItem(key,JSON.stringify({balances:{gems}}));
+    }, price);
+    await page.evaluate(async ruler => {
+      const path = "/src/campaignProgress.ts";
+      const {applyCampaignMatch, SOVEREIGN_CHAIN} = await import(path);
+      for (const prior of SOVEREIGN_CHAIN.slice(0,SOVEREIGN_CHAIN.indexOf(ruler))) applyCampaignMatch(prior,"territory_defeat");
+    },ruler);
+    await page.reload();
+    await click("Skip opening");
+    await click("MAP BUILDER");
+    await expect(card).toBeEnabled();
+    await card.click();
+    await expect(page.locator(".kh-builder-flair-note")).toContainText(price + " gems");
+    await click("BUY");
+    await expect(page.locator(".kh-builder header small")).toHaveText("0 gems");
+    await expect(card).toContainText("Active");
+    await click("SAVE");
+    await page.reload();
+    await click("Skip opening");
+    await click("MAP BUILDER");
+    await expect(card).toHaveAttribute("draggable","false");
+    await expect(page.locator(".kh-builder header small")).toHaveText("0 gems");
+    await expect(card).toContainText("Active");
+    await click("SAVE");
+    const layout = await page.evaluate(()=>JSON.parse(localStorage.getItem("skirmish.builder-map.v1")!));
+    expect(layout.activeWard).toBe(id === "P-A" ? "forge" : "guildhall");
+    expect(layout.items.some((item:any)=> item.active || item.type === layout.activeWard)).toBe(false);
+    await click("BATTLE!");
+    await page.getByRole("button",{name:new RegExp("^"+ruler)}).click();
+    if (ruler === "Empress Ruby") await click("Play Anyway");
+    await expect(page.locator(".ruby-battle-canvas")).toHaveAttribute("data-world-ready","true",{timeout:20000});
+    await expect.poll(() => page.evaluate(() => (window as any).__debugGetBuildings().filter((b:any)=>b.blocksFireAndFreeze)))
+      .toMatchObject([{id,owner:"player",troops:2,wardVisible:true,role:id === "P-A" ? "bridge_head" : "shrine"}]);
+  });
+}

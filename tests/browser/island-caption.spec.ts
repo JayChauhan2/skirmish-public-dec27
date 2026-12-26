@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test'
+
+test('visiting an outer capital keeps its name visible until returning to the atlas', async ({ page }) => {
+  test.setTimeout(60000)
+  await page.setViewportSize({ width: 768, height: 432 })
+  await page.addInitScript(() => localStorage.setItem('skirmish.guide.done.v1', '1'))
+  await page.goto('/#ruby')
+  const host = page.locator('.ruby-battle-canvas')
+  await expect(host).toHaveAttribute('data-world-ready', 'true', { timeout: 30000 })
+  await page.mouse.move(384, 216)
+  await page.mouse.wheel(0, 3200)
+  await page.waitForTimeout(600)
+  await expect(host.getByRole('button', { name: /^Visit / })).toHaveCount(0)
+  await page.mouse.wheel(0, 3200)
+  const capital = host.getByRole('button', { name: 'Visit Duke Bramble' })
+  const overview = host.getByLabel('Show whole world')
+  await capital.click()
+  await expect(overview).toContainText('Duke Bramble')
+  await expect(overview).toHaveAccessibleDescription('Viewing Duke Bramble')
+  await overview.click()
+  await expect(capital).toBeVisible()
+  await expect(overview).toHaveText('−')
+})

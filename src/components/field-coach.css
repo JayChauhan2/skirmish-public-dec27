@@ -1,0 +1,35 @@
+.field-help,.field-coach {position:absolute;z-index:32;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:auto;border-radius:15px;border:1px solid #dec28b;background:linear-gradient(130deg,#142d41,#102132);color:#fff3da;box-shadow:0 6px 20px #03112066;font:600 14px/1.4 system-ui}
+.field-help {bottom:auto;top:98px;left:16px;transform:none;cursor:pointer;padding:0;width:48px;height:48px;border-radius:50%;border:2px solid #f4cf80;background:radial-gradient(#ffdf9b,#a4713d);box-shadow:0 2px 0 #512e21,0 3px 9px #100c16a6}
+.field-coach {display:flex;flex-direction:column;overflow:hidden;bottom:50%;transform:translate(-50%,50%);width:min(430px,96%);max-height:90%;box-shadow:0 10px 42px #08152399,0 0 0 200vmax #09182a4a}
+.field-coach :is(.field-head,footer,nav){display:flex;align-items:center;gap:6px;padding:8px 14px}
+.field-coach .field-head {background:linear-gradient(125deg,#245069,#102334);padding-block:2px}
+.field-coach strong {font:700 25px Georgia,serif;color:#ffdf9a}
+.field-coach small{font:500 13px/1.5 system-ui;display:block}
+.field-portrait {width:72px;height:82px;object-fit:contain}
+.field-coach button{cursor:pointer;color:inherit;font:inherit;border:1px solid #ffffff35;border-radius:9px;background:#ffffff0a;padding:7px 10px}
+.field-coach .field-head button {margin-left:auto;font-size:20px;background:none;border:0}
+.field-coach nav button {flex:1;padding-inline:0}
+.field-coach button:is(:hover,:focus-visible,[aria-pressed=true]),.field-coach footer button:last-child {color:#162839;background:#fbe2af}
+.field-coach footer {justify-content:flex-end;padding-bottom:12px}
+.field-scroll {padding:6px 18px;overflow:auto;overscroll-behavior:contain;background:#f9ecd2;color:#32251a;font-weight:500}
+.field-scroll p,.field-scroll h3 {margin:8px 0}
+.field-scroll h3 {font:700 20px Georgia,serif}
+.battle-text-detail {display:block;margin-top:.35em}
+.field-news {border-left:3px solid #ad6c36;padding-left:10px;color:#644025}
+.field-scroll button {text-align:left;width:100%;margin-bottom:5px;background:#fff9ec;border-left:4px solid #bc4243}
+.field-scroll button[data-side=player]{border-left-color:#337eb1}
+.ruby-battle-map:has(.ruby-order-confirm:not([hidden]),.realm-controls:not([hidden])) :is(.field-coach,.field-help){display:none}
+@media(max-height:500px),(max-width:480px){.field-coach{font-size:13px;max-height:96%}.field-coach :is(.field-head,nav,footer){padding:4px 9px}.field-portrait{width:45px;height:50px}.field-coach button{padding:6px}.field-help{top:86px;width:44px;height:44px}}
+
+.field-coach .field-locate {width:auto;padding:2px 5px;margin:0;border:0;text-decoration:underline;color:#1c4f78;background:transparent;font-weight:700}
+.field-help img {display:block;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%}
+.field-help:is(:hover,:focus-visible) {outline:3px solid #fff1c2;outline-offset:2px}
+.field-alert {position:absolute;right:-5px;top:-5px;width:19px;line-height:17px;border-radius:50%;border:1px solid #ffe7b2;background:#a42924;color:white;font-weight:900}
+.field-scroll details {border-top:1px solid #b9976d80}
+.field-scroll summary {padding:10px 0;cursor:pointer;font-weight:700;color:#5c351e}
+.field-scroll details[open] summary {padding-bottom:0}
+.field-scroll summary::marker {color:#956231}
+
+.field-coach .field-scroll nav {padding:0 0 5px}
+.field-scroll nav button {text-align:center;border:1px solid #c6a56b}
+.field-scroll nav button[aria-pressed=true] {color:white;background:#245069}

@@ -1,0 +1,111 @@
+.ruby-battle-map .ruby-correspondence:has(.ruby-convoy-invite) {
+  width: min(376px, 96vw);
+  max-height: min(550px, 100dvh - 72px);
+  overflow: auto;
+}
+.convoy-sender {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #c99a5566;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.convoy-sender img {
+  width: 78px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 42px 42px 8px 8px;
+  border: 2px ridge #d7af68;
+  background: radial-gradient(#c09353, #392015);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .convoy-sender img {
+    animation: sender-arrives 0.32s ease-out;
+  }
+}
+@keyframes sender-arrives {
+  from {
+    transform: translateY(5px) scale(0.93);
+  }
+}
+.ruby-letter-body .convoy-sender :is(h3, p) {
+  margin: 0;
+}
+.convoy-sender strong {
+  display: block;
+  margin: 4px 0;
+}
+.convoy-actions,
+.convoy-terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.ruby-letter-body .convoy-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 3px;
+  color: #ffe6b0;
+  background: #39261c;
+  border: 1px solid #987039;
+  font:
+    bold 14px Georgia,
+    serif;
+}
+.convoy-actions button:first-child {
+  background: linear-gradient(#436343, #253e31);
+}
+.convoy-actions button:nth-child(2) {
+  background: linear-gradient(#853e32, #55221b);
+}
+.convoy-actions [aria-expanded="true"],
+.convoy-terms [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #e5bc79;
+}
+.ruby-convoy-invite form,
+.convoy-terms {
+  margin-top: 10px;
+}
+.ruby-convoy-invite form {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ruby-convoy-invite form p,
+.ruby-letter-body .convoy-terms p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.ruby-letter-body .convoy-back {
+  background: transparent;
+  border: none;
+  padding-left: 0;
+  color: #edcb91;
+}
+.ruby-battle-map .ruby-convoy-invite button:hover,
+.ruby-battle-map .rank-preview button:hover {
+  transform: none;
+}
+@media (max-height: 475px) {
+  .ruby-battle-map .ruby-correspondence:has(.ruby-convoy-invite) {
+    max-height: calc(100dvh - 18px);
+  }
+  .ruby-convoy-invite:has([aria-expanded="true"]) {
+    font:
+      13px/1.25 Arial,
+      sans-serif;
+  }
+  .ruby-convoy-invite:has([aria-expanded="true"]) .convoy-sender {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+  }
+  .ruby-convoy-invite:has([aria-expanded="true"]) img {
+    width: 56px;
+    height: 64px;
+  }
+  .ruby-convoy-invite .convoy-back {
+    min-height: 25px;
+    padding-block: 3px;
+  }
+}
