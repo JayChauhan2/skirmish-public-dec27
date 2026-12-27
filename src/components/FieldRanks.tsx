@@ -101,7 +101,7 @@ export function orderSymbol(o: Pick<Dispatch, "unit" | "action">) {
   return o.unit ? crests[o.unit] : signs[o.action];
 }
 export function resourceIcon(kind: Order["currency"]) {
-  return "/icons/hud/" + kind + ".svg";
+  return import.meta.env.BASE_URL + "icons/hud/" + kind + ".svg";
 }
 
 export function PriceIcon({ kind }: { kind: Order["currency"] | "time" }) {

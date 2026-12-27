@@ -21,22 +21,23 @@ export type LobbySfxOptions = {
   volume?: number;
 };
 
+const sfxUrl = (file: string) => `${import.meta.env.BASE_URL}sfx/${file}`;
 const sources: Record<LobbySfx, string> = {
-  click: "/sfx/ui-click.wav",
-  "panel-open": "/sfx/panel-open.m4a",
-  "tab-switch": "/sfx/tab-switch.m4a",
-  "save-confirm": "/sfx/save-confirm.m4a",
-  cancel: "/sfx/cancel.m4a",
-  notification: "/sfx/notification.m4a",
-  "monument-place": "/sfx/monument-place.m4a",
-  "troop-loss": "/sfx/troop-loss.m4a",
-  "troop-move": "/sfx/troop-move.m4a",
-  victory: "/sfx/victory.m4a",
-  defeat: "/sfx/defeat.m4a",
-  "deal-sealed": "/sfx/deal-sealed.wav",
-  "deal-broken": "/sfx/deal-broken.wav",
-  conjured: "/sfx/conjured.wav",
-  "palace-hit": "/sfx/palace-hit.wav",
+  click: sfxUrl("ui-click.wav"),
+  "panel-open": sfxUrl("panel-open.m4a"),
+  "tab-switch": sfxUrl("tab-switch.m4a"),
+  "save-confirm": sfxUrl("save-confirm.m4a"),
+  cancel: sfxUrl("cancel.m4a"),
+  notification: sfxUrl("notification.m4a"),
+  "monument-place": sfxUrl("monument-place.m4a"),
+  "troop-loss": sfxUrl("troop-loss.m4a"),
+  "troop-move": sfxUrl("troop-move.m4a"),
+  victory: sfxUrl("victory.m4a"),
+  defeat: sfxUrl("defeat.m4a"),
+  "deal-sealed": sfxUrl("deal-sealed.wav"),
+  "deal-broken": sfxUrl("deal-broken.wav"),
+  conjured: sfxUrl("conjured.wav"),
+  "palace-hit": sfxUrl("palace-hit.wav"),
 };
 
 const volume = 0.42;

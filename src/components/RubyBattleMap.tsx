@@ -14929,7 +14929,7 @@ ${siteRoster(site)}${d.potionWard ? "\n" + wardDetail(site) : ""}${garrisonOf(si
       <div ref={chatStackRef} className="ruby-chat-stack">
         {fieldAlert && !battleResult && activeTurn==="player" && !chatOpen && !suddenDeath && !openTermSheet && !scoreOpen && (
           <button type="button" key={fieldAlert.event.turn} className="ruby-field-warning" data-icon={fieldAlert.icon} onClick={fieldAlert.focus}>
-            <img alt="" src={"/icons/field/"+fieldAlert.icon+".png"} width="48" height="48" />
+            <img alt="" src={import.meta.env.BASE_URL+"icons/field/"+fieldAlert.icon+".png"} width="48" height="48" />
             <strong>{fieldAlert.event.kind}</strong>
             {[fieldPost,relayPost].map(post=>post && (
               <span className="field-site" key={post.id}>{post===fieldPost ? fieldAlert.title : fieldAlert.linkTitle}

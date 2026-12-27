@@ -5,7 +5,7 @@
 // Bump CACHE_VERSION when the strategy changes so activate() drops old caches.
 const CACHE_VERSION = "skirmish-shell-v2";
 
-const SHELL_ASSETS = ["/manifest.json", "/icons/icon.svg"];
+const SHELL_ASSETS = ["./manifest.json", "./icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.includes("/api/")) return;
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   const isDocument =
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith(".html");
 
   // Always take network for the app shell so deploys actually reach players.
-  if (isDocument || url.pathname === "/sw.js") {
+  if (isDocument || url.pathname.endsWith("/sw.js")) {
     event.respondWith(
       fetch(request)
         .then((response) => {

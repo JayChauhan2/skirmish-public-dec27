@@ -10,7 +10,7 @@
 // is entitled to refuse, and none of those refusals should ever surface as an
 // error to someone who just wanted to play a game.
 
-const trackUrl = "/music/lobby.mp3";
+const trackUrl = `${import.meta.env.BASE_URL}music/lobby.mp3`;
 const defaultVolume = 0.35;
 const fadeSeconds = 0.55;
 const fadeStepMs = 60;
