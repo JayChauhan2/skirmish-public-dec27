@@ -7,6 +7,32 @@ import { prepareLobbyMusicFromGesture } from "../music";
 import { playtestQuotaApplies } from "../playtestLedger";
 import { prepareOpeningArt, type OpeningArt } from "./OpeningScene";
 import { RubyOpening } from "./RubyOpening";
+import { FeedbackCorner } from "../components/FeedbackCorner";
+
+let initialLoadingDismissed = false;
+const dismissInitialLoading = () => {
+  if (initialLoadingDismissed) return;
+  const loader = document.getElementById("initial-loading");
+  if (!loader) return;
+  initialLoadingDismissed = true;
+  const styles = Array.from(document.querySelectorAll<HTMLLinkElement>("link[data-initial-style]")).map(link =>
+    link.dataset.initialStyle === "ready"
+      ? (link.media = "all", Promise.resolve())
+      : new Promise<void>(resolve => {
+          const done = () => {
+            link.media = "all";
+            resolve();
+          };
+          link.addEventListener("load", done, { once: true });
+          link.addEventListener("error", done, { once: true });
+          window.setTimeout(done, 5000);
+        }),
+  );
+  void Promise.all(styles).then(() => {
+    loader.classList.add("initial-loading-done");
+    window.setTimeout(() => loader.remove(), 250);
+  });
+};
 
 type Phase = "loading" | "uncover" | "opening" | "darken" | "prepare" | "reveal" | "ready";
 const loadingFadeMs = 300;
@@ -23,6 +49,9 @@ export function Preview() {
   useEffect(() => {
     if (phase==="ready" && !battleLook && !isAnticipationDemo() && !readFilmShot()) void startCourt();
   }, [phase, battleLook]);
+  useEffect(() => {
+    if (phase !== "loading") dismissInitialLoading();
+  }, [phase]);
 
   const [art, setArt] = useState<OpeningArt>();
   const finishOpening = useCallback(() => {
@@ -95,6 +124,7 @@ export function Preview() {
           style={{ animationDuration: `${phase === "darken" ? exitFadeMs : revealFadeMs}ms` }}
           onAnimationEnd={finishFade} />
       )}
+      <FeedbackCorner />
     </div>
   );
 }

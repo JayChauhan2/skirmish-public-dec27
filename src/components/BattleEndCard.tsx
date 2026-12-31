@@ -141,6 +141,7 @@ export function BattleEndCard(props: BattleEndCardProps) {
           </details>
           {campaignDelta?.kind === "unlock" && <p className="ruby-end-highlight">{campaignDelta.headline}</p>}
           {campaignDelta && campaignDelta.kind !== "unlock" && <details className="ruby-end-record"><summary>{campaignDelta.label}</summary><p><strong>{campaignDelta.headline}</strong></p>{campaignDelta.detail && <p>{campaignDelta.detail}</p>}</details>}
+          {!practice && <p className="ruby-end-feedback-nudge">Please fill out the short feedback form after you return to the kingdom.</p>}
         </div>
         <footer className="ruby-end-footer">
           {rewardGems !== undefined && <strong><img src={icon3dUrl("gem") || gem} alt="" />{rewardGems > 0 ? "+" : ""}{rewardGems} gems</strong>}

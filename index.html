@@ -20,6 +20,64 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="initial-loading" role="status" aria-live="polite">
+      <style>
+        #initial-loading {
+          position: fixed; inset: 0; z-index: 2147483647;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 28px; box-sizing: border-box; padding: 24px;
+          background: radial-gradient(ellipse at center, #39243b 0%, #2b1b2c 48%, #100b10 100%);
+          color: #fff1d7; text-align: center;
+          transition: opacity .25s ease;
+          animation: initial-loading-expire 1ms linear 15s forwards;
+        }
+        #initial-loading.initial-loading-done { opacity: 0; pointer-events: none; }
+        #initial-loading .initial-loading-logo {
+          display: flex; flex-direction: column; align-items: center; gap: 20px;
+          max-width: 100%; animation: initial-loading-pulse 2.4s ease-in-out infinite;
+        }
+        #initial-loading svg {
+          display: block; width: 76px; height: 76px; border-radius: 18px;
+          box-shadow: 0 6px 24px #100b1099;
+        }
+        #initial-loading .initial-loading-brand {
+          margin: 0; padding-left: .16em;
+          font: 700 clamp(36px, min(10vw, 14vh), 110px)/1 Georgia, serif;
+          white-space: nowrap; text-transform: uppercase; letter-spacing: .16em;
+          color: #f5ce8e; text-shadow: 0 2px 9px #160d18, 0 1px 2px #160d18;
+        }
+        #initial-loading p { margin: 0; font: 550 16px/1.4 system-ui, sans-serif; color: #fff1d7; }
+        #initial-loading .initial-loading-progress { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        #initial-loading .initial-loading-bar {
+          width: 144px; height: 3px; overflow: hidden; border-radius: 3px; background: #e9c98933;
+        }
+        #initial-loading .initial-loading-bar span {
+          display: block; width: 40%; height: 100%; border-radius: inherit; background: #edc887;
+          animation: initial-loading-slide 1.3s ease-in-out infinite;
+        }
+        @keyframes initial-loading-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+        @keyframes initial-loading-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+        @keyframes initial-loading-expire { to { visibility: hidden; opacity: 0; pointer-events: none; } }
+        @media (prefers-reduced-motion: reduce) {
+          #initial-loading { transition: none; }
+          #initial-loading .initial-loading-logo, #initial-loading .initial-loading-bar span { animation: none; }
+        }
+      </style>
+      <div class="initial-loading-logo" role="img" aria-label="Skirmish">
+        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <rect width="512" height="512" fill="#4785a6"/> <g transform="translate(256 256)"> <path d="M -110 40 L -130 -70 L -62 -10 L 0 -100 L 62 -10 L 130 -70 L 110 40 Z" fill="#ffd947" stroke="#f36c2a" stroke-width="14" stroke-linejoin="round"/> <rect x="-110" y="40" width="220" height="34" rx="10" fill="#ffd947" stroke="#f36c2a" stroke-width="14"/> <circle cx="-130" cy="-70" r="16" fill="#f36c2a"/> <circle cx="0" cy="-100" r="18" fill="#f36c2a"/> <circle cx="130" cy="-70" r="16" fill="#f36c2a"/> </g> </svg>
+        <div class="initial-loading-brand" aria-hidden="true">Skirmish</div>
+      </div>
+      <div class="initial-loading-progress">
+        <p>Loading Skirmish…</p>
+        <div class="initial-loading-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <script>
+      setTimeout(function () {
+        var loader = document.getElementById("initial-loading");
+        if (loader) loader.remove();
+      }, 15000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

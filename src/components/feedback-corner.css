@@ -1,0 +1,103 @@
+/* Small always-on playtest control. Lives outside .kingdom-home so lobby
+   hover scaling does not enlarge it. Bottom-left is occupied on the kingdom
+   menu and the battle HUD, so the chip sits on the right edge, mid-screen. */
+
+.feedback-corner {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  top: 50%;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  border: 2px solid #fff0a6;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #2b4257, #1a2b3b);
+  box-shadow: 0 3px #121e29, 0 8px 16px rgba(10, 18, 28, 0.4);
+  color: #fff6da;
+  font-family: var(--kh-font, "Baloo 2", "Trebuchet MS", sans-serif);
+  cursor: pointer;
+  transform: translateY(-50%);
+  opacity: 0.82;
+}
+
+.feedback-corner:hover,
+.feedback-corner:focus-visible {
+  opacity: 1;
+  outline: none;
+  filter: brightness(1.08);
+}
+
+.feedback-corner-mark {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.feedback-corner-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  font: 800 11px/1 var(--kh-font, "Baloo 2", sans-serif);
+  letter-spacing: 0.3px;
+  transition: max-width 0.16s ease, opacity 0.16s ease, margin 0.16s ease;
+}
+
+.feedback-corner:hover .feedback-corner-label,
+.feedback-corner:focus-visible .feedback-corner-label {
+  max-width: 120px;
+  margin-left: 6px;
+  opacity: 1;
+}
+
+.playtest-feedback-nudge {
+  margin: 0;
+  color: #ffe9b0;
+  font: 700 12px/1.35 var(--kh-font, "Baloo 2", "Trebuchet MS", sans-serif);
+  text-align: center;
+}
+
+.identity-setup-card .playtest-feedback-nudge {
+  color: #fff3c4;
+  font: 700 12px/1.35 Arial, sans-serif;
+}
+
+.kh-playtest-nudge {
+  position: absolute;
+  left: 50%;
+  bottom: 152px;
+  z-index: 5;
+  width: min(520px, calc(100% - 28px));
+  padding: 7px 12px;
+  border: 2px solid #fff0a6aa;
+  border-radius: 12px;
+  background: #1a2b3bcc;
+  box-shadow: 0 3px #121e29;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ruby-end-feedback-nudge {
+  margin: 8px 0 0;
+  color: #6b3041;
+  font: 700 12px/1.35 var(--kh-font, "Baloo 2", sans-serif);
+}
+
+@media (max-width: 700px) {
+  .feedback-corner {
+    right: max(8px, env(safe-area-inset-right));
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+  }
+  .kh-playtest-nudge {
+    bottom: 108px;
+    font-size: 11px;
+  }
+}

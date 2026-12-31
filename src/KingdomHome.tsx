@@ -1246,6 +1246,9 @@ export default function KingdomHome({ visualPreview = false, bootLoaded = false,
         <HUDButton className="kh-record" inert={tutorialStep !== null && tutorialStep !== 'record'} label="RECORD" image={leaderboardIcon} onClick={() => openHomePanel('leaderboard')} />
       </nav>
       <div className={`kh-toast${noticeVisible ? ' visible' : ''}`} role="status">{notice}</div>
+      {!battleLoading && !needsIdentity && activeBattleMap === null && !feedbackOpen && (
+        <p className="playtest-feedback-nudge kh-playtest-nudge">Playtest build: please fill out the 1-minute feedback form after your match (or anytime via the Feedback button on the right).</p>
+      )}
       {valeLoading && <div role="status" className="vale-loading"><span>Preparing the battlefield…</span></div>}
       {needsIdentity && !battleLoading && (
         <IdentitySetup

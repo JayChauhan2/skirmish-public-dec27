@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { savePlayerProfile } from '../playerProfile'
 import { CourtProgress } from './CourtProgress'
 import './identity-setup.css'
+import './feedback-corner.css'
 
 export const IdentitySetup = ({
   onDone,
@@ -47,6 +48,7 @@ export const IdentitySetup = ({
       }}>
         <p>Soverin</p>
         <h2>Who rules this realm?</h2>
+        <p className="playtest-feedback-nudge">Playtest build: please fill out the 1-minute feedback form after your match (or anytime via the Feedback button on the right).</p>
         <label>
           Your name
           <input
